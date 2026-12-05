@@ -1338,3 +1338,35 @@ body.v2 ::-moz-selection {
     display: none;
   }
 }
+
+/* ===================== 404 (404.html) =====================
+   Первый экран главной без дорожки улёта: сцена ровно в экран,
+   вместо имени — «404», цифры разнесены по ширине */
+.v2 .hero--404 {
+  height: 100vh;
+  height: 100svh;
+}
+
+.hero--404 .heroV2__name > :nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.hero--404 .heroV2__footer a {
+  color: inherit;
+}
+
+@media (max-width: 700px) {
+  .v2 .hero--404 {
+    height: auto;
+  }
+
+  .v2 .hero--404 .hero__stage {
+    position: relative;
+  }
+
+  /* на мобилке имя главной идёт столбиком, а «404» остаётся строкой */
+  .hero--404 .heroV2__name {
+    flex-direction: row;
+    font-size: 40vw; /* 150 */
+  }
+}

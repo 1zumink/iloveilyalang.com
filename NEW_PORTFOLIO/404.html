@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Страница не найдена&nbsp;— Илья Ланг</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/images/iconSite.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    />
+    <!-- 404 открывается по любому адресу, поэтому все пути — от корня сайта -->
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <link rel="stylesheet" href="/stylesheets/variant2.css" />
+  </head>
+  <body class="v2">
+    <!-- ===================== 404 =====================
+         Тот же первый экран, что на главной, только без дорожки улёта:
+         персонаж просто падает, вместо имени — «404» во всю ширину -->
+    <main class="hero hero--404">
+      <div class="hero__stage">
+        <div class="heroV2__meta">
+          <a href="/">Илья Ланг</a>
+          <span class="heroV2__clock" data-clock aria-label="Время в Москве">--:--:-- МСК</span>
+          <nav class="heroV2__nav" aria-label="Разделы">
+            <a href="/#about">Обо мне,</a>
+            <a href="/#cases">Кейсы,</a>
+            <a href="/#vibe">Вайб-код,</a>
+            <a href="/#resume">Резюме,</a>
+            <a href="/#contacts">Контакты,</a>
+          </nav>
+          <a class="heroV2__cta" href="https://t.me/kkklounada" target="_blank" rel="noopener">Написать →</a>
+        </div>
+
+        <div class="heroV2__intro">
+          <p class="heroV2__hello">[Ошибка 404]</p>
+          <p class="heroV2__lead">
+            Такой страницы нет. Видимо, <span class="accent">улетела</span>
+            вместе с&nbsp;персонажем.
+          </p>
+        </div>
+
+        <video
+          class="hero__faller"
+          src="/images/hero/fall.mp4"
+          poster="/images/hero/fall-poster.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          aria-label="3D-персонаж Ильи Ланга в свободном падении"
+        ></video>
+
+        <nav class="heroV2__socials" aria-label="Куда дальше">
+          <a class="heroV2__social" href="/"><span class="heroV2__num">.01</span>На главную<span class="heroV2__arrow" aria-hidden="true">↗</span></a>
+          <a class="heroV2__social" href="/#cases"><span class="heroV2__num">.02</span>Кейсы<span class="heroV2__arrow" aria-hidden="true">↗</span></a>
+          <a class="heroV2__social" href="/#vibe"><span class="heroV2__num">.03</span>Вайб-код<span class="heroV2__arrow" aria-hidden="true">↗</span></a>
+          <a class="heroV2__social" href="/#contacts"><span class="heroV2__num">.04</span>Контакты<span class="heroV2__arrow" aria-hidden="true">↗</span></a>
+        </nav>
+
+        <div class="heroV2__footer">
+          <span>[Не найдено]</span>
+          <a href="/">На главную →</a>
+          <span>2026</span>
+        </div>
+
+        <h1 class="heroV2__name" aria-label="404">
+          <span>4</span>
+          <span>0</span>
+          <span>4</span>
+        </h1>
+      </div>
+    </main>
+
+    <script src="/javascripts/scripts.js"></script>
+    <!-- живые часы по Москве -->
+    <script src="/javascripts/about-v2.js"></script>
+  </body>
+</html>

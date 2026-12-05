@@ -24,10 +24,9 @@ rsync -a --exclude '.DS_Store' \
   index.html case-*.html cases fonts images javascripts stylesheets \
   "$OUT/v1/"
 
-# --- 404: страница первого сайта, пути от /v1/, кнопка ведёт на новую главную ---
-perl -pe 's#<head>#<head>\n    <base href="/v1/" />#; s#href="index\.html"#href="/"#' 404.html > "$OUT/404.html"
-# старые страницы ссылаются на 404.html относительно себя
-cp "$OUT/404.html" "$OUT/v1/404.html"
+# --- 404: своя страница второго сайта (пути от корня) ---
+# у первого сайта — его розовая 404 в /v1/ (старые страницы ссылаются на неё относительно)
+perl -pe 's#<head>#<head>\n    <base href="/v1/" />#; s#href="index\.html"#href="/"#' 404.html > "$OUT/v1/404.html"
 
 cp CNAME "$OUT/CNAME"
 touch "$OUT/.nojekyll"

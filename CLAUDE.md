@@ -28,7 +28,7 @@
 
 ## Деплой
 
-- iloveilyalang.com — GitHub Pages через Actions (`.github/workflows/pages.yml`), на каждый пуш в `main`. Сайт собирает `build-site.sh` в `_site/` (в git не попадает): в корень — второй сайт из `NEW_PORTFOLIO` (`index-2.html` → `index.html`, ссылки `index-2.html` переписываются, только `case-*-v2.html`; `source/`, `tools/`, `index.html` v2.0 и исходники `case-<slug>.html` не публикуются), в `/v1/` — первый сайт из корня репозитория. `404.html` — от первого сайта с `<base href="/v1/">`, кнопка ведёт на `/`.
+- iloveilyalang.com — GitHub Pages через Actions (`.github/workflows/pages.yml`), на каждый пуш в `main`. Сайт собирает `build-site.sh` в `_site/` (в git не попадает): в корень — второй сайт из `NEW_PORTFOLIO` (`index-2.html` → `index.html`, ссылки `index-2.html` переписываются, только `case-*-v2.html`; `source/`, `tools/`, `index.html` v2.0 и исходники `case-<slug>.html` не публикуются), в `/v1/` — первый сайт из корня репозитория. `404.html` в корне — `NEW_PORTFOLIO/404.html` (первый экран главной v2 без дорожки улёта, «404» вместо имени, все пути от корня `/`, стили — блок «404» в конце `variant2.css`); розовая 404 первого сайта — в `/v1/404.html` с `<base href="/v1/">`.
 - Проверить локально: `./build-site.sh /tmp/site` и раздать папку любым http-сервером.
 
 ## Конвенции

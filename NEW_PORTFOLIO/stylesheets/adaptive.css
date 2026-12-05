@@ -1,0 +1,210 @@
+/* Мобильный макет — 375: 1px = 0.2667vw */
+@media (max-width: 700px) {
+  :root {
+    --character-h: 112vw; /* 420 */
+  }
+
+  /* Сверху текст, под ним соцсети строкой, внизу персонаж */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: 13.33vw; /* 50 */
+  }
+
+  .hero__intro,
+  .hero__socials {
+    position: static;
+    transform: none;
+    padding: 0 8vw;
+  }
+
+  .hero__hello {
+    margin-bottom: 3.2vw; /* 12 */
+    font-size: 4.27vw; /* 16 */
+  }
+
+  .hero__name {
+    font-size: 18.67vw; /* 70 */
+  }
+
+  .hero__role {
+    margin-top: 4.27vw; /* 16 */
+    font-size: 4.27vw; /* 16 */
+  }
+
+  .hero__socials {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2.13vw 4.27vw; /* 8 16 */
+    margin-top: 6.4vw; /* 24 */
+    order: 1; /* в разметке после персонажа, на мобилке — над ним */
+  }
+
+  .hero__social {
+    font-size: 4vw; /* 15 */
+  }
+
+  .hero__social::after {
+    bottom: -0.53vw; /* -2 */
+    height: 0.27vw; /* 1 */
+  }
+
+  .hero__character {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    flex-shrink: 0;
+    order: 2;
+    margin: auto auto 0;
+    /* параллакса от курсора на таче нет */
+    translate: none;
+  }
+
+  /* Обо мне + достижения — в столбик */
+  .about {
+    flex-direction: column;
+    gap: 13.33vw; /* 50 */
+    min-height: 0;
+    padding: 16vw 8vw; /* 60 30 */
+  }
+
+  .about__text {
+    position: static;
+    width: auto;
+  }
+
+  .section__title {
+    margin-bottom: 6.4vw; /* 24 */
+    font-size: 12.8vw; /* 48 */
+  }
+
+  .about__paragraph {
+    font-size: 4.27vw; /* 16 */
+  }
+
+  .about__paragraph + .about__paragraph {
+    margin-top: 4.27vw; /* 16 */
+  }
+
+  .about__achievements {
+    width: 100%;
+  }
+
+  .about__subtitle {
+    margin-bottom: 6.4vw; /* 24 */
+    font-size: 3.2vw; /* 12 */
+  }
+
+  .branch {
+    --dot: 16vw; /* 60 */
+    --gap: 8vw; /* 30 */
+    --line: 0.53vw; /* 2 */
+  }
+
+  .branch__item {
+    gap: 4.27vw; /* 16 */
+  }
+
+  .branch__year,
+  .branch__meta,
+  .branch__link {
+    font-size: 3.47vw; /* 13 */
+  }
+
+  .branch__year {
+    margin-bottom: 1.07vw; /* 4 */
+  }
+
+  .branch__name {
+    font-size: 4.27vw; /* 16 */
+  }
+
+  .branch__meta {
+    margin-top: 1.07vw; /* 4 */
+  }
+
+  .branch__link {
+    margin-top: 2.13vw; /* 8 */
+    border-bottom-width: 0.27vw; /* 1 */
+  }
+
+  .about {
+    border-radius: 8vw 8vw 0 0; /* 30 */
+  }
+
+  /* Кейсы: заголовок и переключатель в столбик */
+  .cases {
+    padding: 16vw 8vw; /* 60 30 */
+  }
+
+  .cases__head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6.4vw; /* 24 */
+    margin-bottom: 6.4vw; /* 24 */
+  }
+
+  .casesTabs {
+    padding: 1.07vw; /* 4 */
+    border-width: 0.53vw; /* 2 */
+  }
+
+  .casesTabs__pill {
+    top: 1.07vw;
+    bottom: 1.07vw;
+    left: 1.07vw;
+    width: calc((100% - 2.14vw) / 2);
+  }
+
+  .casesTabs__tab {
+    padding: 3.2vw 4.27vw; /* 12 16 */
+    font-size: 4vw; /* 15 */
+  }
+
+  .cases__panel {
+    min-height: 64vw; /* 240 */
+    padding: 6.4vw; /* 24 */
+    border-width: 0.53vw; /* 2 */
+    border-radius: 5.33vw; /* 20 */
+  }
+
+  .cases__empty {
+    font-size: 4.27vw; /* 16 */
+  }
+
+  /* Карточки кейсов — две колонки */
+  .cases__panel--carousel {
+    padding: 0;
+    border-width: 0;
+    border-radius: 0;
+    min-height: 0;
+  }
+
+  .caseGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3.2vw; /* 12 */
+  }
+
+  .caseCard {
+    border-radius: 4.27vw; /* 16 */
+  }
+
+  .caseCard__tag {
+    top: 2.13vw; /* 8 */
+    left: 2.13vw;
+    padding: 1.07vw 2.13vw; /* 4 8 */
+    font-size: 2.4vw; /* 9 */
+  }
+
+  .caseCard__title {
+    right: 3.2vw;
+    bottom: 3.2vw; /* 12 */
+    left: 3.2vw;
+    font-size: 4vw; /* 15 */
+  }
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Let me out&nbsp;— интерактивный лонгрид&nbsp;— Илья Ланг</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Neucha&family=Pangolin&display=swap"
+    />
+    <link rel="stylesheet" href="stylesheets/style.css" />
+    <link rel="stylesheet" href="stylesheets/case.css" />
+    <link rel="stylesheet" href="stylesheets/case-v2.css" />
+    <script defer src="javascripts/scripts.js"></script>
+    <script defer src="javascripts/about-v2.js"></script>
+    <link rel="icon" href="images/iconSite.png" type="image/png" />
+  </head>
+  <body class="casePage caseStory-page caseV2">
+
+    <main class="caseStory">
+
+      <!-- Строка меток — как на первом экране index-2 -->
+      <div class="caseV2__meta">
+        <span>Илья Ланг</span>
+        <span class="caseV2__clock" data-clock aria-label="Время в Москве">--:--:-- МСК</span>
+        <nav class="caseV2__nav" aria-label="Разделы">
+          <a href="index-2.html#about">Обо мне,</a>
+          <a href="index-2.html#cases">Кейсы,</a>
+          <a href="index-2.html#vibe">Вайб-код,</a>
+          <a href="index-2.html#resume">Резюме,</a>
+          <a href="index-2.html#contacts">Контакты,</a>
+        </nav>
+        <a class="caseV2__cta" href="https://t.me/kkklounada" target="_blank" rel="noopener">Написать →</a>
+      </div>
+      <div class="caseStory__intro">
+        <a class="caseStory__back" href="index-2.html#cases">&larr; Все кейсы</a>
+        <span class="caseStory__tag">интерактивный лонгрид</span>
+        <h1 class="caseStory__title">Let me out</h1>
+        <p class="caseStory__subtitle">Интерактивная история в&nbsp;браузере о&nbsp;том, можно ли&nbsp;выбраться совсем: нарисованный человечек лезет из&nbsp;ямы, а&nbsp;читатель листает и&nbsp;тянет его вверх</p>
+        <ul class="caseStory__meta">
+          <li><b>Роль:</b> Автор, дизайнер и&nbsp;разработчик</li>
+          <li><b>Куратор:</b> Олег Пащенко</li>
+          <li><b>Инструменты:</b> Figma, HTML, CSS, JavaScript, Claude и&nbsp;ChatGPT как&nbsp;помощники</li>
+        </ul>
+      </div>
+
+      <div class="caseStory__star">
+        <div class="caseStory__block">
+          <span class="caseStory__block-label">Ситуация</span>
+          <p>Курс о&nbsp;свободе и&nbsp;тревоге: нужно было сделать лонгрид, который не&nbsp;просто рассказывает о&nbsp;свободе, а&nbsp;даёт её почувствовать&nbsp;— через действие читателя, а&nbsp;не&nbsp;через абзацы текста.</p>
+        </div>
+        <div class="caseStory__block">
+          <span class="caseStory__block-label">Задача</span>
+          <p>Придумать форму, в&nbsp;которой прокрутка сама становится смыслом, и&nbsp;собрать её в&nbsp;работающую веб-историю на&nbsp;10–&#8288;15 минут&nbsp;— для&nbsp;телефона и&nbsp;десктопа.</p>
+        </div>
+        <div class="caseStory__block">
+          <span class="caseStory__block-label">Действия</span>
+          <p>Построил историю как&nbsp;подъём по&nbsp;девяти этажам шахты. Каждый этаж&nbsp;— событие и&nbsp;новая попытка стать свободным; то, что&nbsp;герой понял или&nbsp;потерял, он несёт выше. Опорой стала идея Сартра о&nbsp;фактичности: абсолютная свобода невозможна, даже отношение к&nbsp;своим ограничениям чем-то обусловлено.</p>
+          <p>Читатель&nbsp;— тот самый «ты», который смотрит сверху: подтягивает, дышит за&nbsp;героя, убирает чужие вещи. Для&nbsp;этого придумал шесть мини-игр, случайные проходы между этажами и&nbsp;сайд-сцены, которые можно не&nbsp;увидеть совсем. Наверху край оказывается стеклом экрана&nbsp;— герой просит отпустить, и&nbsp;всё начинается заново.</p>
+        </div>
+        <div class="caseStory__block">
+          <span class="caseStory__block-label">Результат</span>
+          <p>Работающий лонгрид с&nbsp;UI-китом, адаптивом и&nbsp;мерчем. Проигрыша нет: выйти может только читатель&nbsp;— кнопка «уйти» всегда в&nbsp;углу. Историю можно пройти прямо здесь.</p>
+        </div>
+      </div>
+
+      <img class="caseStory__img" src="cases/LMO/LMO_1.jpg" width="1920" height="1080" alt="Let me out — обложка" loading="lazy" />
+
+      <h2 class="caseStory__heading">Пройти историю</h2>
+
+      <section class="casePlayer" data-player="site" data-src="https://1zumink.github.io/let-me-out-v2/" data-title="Let me out" aria-label="Лонгрид Let me out прямо на странице">
+        <div class="casePlayer__bar">
+          <span class="casePlayer__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="casePlayer__url">1zumink.github.io/let-me-out-v2</span>
+          <div class="casePlayer__modes" role="group" aria-label="Ширина экрана">
+            <button type="button" class="casePlayer__mode" data-mode="desktop" aria-pressed="true">Десктоп</button>
+            <button type="button" class="casePlayer__mode" data-mode="mobile" aria-pressed="false">Мобилка</button>
+          </div>
+          <button type="button" class="casePlayer__reload" aria-label="Начать историю заново">&#8635;</button>
+          <a class="casePlayer__open" href="https://1zumink.github.io/let-me-out-v2/" target="_blank" rel="noopener">Открыть &nearr;</a>
+        </div>
+        <div class="casePlayer__stage">
+          <div class="casePlayer__screen">
+            <img class="casePlayer__poster" src="cases/LMO/LMO_7.jpg" alt="" loading="lazy" />
+            <button type="button" class="casePlayer__start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>Начать историю</button>
+          </div>
+        </div>
+        <p class="casePlayer__note">Листайте вверх&nbsp;— это подъём. Мини-игры управляются кликом, пробелом или&nbsp;тапом. Для&nbsp;полного погружения лучше открыть на&nbsp;весь экран.</p>
+      </section>
+
+      <h2 class="caseStory__heading">Концепция</h2>
+
+      <p class="caseStory__accent">— Можно ли&nbsp;выбраться совсем?&nbsp;— Отпустить&nbsp;— это свобода или&nbsp;падение?</p>
+
+      <div class="caseStory__cols">
+        <div class="caseStory__col">
+          <h3 class="caseStory__col-title">Тезис</h3>
+          <p>На&nbsp;дне герой надеется выбраться совсем, а&nbsp;на&nbsp;каждом этаже узнаёт, что&nbsp;держит его ещё. Сартр называл фактичностью то, что&nbsp;дано человеку без&nbsp;его выбора: тело, место, время, прошлое.</p>
+        </div>
+        <div class="caseStory__col">
+          <h3 class="caseStory__col-title">Как&nbsp;читается</h3>
+          <p>Прокрутка&nbsp;— это подъём. Текст читается на&nbsp;остановках: пока идёт игра, реплик нет. Отпустил прокрутку посреди пути&nbsp;— герой держится, где был. На&nbsp;втором круге видно, что&nbsp;герой помнит первый.</p>
+        </div>
+      </div>
+
+      <h2 class="caseStory__heading">Маршрут: от&nbsp;дна к&nbsp;краю</h2>
+
+      <img class="caseStory__img" src="cases/LMO/LMO_2.jpg" width="1920" height="1080" alt="Маршрут по девяти этажам" loading="lazy" />
+
+      <div class="caseStory__pair">
+        <img src="cases/LMO/LMO_3.jpg" width="1920" height="1080" alt="Шесть мини-игр" loading="lazy" />
+        <img src="cases/LMO/LMO_4.jpg" width="1920" height="1080" alt="Сайд-сцены" loading="lazy" />
+      </div>
+
+      <div class="caseStory__cols caseStory__cols--3">
+        <div class="caseStory__col">
+          <h3 class="caseStory__col-title">Держи</h3>
+          <p>Держите, чтобы поднять.</p>
+        </div>
+        <div class="caseStory__col">
+          <h3 class="caseStory__col-title">Вдох</h3>
+          <p>Нажимайте «вдох», пробел или&nbsp;на&nbsp;сцену.</p>
+        </div>
+        <div class="caseStory__col">
+          <h3 class="caseStory__col-title">Отпусти</h3>
+          <p>Когда он попросит&nbsp;— нажмите на&nbsp;него.</p>
+        </div>
+      </div>
+
+      <h2 class="caseStory__heading">Визуальный стиль</h2>
+
+      <div class="caseStory__text caseStory__text--column">
+        <p>Живое нарисовано, вещи вырезаны из&nbsp;фото, мир&nbsp;— силуэт.</p>
+      </div>
+
+      <img class="caseStory__img" src="cases/LMO/LMO_5.jpg" width="1920" height="1080" alt="Визуальный стиль: нарисованный герой и вырезанные вещи" loading="lazy" />
+
+      <div class="caseStory__palette caseStory__palette--compact">
+        <ul class="caseStory__palette-grid">
+          <li class="caseStory__swatch"><span class="caseStory__swatch-dot" style="background: #0B0B0C; box-shadow: inset 0 0 0 0.07vw rgba(255,255,255,0.3)"></span><b class="caseStory__swatch-hex">#0B0B0C</b></li>
+          <li class="caseStory__swatch"><span class="caseStory__swatch-dot" style="background: #E8E4DC"></span><b class="caseStory__swatch-hex">#E8E4DC</b></li>
+          <li class="caseStory__swatch"><span class="caseStory__swatch-dot" style="background: #F2E6C9"></span><b class="caseStory__swatch-hex">#F2E6C9</b></li>
+          <li class="caseStory__swatch"><span class="caseStory__swatch-dot" style="background: #A5543A"></span><b class="caseStory__swatch-hex">#A5543A</b></li>
+        </ul>
+      </div>
+
+      <div class="caseStory__font" data-font="neucha">
+        <p class="caseStory__font-name">Neucha</p>
+        <p class="caseStory__font-desc">Голос героя и&nbsp;интерфейса: рукописный, но&nbsp;разборчивый&nbsp;— текст звучит лично, а&nbsp;не&nbsp;как&nbsp;приложение. Pangolin&nbsp;— надписи мелом на&nbsp;стенах, JetBrains Mono&nbsp;— служебное.</p>
+        <p class="caseStory__font-abc">Аа Бб Вв Гг Дд Ее Ёё Жж Зз Ии Йй Кк Лл Мм Нн Оо Пп Рр Сс Тт Уу Фф Хх Цц Чч Шш Щщ Ъъ Ыы Ьь Ээ Юю Яя<br />0123456789 !?&amp;«»</p>
+      </div>
+
+      <h2 class="caseStory__heading">Экраны</h2>
+
+      <img class="caseStory__img" src="cases/LMO/LMO_9.jpg" width="1920" height="1080" alt="Экраны на телефоне" loading="lazy" />
+
+      <div class="caseStory__pair">
+        <img src="cases/LMO/LMO_10.jpg" width="1920" height="1080" alt="Мобильные экраны, мокап" loading="lazy" />
+        <img src="cases/LMO/LMO_11.jpg" width="1920" height="1080" alt="Мобильные экраны, мокап крупно" loading="lazy" />
+      </div>
+
+      <img class="caseStory__img" src="cases/LMO/LMO_12.jpg" width="1920" height="1080" alt="Десктопные экраны" loading="lazy" />
+
+      <img class="caseStory__img" src="cases/LMO/LMO_13.jpg" width="1920" height="1080" alt="Десктоп: стекло и ладонь" loading="lazy" />
+
+      <h2 class="caseStory__heading">Мерч</h2>
+
+      <img class="caseStory__img" src="cases/LMO/LMO_8.jpg" width="1920" height="1080" alt="Футболка с героем" loading="lazy" />
+
+      <div class="caseStory__cta">
+        <p class="caseStory__cta-text">
+          Понравился кейс? Давай сделаем такой же&nbsp;вместе&nbsp;&mdash;
+          <a href="index-2.html">обсудим &rarr;</a>
+        </p>
+        <a class="caseStory__cta-btn" href="case-inkspace-v2.html">Следующий кейс: Inkspace&nbsp;— соцсеть тату-мастеров &rarr;</a>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>© Илья Ланг, 2026</p>
+    </footer>
+  </body>
+</html>

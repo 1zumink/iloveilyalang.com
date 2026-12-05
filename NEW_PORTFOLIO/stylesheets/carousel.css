@@ -1,0 +1,259 @@
+/* ===================== 3D-КАРУСЕЛЬ КЕЙСОВ =====================
+   Стили порта React Bits <CircularCarousel /> (javascripts/circularCarousel.js).
+   Размеры карточек, радиус и камеру JS ставит инлайном в vw; здесь — каркас,
+   подпись и состояния. --cc-radius, --cc-fade, --cc-inner задаёт JS. */
+
+.circularCarousel {
+  --cc-fade: #f3f3f2;
+  --cc-radius: 1.67vw;
+  --cc-inner: 0.4;
+  position: relative;
+  width: 100%;
+  height: 44vw; /* 634 */
+  overflow: hidden;
+  outline: none;
+  touch-action: pan-y; /* вертикальный скролл страницы на таче не блокируется */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+}
+
+.circularCarousel[data-dragging] {
+  cursor: grabbing;
+}
+
+.circularCarousel:focus-visible {
+  box-shadow: inset 0 0 0 0.14vw var(--accent);
+  border-radius: 1.67vw;
+}
+
+.circularCarousel__view {
+  position: absolute;
+  inset: 0;
+}
+
+.circularCarousel__stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.circularCarousel[data-ready] .circularCarousel__stage {
+  opacity: 1;
+}
+
+.circularCarousel__camera,
+.circularCarousel__ring,
+.circularCarousel__card {
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.circularCarousel__camera {
+  position: relative;
+}
+
+.circularCarousel__ring,
+.circularCarousel__card {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.circularCarousel__card {
+  display: block;
+  cursor: pointer;
+}
+
+.circularCarousel[data-dragging] .circularCarousel__card {
+  cursor: grabbing;
+}
+
+.circularCarousel__tile {
+  position: absolute;
+  outline: 0.07vw solid transparent; /* сглаживает края полос в 3D */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.circularCarousel__frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.circularCarousel__photo {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* дальние карточки растворяются в фоне секции */
+.circularCarousel__shade,
+.circularCarousel__inner {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.circularCarousel__shade {
+  background: var(--cc-fade);
+  opacity: var(--cc-depth, 0);
+}
+
+.circularCarousel__inner {
+  background: #000;
+  opacity: var(--cc-inner);
+}
+
+/* Подпись передней карточки */
+.circularCarousel__caption {
+  position: absolute;
+  right: 0;
+  bottom: 0.83vw; /* 12 */
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.56vw; /* 8 */
+  padding: 0 1.11vw;
+  color: var(--ink);
+  text-align: center;
+  pointer-events: none;
+  animation: circularCarouselReveal 0.9s ease both;
+}
+
+.circularCarousel__title {
+  display: flex;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28vw; /* 4 */
+  font-size: 1.39vw; /* 20 */
+  font-weight: 600;
+  line-height: 1.3;
+  animation: circularCarouselTitle 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.circularCarousel__subtitle {
+  font-size: 0.83vw; /* 12 */
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.circularCarousel__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.21vw; /* 3 */
+  font-size: 0.97vw; /* 14 */
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.circularCarousel__slash {
+  opacity: 0.6;
+}
+
+.circularCarousel__digits {
+  display: inline-flex;
+}
+
+.circularCarousel__digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.circularCarousel__reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.circularCarousel__reel > span {
+  height: 1em;
+}
+
+.circularCarousel__live {
+  position: absolute;
+  width: 0.07vw;
+  height: 0.07vw;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes circularCarouselTitle {
+  from {
+    opacity: 0;
+    transform: translateY(0.56vw);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes circularCarouselReveal {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Мобильный макет — 375: 1px = 0.2667vw */
+@media (max-width: 700px) {
+  .circularCarousel {
+    height: 100vw; /* 375 */
+  }
+
+  .circularCarousel:focus-visible {
+    box-shadow: inset 0 0 0 0.53vw var(--accent);
+    border-radius: 4.27vw;
+  }
+
+  .circularCarousel__caption {
+    bottom: 2.13vw; /* 8 */
+    gap: 1.6vw; /* 6 */
+    padding: 0 4.27vw;
+  }
+
+  .circularCarousel__title {
+    gap: 1.07vw; /* 4 */
+    font-size: 4.53vw; /* 17 */
+  }
+
+  .circularCarousel__subtitle {
+    font-size: 2.93vw; /* 11 */
+  }
+
+  .circularCarousel__count {
+    font-size: 3.2vw; /* 12 */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circularCarousel__stage,
+  .circularCarousel__reel {
+    transition: none;
+  }
+
+  .circularCarousel__caption,
+  .circularCarousel__title {
+    animation: none;
+  }
+}

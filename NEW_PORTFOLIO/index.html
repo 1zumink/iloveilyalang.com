@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Илья Ланг&nbsp;— дизайнер</title>
+    <meta
+      name="description"
+      content="Илья Ланг — мультидисциплинарный дизайнер: веб и интерфейсы."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="stylesheets/style.css" />
+  </head>
+  <body>
+    <!-- Герой и «Обо мне»: герой залипает, «Обо мне» наезжает поверх него -->
+    <div class="stack">
+      <!-- ===================== ГЕРОЙ ===================== -->
+      <main class="hero">
+        <div class="hero__intro">
+          <p class="hero__hello">Привет! Меня зовут</p>
+          <h1 class="hero__name">Илья<br />Ланг</h1>
+          <p class="hero__role">
+            Мультидисциплинарный <span class="accent">дизайнер</span>,<br />
+            с&nbsp;уклоном в&nbsp;<span class="accent">веб</span> и&nbsp;<span class="accent">интерфейсы</span>
+          </p>
+        </div>
+
+        <!-- Персонаж: кадры из images/hero/frames рисует scripts.js,
+             фон-картинка — анфас на время загрузки и без JS -->
+        <canvas
+          class="hero__character"
+          width="1000"
+          height="1200"
+          role="img"
+          aria-label="3D-персонаж Ильи Ланга"
+        ></canvas>
+
+        <nav class="hero__socials" aria-label="Соцсети">
+          <!-- ЗАГЛУШКА: ссылка на Behance -->
+          <a class="hero__social" href="#">Behance</a>
+          <!-- ЗАГЛУШКА: ссылка на LinkedIn -->
+          <a class="hero__social" href="#">LinkedIn</a>
+          <!-- ЗАГЛУШКА: ссылка на Dprofile -->
+          <a class="hero__social" href="#">Dprofile</a>
+          <!-- ЗАГЛУШКА: ссылка на Instagram -->
+          <a class="hero__social" href="#">Instagram</a>
+          <a
+            class="hero__social"
+            href="https://t.me/kkklounada"
+            target="_blank"
+            rel="noopener"
+            >Telegram</a
+          >
+          <a class="hero__social" href="mailto:imlang2109@gmail.com">Почта</a>
+        </nav>
+      </main>
+
+      <!-- ===================== ОБО МНЕ + ДОСТИЖЕНИЯ ===================== -->
+      <section class="about" id="about">
+        <div class="about__text">
+          <h2 class="section__title" data-reveal>Обо мне</h2>
+          <p class="about__paragraph" data-reveal>
+            Мультидисциплинарный дизайнер: веб, интерфейсы и&nbsp;айдентика. Прежде
+            чем открыть Figma, разбираюсь, зачем и&nbsp;для&nbsp;кого делаю. Без&nbsp;этого
+            красивая картинка ничего не&nbsp;стоит.
+          </p>
+          <p class="about__paragraph" data-reveal>
+            Работаю в&nbsp;команде и&nbsp;соло: рисую, защищаю решения и&nbsp;довожу макеты до&nbsp;живого кода.
+            <span class="accent">Минимализм, сильная типографика и&nbsp;внимание к&nbsp;деталям</span>&nbsp;— моя база.
+          </p>
+        </div>
+
+        <div class="about__achievements">
+          <h3 class="about__subtitle" data-reveal>Достижения</h3>
+          <!-- Ветка: кружки чередуются слева/справа, линию между ними рисует scripts.js -->
+          <ol class="branch">
+            <li class="branch__item" data-reveal style="--i: 0">
+              <span class="branch__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                  <path d="M4 22h16" />
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                </svg>
+              </span>
+              <div class="branch__info">
+                <span class="branch__year">2026</span>
+                <h4 class="branch__name">Шорт-лист топ-5 на&nbsp;креатоне «Дизайн-цех», спецтрек «Киностудия Горького»</h4>
+                <p class="branch__meta">В&nbsp;команде · дизайнер мерча</p>
+                <!-- ЗАГЛУШКА: страница кейса -->
+                <a class="branch__link" href="#">Смотреть кейс →</a>
+              </div>
+            </li>
+            <li class="branch__item" data-reveal style="--i: 1">
+              <span class="branch__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                  <path d="M4 22h16" />
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                </svg>
+              </span>
+              <div class="branch__info">
+                <span class="branch__year">2026</span>
+                <h4 class="branch__name">Победа на&nbsp;креатоне «Дизайн-цех», трек «Долина Ростеха»</h4>
+                <p class="branch__meta">В&nbsp;команде · арт-директор</p>
+                <!-- ЗАГЛУШКА: страница кейса -->
+                <a class="branch__link" href="#">Смотреть кейс →</a>
+              </div>
+            </li>
+            <li class="branch__item" data-reveal style="--i: 2">
+              <span class="branch__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                  <path d="M4 22h16" />
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                </svg>
+              </span>
+              <div class="branch__info">
+                <span class="branch__year">2026</span>
+                <h4 class="branch__name">Победа на&nbsp;креатоне «Дизайн-цех», трек «Московский зоопарк»</h4>
+                <p class="branch__meta">В&nbsp;команде · арт-директор</p>
+                <!-- ЗАГЛУШКА: страница кейса -->
+                <a class="branch__link" href="#">Смотреть кейс →</a>
+              </div>
+            </li>
+            <li class="branch__item" data-reveal style="--i: 3">
+              <span class="branch__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                  <path d="M4 22h16" />
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                </svg>
+              </span>
+              <div class="branch__info">
+                <span class="branch__year">2026</span>
+                <h4 class="branch__name">Победа в&nbsp;конкурсе айдентики фестиваля «Нижний Новгород&nbsp;— столица российского дизайна»</h4>
+                <p class="branch__meta">В&nbsp;команде · дизайнер мерча</p>
+                <!-- ЗАГЛУШКА: страница кейса -->
+                <a class="branch__link" href="#">Смотреть кейс →</a>
+              </div>
+            </li>
+            <svg class="branch__line" aria-hidden="true" data-reveal><path /></svg>
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== КЕЙСЫ ===================== -->
+    <section class="cases" id="cases">
+      <div class="cases__head">
+        <h2 class="section__title" data-reveal>Кейсы</h2>
+        <div class="casesTabs" role="tablist" aria-label="Направление" data-reveal>
+          <span class="casesTabs__pill" aria-hidden="true"></span>
+          <button class="casesTabs__tab" type="button" role="tab" id="tab-comm" aria-selected="true" aria-controls="panel-comm">
+            Комдиз
+          </button>
+          <button class="casesTabs__tab" type="button" role="tab" id="tab-ux" aria-selected="false" aria-controls="panel-ux" tabindex="-1">
+            UX/UI
+          </button>
+        </div>
+      </div>
+
+      <!-- Комдиз: кейсы перенесены со старого сайта, обложки — сжатые копии в images/cases.
+           circularCarousel.js строит из этих карточек 3D-карусель и прячет сетку;
+           без JS остаётся обычная сетка -->
+      <div class="cases__panel cases__panel--carousel" role="tabpanel" id="panel-comm" aria-labelledby="tab-comm">
+        <div class="caseGrid" data-carousel-source>
+          <a class="caseCard" href="case-nizhniy.html" data-reveal style="--i: 0">
+            <img class="caseCard__cover" src="images/cases/nizhniy.jpg" alt="Нижний Новгород — золотая столица российского дизайна" loading="lazy" />
+            <span class="caseCard__tag">Айдентика и&nbsp;брендинг</span>
+            <h3 class="caseCard__title">Нижний Новгород</h3>
+          </a>
+          <a class="caseCard" href="case-tbank.html" data-reveal style="--i: 1">
+            <img class="caseCard__cover" src="images/cases/tbank.jpg" alt="Мерч для дизайнеров Т-Банка" loading="lazy" />
+            <span class="caseCard__tag">Мерч</span>
+            <h3 class="caseCard__title">Мерч для&nbsp;дизайнеров Т-Банка</h3>
+          </a>
+          <a class="caseCard" href="case-rostech.html" data-reveal style="--i: 2">
+            <img class="caseCard__cover" src="images/cases/rostech.jpg" alt="Рос.техно.сфера. — айдентика кампуса «Долины Ростеха»" loading="lazy" />
+            <span class="caseCard__tag">Айдентика и&nbsp;брендинг</span>
+            <h3 class="caseCard__title">Рос.техно.сфера.</h3>
+          </a>
+          <a class="caseCard" href="case-tsaritsyno.html" data-reveal style="--i: 0">
+            <img class="caseCard__cover" src="images/cases/tsaritsyno.jpg" alt="Мерч-система для музея-заповедника «Царицыно», построенная на архитектуре, природе и культурных кодах места. Для конкурса «Дизайн-цех»" loading="lazy" />
+            <span class="caseCard__tag">Мерч</span>
+            <h3 class="caseCard__title">Царицыно</h3>
+          </a>
+          <a class="caseCard" href="case-zoo.html" data-reveal style="--i: 1">
+            <img class="caseCard__cover" src="images/cases/zoo.jpg" alt="Мерч-система и концепция магазина для Московского зоопарка для конкурса «Дизайн-цех»" loading="lazy" />
+            <span class="caseCard__tag">Мерч</span>
+            <h3 class="caseCard__title">Московский зоопарк</h3>
+          </a>
+          <a class="caseCard" href="case-gorky.html" data-reveal style="--i: 2">
+            <img class="caseCard__cover" src="images/cases/gorky.jpg" alt="Редизайн айдентики Киностудии Горького для конкурса «Дизайн-цех»" loading="lazy" />
+            <span class="caseCard__tag">Айдентика и&nbsp;брендинг</span>
+            <h3 class="caseCard__title">Киностудия Горького</h3>
+          </a>
+        </div>
+      </div>
+      <div class="cases__panel" role="tabpanel" id="panel-ux" aria-labelledby="tab-ux" hidden>
+        <!-- ЗАГЛУШКА: кейсы по UX/UI -->
+        <p class="cases__empty">Кейсы по&nbsp;UX/UI скоро появятся</p>
+      </div>
+    </section>
+
+    <script src="javascripts/circularCarousel.js"></script>
+    <script src="javascripts/scripts.js"></script>
+  </body>
+</html>

@@ -26,7 +26,6 @@
   const path = (i) => `images/about/push/frame_${String(i).padStart(3, '0')}.webp`;
   const ctx = canvas.getContext('2d');
   const frames = [];
-  let ready = false;
   let ticking = false;
   let heroW = 30; // ширина персонажа, vw — считается в measure()
   let lastFrame = -1;
@@ -55,10 +54,15 @@
     return clamp01(-stuck / track);
   };
 
-  const drawFrame = (i) => {
-    if (!ready || i === lastFrame) return;
+  // если нужный кадр ещё грузится — ближайший уже загруженный перед ним,
+  // чтобы на медленной сети персонаж не пропадал, а просто шагал реже
+  const drawFrame = (want) => {
+    let i = want;
+    for (let k = 0; k < COUNT && !(frames[i] && frames[i].naturalWidth); k++) {
+      i = (i - 1 + COUNT) % COUNT;
+    }
     const img = frames[i];
-    if (!img || !img.naturalWidth) return;
+    if (!img || !img.naturalWidth || i === lastFrame) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     lastFrame = i;
@@ -90,36 +94,33 @@
   };
 
   const load = () => {
-    let left = COUNT;
+    let sized = false;
     for (let i = 0; i < COUNT; i++) {
       const img = new Image();
       img.decoding = 'async';
-      img.onload = img.onerror = () => {
-        left -= 1;
-        // пропорцию кадра берём у самих картинок
-        if (i === 0 && img.naturalWidth) {
+      img.onload = () => {
+        // пропорцию кадра берём у первой загруженной картинки
+        if (!sized) {
+          sized = true;
           wrap.style.setProperty('--push-ratio', String(img.naturalWidth / img.naturalHeight));
           measure();
         }
-        if (left === 0) {
-          ready = true;
-          measure();
-          render();
-        }
+        lastFrame = -1; // пришёл кадр — перерисовать, вдруг он ближе к нужному
+        onScroll();
       };
       img.src = path(i);
       frames.push(img);
     }
   };
 
-  // грузим кадры заранее — за два экрана до секции
+  // грузим кадры заранее — за три экрана до секции
   const near = new IntersectionObserver(
     (entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       near.disconnect();
       load();
     },
-    { rootMargin: '200% 0%' }
+    { rootMargin: '300% 0%' }
   );
   near.observe(wrap);
 

@@ -895,6 +895,25 @@ body.v2 ::-moz-selection {
   visibility: hidden;
 }
 
+/* Сидящий персонаж: статичная картинка, сидит на линии пола (низ сцены).
+   Чёрная одежда на почти чёрном фоне сливается — за ним мягкий светлый круг */
+.footerV2__stage--sit {
+  background: radial-gradient(ellipse 50% 45% at 50% 72%, rgba(255, 255, 255, 0.08), transparent);
+}
+
+/* по центру — через margin, а не translate: translate занят появлением (data-reveal) */
+.footerV2__sitter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: min(92cqh, 100cqw);
+  max-width: none;
+  margin: 0 auto;
+  pointer-events: none;
+}
+
 .footerV2__bottom {
   display: flex;
   grid-column: 1 / -1;
@@ -1359,9 +1378,9 @@ body.v2 ::-moz-selection {
     border-bottom-width: 0.27vw;
   }
 
-  /* пока персонажа футера нет — не оставлять пустой блок на телефоне */
-  .footerV2__stage--empty {
-    display: none;
+  /* сидящий персонаж почти квадратный — сцена ниже, чем была под падение */
+  .footerV2__stage--sit {
+    height: 96vw;
   }
 
   .footerV2__links {

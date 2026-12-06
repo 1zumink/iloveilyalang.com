@@ -236,11 +236,67 @@ body.v2 ::-moz-selection {
   padding: 2.78vw 5.56vw 8.33vw; /* 40 80 120 */
   background: #fff;
   color: var(--ink);
-  /* наезжает на конец дорожки героя: к тому моменту сцена уже пустая,
-     и без этого после улёта оставался целый пустой экран */
+}
+
+/* ---------- Толчок: персонаж выталкивает «Обо мне» вправо ----------
+   Обёртка наезжает на конец дорожки героя: к тому моменту сцена уже пустая,
+   и без этого после улёта оставался целый пустой экран.
+   Дорожка включается классом is-push (ставит about-push.js): к высоте
+   секции добавляется --push-track скролла, секция залипает, когда её низ доходит
+   до низа экрана (--about-h — её высота, в vw), и уезжает вправо.
+   Без JS и при reduced-motion — обычный поток без толчка. */
+.aboutPush {
   position: relative;
   z-index: 1;
   margin-top: -55vh;
+  --push-track: 150vh;
+}
+
+.aboutPush.is-push {
+  /* высота, а не padding: sticky держится только в контентной части обёртки */
+  height: calc(var(--about-h, 100vh) + var(--push-track));
+  overflow-x: clip; /* уехавшая секция не даёт горизонтального скролла */
+}
+
+.aboutPush.is-push .aboutV2 {
+  position: sticky;
+  top: calc(100vh - var(--about-h, 100vh));
+  /* на телефоне высота экрана меняется с панелью браузера — берём текущую */
+  top: calc(100dvh - var(--about-h, 100vh));
+  /* край белой секции на белом не виден — мягкая тень, как стена в видео;
+     --push-shadow растёт с началом толчка */
+  box-shadow: -1.5vw 0 4vw rgba(18, 18, 18, var(--push-shadow, 0));
+  will-change: translate;
+}
+
+/* кейсы поднимаются из-под уезжающей секции: к концу толчка их верх
+   ровно у верха экрана, без пустого экрана между */
+.aboutPush.is-push + .casesV2 {
+  position: relative;
+  margin-top: -100vh;
+}
+
+/* персонаж — поверх всего, у низа экрана; ладони на правом краю кадра
+   (кадры — images/about/push, нарезка tools/cut-push-frames.py) */
+.aboutPush__hero {
+  display: none;
+}
+
+.aboutPush.is-push .aboutPush__hero {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 3;
+  display: block;
+  height: 62vh;
+  aspect-ratio: var(--push-ratio, 0.8);
+  visibility: hidden;
+  pointer-events: none;
+  will-change: translate;
+}
+
+.aboutPush.is-push .aboutPush__hero.is-active {
+  visibility: visible;
 }
 
 .aboutV2__muted {
@@ -966,8 +1022,17 @@ body.v2 ::-moz-selection {
   /* Обо мне — столбиком */
   .aboutV2 {
     grid-template-columns: 1fr;
-    margin-top: -45vh;
     padding: 16vw 8vw; /* 60 30 */
+  }
+
+  .aboutPush {
+    margin-top: -45vh;
+    --push-track: 120vh;
+  }
+
+  .aboutPush.is-push .aboutPush__hero {
+    width: 64vw;
+    height: auto;
   }
 
   .aboutV2 > * {
@@ -1334,7 +1399,7 @@ body.v2 ::-moz-selection {
   }
 
   /* без дорожки наезжать не на что — иначе закроет героя */
-  .aboutV2 {
+  .aboutPush {
     margin-top: 0;
   }
 

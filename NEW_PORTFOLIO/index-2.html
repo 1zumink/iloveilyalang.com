@@ -90,6 +90,9 @@
     <!-- ===================== ОБО МНЕ (вариант 2) =====================
          Редакционная сетка по референсам: метки, крупное заявление,
          фото от края, таблица достижений, нумерованные качества -->
+    <!-- Обёртка — «дорожка» толчка: в конце секция залипает, персонаж
+         выходит слева и выталкивает её вправо (javascripts/about-push.js) -->
+    <div class="aboutPush">
     <section class="aboutV2" id="about">
       <h2 class="aboutV2__title" data-reveal>[Обо мне]</h2>
       <p class="aboutV2__statement" data-reveal>
@@ -163,6 +166,8 @@
         </div>
       </div>
     </section>
+      <canvas class="aboutPush__hero" aria-hidden="true"></canvas>
+    </div>
 
     <!-- ===================== КЕЙСЫ (вариант 2) =====================
          Та же редакционная сетка, что у «Обо мне»: метки, заголовок,
@@ -578,6 +583,7 @@
     <script src="javascripts/scripts.js"></script>
     <script src="javascripts/fall.js"></script>
     <script src="javascripts/about-v2.js"></script>
+    <script src="javascripts/about-push.js"></script>
     <script src="javascripts/cases-v2.js"></script>
     <script src="javascripts/footer-v2.js"></script>
   </body>

@@ -23,7 +23,7 @@ SLUGS = [
     'spark-site', 'orbital', 'letmeout', 'inkspace', 'tib', 'ggup',
     # вайб-код — проекты, собранные с ИИ-агентом (третья вкладка на index-2)
     'vibe-deepvecfont', 'vibe-clearframe', 'vibe-ggup', 'vibe-citysynth', 'vibe-tib',
-    'vibe-striker', 'vibe-letmeout', 'vibe-lavka', 'vibe-tibs', 'vibe-deadlines',
+    'vibe-striker', 'vibe-letmeout', 'vibe-lavka', 'vibe-deadlines',
     'vibe-portfolio',
 ]
 

@@ -1,0 +1,529 @@
+/* ============================================================
+   Striker — frontend logic
+   ============================================================ */
+const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#050505"); tg.setBackgroundColor("#050505"); } catch (e) {} }
+
+/* ---- dev identity (browser fallback when not inside Telegram) ---- */
+function devId() {
+  let id = localStorage.getItem("striker_dev_id");
+  if (!id) { id = "u" + Math.random().toString(36).slice(2, 11); localStorage.setItem("striker_dev_id", id); }
+  return id;
+}
+
+async function api(path, opts = {}) {
+  const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
+  if (tg && tg.initData) headers["X-Telegram-Init-Data"] = tg.initData;
+  headers["X-Dev-Id"] = devId();
+  const res = await fetch(path, { ...opts, headers });
+  let data = null;
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) throw Object.assign(new Error("api"), { status: res.status, data });
+  return data;
+}
+
+function haptic(type = "light") {
+  try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(type); } catch (e) {}
+}
+function notify(type = "success") {
+  try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred(type); } catch (e) {}
+}
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+
+/* ---- accents ---- */
+const ACCENTS = {
+  ember:  { color: "#ff6a3d", glow: "rgba(255,106,61,.65)" },
+  violet: { color: "#9a7bff", glow: "rgba(154,123,255,.6)" },
+  mint:   { color: "#46e6b0", glow: "rgba(70,230,176,.55)" },
+  gold:   { color: "#ffc24b", glow: "rgba(255,194,75,.6)" },
+};
+function applyAccent(key) {
+  const a = ACCENTS[key] || ACCENTS.ember;
+  document.documentElement.style.setProperty("--accent", a.color);
+  document.documentElement.style.setProperty("--accent-glow", a.glow);
+}
+
+const AVATARS = ["🔥","⚡","🦊","🐉","🦅","🐺","🏃","💪","🧗","🎯","🚀","🌊","🐲","🦁","🥷","🧠","☄️","🦾","🏆","🎸","📚","🧘"];
+const RUN_EMOJI = ["🔥","🏃","💪","📚","🧘","💧","🏋️","🚭","🌅","✍️","🎯","🧠","🥗","💤","🎸","💻","🏊","🚴"];
+
+let STATE = { user: null, pendingJoin: null };
+
+/* ---- toast ---- */
+let toastT;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* ---- humanize ---- */
+function freqLabel(h) {
+  if (h === 24) return "каждый день";
+  if (h === 12) return "2 раза в день";
+  if (h === 48) return "раз в 2 дня";
+  if (h === 168) return "раз в неделю";
+  if (h % 24 === 0) return `раз в ${h / 24} дн.`;
+  return `каждые ${h} ч`;
+}
+function regenLabel(h) {
+  if (h % 24 === 0 && h >= 24) return `жизнь восстанавливается за ${h / 24} дн.`;
+  return `жизнь восстанавливается за ${h} ч`;
+}
+function fmtLeft(sec) {
+  if (sec <= 0) return "период закрыт";
+  const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60);
+  if (d > 0) return `осталось ${d}д ${h}ч`;
+  if (h > 0) return `осталось ${h}ч ${m}м`;
+  return `осталось ${m}м`;
+}
+function hearts(lives, max) {
+  let s = "";
+  for (let i = 0; i < max; i++) s += `<span class="heart ${i < lives ? "on" : ""}">❤️</span>`;
+  return s;
+}
+
+/* ============================================================
+   ONBOARDING
+   ============================================================ */
+function setupOnboarding() {
+  const ob = { avatar: "🔥", accent: "ember", nick: "" };
+  const grid = $("#avatarGrid"); grid.innerHTML = "";
+  AVATARS.forEach((e, i) => {
+    const c = el("div", "emoji-cell" + (e === ob.avatar ? " sel" : ""), e);
+    c.onclick = () => {
+      ob.avatar = e; haptic();
+      $$(".emoji-cell", grid).forEach(x => x.classList.remove("sel"));
+      c.classList.add("sel");
+      $("#obAvatarPreview").textContent = e;
+      $("#obAvatarPreview").classList.add("pop"); setTimeout(() => $("#obAvatarPreview").classList.remove("pop"), 500);
+    };
+    grid.appendChild(c);
+  });
+
+  const row = $("#accentRow"); row.innerHTML = "";
+  Object.entries(ACCENTS).forEach(([k, a]) => {
+    const d = el("div", "accent-dot" + (k === ob.accent ? " sel" : ""));
+    d.style.background = `radial-gradient(circle at 30% 30%, ${a.color}, ${a.color}99)`;
+    d.onclick = () => {
+      ob.accent = k; haptic(); applyAccent(k);
+      $$(".accent-dot", row).forEach(x => x.classList.remove("sel"));
+      d.classList.add("sel");
+    };
+    row.appendChild(d);
+  });
+
+  const nick = $("#nickInput");
+  nick.oninput = () => { $("#obNamePreview").textContent = nick.value.trim() || "Твой ник"; };
+
+  $("#obSubmit").onclick = async () => {
+    const nickname = nick.value.trim();
+    if (!nickname) { toast("Введи ник"); notify("error"); nick.focus(); return; }
+    haptic("medium");
+    try {
+      const r = await api("/api/onboard", { method: "POST", body: JSON.stringify({ nickname, avatar: ob.avatar, accent: ob.accent }) });
+      STATE.user = r.user;
+      $("#onboarding").classList.add("hidden");
+      enterApp();
+    } catch (e) { toast("Ошибка, попробуй ещё раз"); }
+  };
+  applyAccent(ob.accent);
+}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+function switchTab(tab) {
+  $("#screen-runs").classList.toggle("hidden", tab !== "runs");
+  $("#screen-profile").classList.toggle("hidden", tab !== "profile");
+  $$(".dock-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  haptic();
+  if (tab === "runs") loadRuns();
+  if (tab === "profile") loadProfile();
+}
+
+/* ============================================================
+   RUNS
+   ============================================================ */
+async function loadRuns() {
+  let data;
+  try { data = await api("/api/runs"); } catch (e) { return; }
+  const list = $("#runsList"); list.innerHTML = "";
+  if (!data.runs.length) {
+    const e = el("div", "empty", `
+      <div class="empty-ico">🔥</div>
+      <h3>Пока ни одного забега</h3>
+      <p>Создай свою серию или присоединись к забегу друга по коду.</p>`);
+    const b = el("button", "cta", `<span>Создать забег</span><span class="cta-icon">＋</span>`);
+    b.onclick = openCreate; e.appendChild(b);
+    list.appendChild(e);
+    return;
+  }
+  data.runs.forEach((r, i) => list.appendChild(renderRunCard(r, i)));
+  startTicker();
+}
+
+function renderRunCard(r, i = 0) {
+  const burned = r.status !== "active";
+  const card = el("div", "bezel run-card" + (burned ? " burned" : ""));
+  card.style.animationDelay = (i * 60) + "ms";
+  const deadline = Math.floor(Date.now() / 1000) + r.seconds_left;
+
+  let actionHTML;
+  if (burned) {
+    actionHTML = `<button class="check-btn dead" disabled>${r.status === "completed" ? "✓ Завершён" : "Сгорел"}</button>`;
+  } else if (r.checked_in) {
+    actionHTML = `<button class="check-btn done" disabled>✓ Готово</button>`;
+  } else {
+    actionHTML = `<button class="check-btn" data-check="${r.id}">Отметиться</button>`;
+  }
+
+  card.innerHTML = `
+    <div class="core">
+      <div class="run-top">
+        <div class="run-emoji">${r.emoji || "🔥"}</div>
+        <div class="run-meta">
+          <div class="run-name">${esc(r.title)}</div>
+          <div class="run-sub">${freqLabel(r.period_hours)} · ${r.members} участн.</div>
+        </div>
+        <div class="lives">${hearts(r.lives, r.max_lives)}</div>
+      </div>
+      <div class="run-foot">
+        <span class="streak-badge ${r.streak > 0 ? "live" : ""}">🔥 ${r.streak}</span>
+        <span class="timer" data-deadline="${deadline}">${burned ? "" : fmtLeft(r.seconds_left)}</span>
+        ${actionHTML}
+      </div>
+    </div>`;
+
+  card.querySelector(".core").addEventListener("click", (ev) => {
+    if (ev.target.closest("[data-check]")) return;
+    openDetail(r.id);
+  });
+  const cb = card.querySelector("[data-check]");
+  if (cb) cb.onclick = (ev) => { ev.stopPropagation(); doCheckin(r.id, cb); };
+  return card;
+}
+
+async function doCheckin(runId, btn) {
+  haptic("medium");
+  if (btn) { btn.disabled = true; btn.textContent = "…"; }
+  try {
+    const r = await api(`/api/runs/${runId}/checkin`, { method: "POST" });
+    notify("success");
+    toast("🔥 Отмечено! Серия растёт");
+    loadRuns();
+  } catch (e) {
+    notify("error");
+    toast(e.data && e.data.error === "run_over" ? "Этот забег уже закрыт" : "Не удалось отметиться");
+    loadRuns();
+  }
+}
+
+/* live countdown ticker */
+let tickerId;
+function startTicker() {
+  clearInterval(tickerId);
+  tickerId = setInterval(() => {
+    $$(".timer[data-deadline]").forEach(t => {
+      const left = +t.dataset.deadline - Math.floor(Date.now() / 1000);
+      if (t.textContent) t.textContent = fmtLeft(left);
+    });
+  }, 1000 * 30);
+}
+
+/* ============================================================
+   PROFILE
+   ============================================================ */
+async function loadProfile() {
+  let data;
+  try { data = await api("/api/me"); } catch (e) { return; }
+  const u = data.user, s = data.stats;
+  $("#pAvatar").textContent = u.avatar || "🔥";
+  $("#pName").textContent = u.nickname || "striker";
+  $("#pTag").textContent = "@" + (u.nickname || "striker").toLowerCase().replace(/\s+/g, "_");
+
+  const grid = $("#statGrid"); grid.innerHTML = "";
+  const cards = [
+    { n: s.active, l: "активных забегов", accent: true },
+    { n: s.completed + "/" + s.member_of, l: "пройдено серий" },
+    { n: s.best_streak, l: "лучшая серия 🔥", accent: true },
+    { n: s.total_checkins, l: "всего отметок" },
+    { n: s.owned, l: "создано забегов", wide: true },
+  ];
+  cards.forEach((c, i) => {
+    const w = el("div", "bezel stat" + (c.wide ? " wide" : ""));
+    w.style.animationDelay = (i * 50) + "ms";
+    w.innerHTML = `<div class="core"><div class="stat-num ${c.accent ? "accent" : ""}">${c.n}</div><div class="stat-lbl">${c.l}</div></div>`;
+    grid.appendChild(w);
+  });
+}
+
+/* ============================================================
+   RUN DETAIL SHEET
+   ============================================================ */
+function openSheet(target, html) {
+  const wrap = $("#" + target);
+  $("#" + (target === "sheet" ? "sheetBody" : "modalBody")).innerHTML = `<div class="sheet-grab"></div>` + html;
+  wrap.classList.remove("hidden");
+  wrap.querySelector(".sheet-backdrop").onclick = () => closeSheet(target);
+}
+function closeSheet(target) { $("#" + target).classList.add("hidden"); }
+
+async function openDetail(runId) {
+  haptic();
+  let data;
+  try { data = await api(`/api/runs/${runId}`); } catch (e) { toast("Не удалось открыть"); return; }
+  const r = data.run;
+  const burned = r.status !== "active";
+
+  const lb = r.leaderboard.map((m, i) => `
+    <div class="lb-row ${m.is_me ? "me" : ""} ${m.status !== "active" ? "dead" : ""}">
+      <div class="lb-rank">${i + 1}</div>
+      <div class="lb-av">${m.avatar || "🔥"}</div>
+      <div class="lb-name">${esc(m.nickname || "striker")}${m.is_me ? " <small>это ты</small>" : ` <small>${hearts(m.lives, r.max_lives)}</small>`}</div>
+      <div class="lb-streak">🔥 ${m.streak}</div>
+    </div>`).join("");
+
+  let action;
+  if (burned) action = `<button class="cta ghost" disabled><span>${r.status === "completed" ? "Забег завершён" : "Забег сгорел"}</span></button>`;
+  else if (r.checked_in) action = `<button class="cta ghost" disabled><span>✓ Отмечено в этом периоде</span></button>`;
+  else action = `<button class="cta" id="detailCheck"><span>Отметиться</span><span class="cta-icon">🔥</span></button>`;
+
+  const joinLink = `${location.origin}${location.pathname}?join=${r.share_code}`;
+
+  openSheet("sheet", `
+    <div class="detail-hero">
+      <div class="detail-emoji">${r.emoji || "🔥"}</div>
+      <div>
+        <div class="detail-name">${esc(r.title)}</div>
+        <div class="detail-theme">${r.theme ? esc(r.theme) + " · " : ""}${freqLabel(r.period_hours)}</div>
+      </div>
+    </div>
+    ${r.goal ? `<div class="detail-goal">🎯 ${esc(r.goal)}</div>` : ""}
+    <div class="detail-stats">
+      <div class="dstat"><div class="dstat-num">${hearts(r.lives, r.max_lives)}</div><div class="dstat-lbl">жизни</div></div>
+      <div class="dstat"><div class="dstat-num">🔥 ${r.streak}</div><div class="dstat-lbl">серия</div></div>
+      <div class="dstat"><div class="dstat-num">${r.best_streak}</div><div class="dstat-lbl">рекорд</div></div>
+    </div>
+    <div class="rule-box">${regenLabel(r.regen_hours)}. Пропустишь период — теряешь жизнь. На нуле забег сгорает.</div>
+    ${action}
+    <div class="share-box">
+      <span class="share-code">${joinLink}</span>
+      <button class="copy-btn" id="copyLink">Копировать</button>
+    </div>
+    <div class="lb-title">таблица серии · ${r.members} участн.</div>
+    ${lb}
+  `);
+
+  const dc = $("#detailCheck");
+  if (dc) dc.onclick = async () => {
+    dc.disabled = true;
+    await doCheckin(runId, null);
+    closeSheet("sheet"); openDetail(runId);
+  };
+  $("#copyLink").onclick = () => shareRun(r.share_code, r.title);
+}
+
+function shareRun(code, title) {
+  const link = `${location.origin}${location.pathname}?join=${code}`;
+  const text = `Залетай в мой забег «${title}» в Striker 🔥`;
+  if (tg) {
+    try { tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`); return; } catch (e) {}
+  }
+  navigator.clipboard && navigator.clipboard.writeText(link);
+  toast("Ссылка скопирована");
+  haptic();
+}
+
+/* ============================================================
+   CREATE RUN
+   ============================================================ */
+function openCreate() {
+  haptic();
+  const f = { emoji: "🔥", period_hours: 24, max_lives: 3 };
+  const emojiCells = RUN_EMOJI.map(e => `<div class="emoji-cell ${e === f.emoji ? "sel" : ""}" data-e="${e}">${e}</div>`).join("");
+  const freqs = [[12, "2×/день"], [24, "Каждый день"], [48, "Раз в 2 дня"], [168, "Раз в неделю"]];
+  const freqBtns = freqs.map(([h, l]) => `<button class="seg-btn ${h === f.period_hours ? "sel" : ""}" data-freq="${h}">${l}</button>`).join("");
+  const lives = [1, 3, 5].map(n => `<button class="seg-btn ${n === f.max_lives ? "sel" : ""}" data-lives="${n}">${"❤️".repeat(n)}</button>`).join("");
+
+  openSheet("modal", `
+    <div class="sheet-title">Новый забег</div>
+    <div class="sheet-desc">Серия челленджей для тебя и друзей.</div>
+
+    <div class="form-row">
+      <label class="field-label">Иконка</label>
+      <div class="emoji-grid" id="cEmoji">${emojiCells}</div>
+    </div>
+    <div class="form-row">
+      <label class="field-label">Название</label>
+      <div class="bezel input-bezel"><input id="cTitle" class="input" maxlength="60" placeholder="напр. 10к шагов" /></div>
+    </div>
+    <div class="form-row">
+      <label class="field-label">Тематика</label>
+      <div class="bezel input-bezel"><input id="cTheme" class="input" maxlength="40" placeholder="спорт, чтение, отказ от сахара…" /></div>
+    </div>
+    <div class="form-row">
+      <label class="field-label">Цель</label>
+      <div class="bezel input-bezel"><input id="cGoal" class="input" maxlength="140" placeholder="что считается выполненным?" /></div>
+    </div>
+    <div class="form-row">
+      <label class="field-label">Как часто отмечаться</label>
+      <div class="seg" id="cFreq">${freqBtns}</div>
+    </div>
+    <div class="form-row">
+      <label class="field-label">Жизни</label>
+      <div class="seg" id="cLives">${lives}</div>
+    </div>
+    <button class="cta" id="cCreate" style="margin-top:8px"><span>Запустить забег</span><span class="cta-icon">🚀</span></button>
+  `);
+
+  segWire("#cEmoji", ".emoji-cell", "e", v => f.emoji = v, true);
+  segWire("#cFreq", ".seg-btn", "freq", v => f.period_hours = +v);
+  segWire("#cLives", ".seg-btn", "lives", v => f.max_lives = +v);
+
+  $("#cCreate").onclick = async () => {
+    const title = $("#cTitle").value.trim();
+    if (!title) { toast("Введи название"); notify("error"); return; }
+    haptic("medium");
+    const body = {
+      title, emoji: f.emoji,
+      theme: $("#cTheme").value.trim(),
+      goal: $("#cGoal").value.trim(),
+      period_hours: f.period_hours,
+      max_lives: f.max_lives,
+      regen_hours: f.period_hours * 3,
+    };
+    try {
+      const r = await api("/api/runs", { method: "POST", body: JSON.stringify(body) });
+      notify("success");
+      closeSheet("modal");
+      switchTab("runs");
+      toast("Забег создан! Зови друзей 🔥");
+      setTimeout(() => openDetail(r.run.id), 400);
+    } catch (e) { toast("Не удалось создать"); }
+  };
+}
+
+function segWire(scope, sel, attr, cb, emoji) {
+  $$(`${scope} ${sel}`).forEach(b => {
+    b.onclick = () => {
+      haptic();
+      $$(`${scope} ${sel}`).forEach(x => x.classList.remove("sel"));
+      b.classList.add("sel");
+      cb(b.dataset[attr]);
+    };
+  });
+}
+
+/* ============================================================
+   JOIN BY CODE
+   ============================================================ */
+function openJoinPrompt() {
+  haptic();
+  openSheet("modal", `
+    <div class="sheet-title">Войти по коду</div>
+    <div class="sheet-desc">Вставь ссылку или код забега от друга.</div>
+    <div class="form-row">
+      <div class="bezel input-bezel"><input id="jCode" class="input" placeholder="код или ссылка" /></div>
+    </div>
+    <button class="cta" id="jGo"><span>Найти забег</span><span class="cta-icon">→</span></button>
+  `);
+  $("#jGo").onclick = () => {
+    let v = $("#jCode").value.trim();
+    const m = v.match(/join=([^&\s]+)/);
+    if (m) v = m[1];
+    if (!v) { toast("Введи код"); return; }
+    closeSheet("modal");
+    showJoinPreview(v);
+  };
+}
+
+async function showJoinPreview(code) {
+  let data;
+  try { data = await api(`/api/join/${encodeURIComponent(code)}`); }
+  catch (e) { toast("Забег не найден"); notify("error"); return; }
+  const r = data.run;
+  openSheet("modal", `
+    <div class="detail-hero">
+      <div class="detail-emoji">${r.emoji || "🔥"}</div>
+      <div>
+        <div class="detail-name">${esc(r.title)}</div>
+        <div class="detail-theme">от ${esc(r.owner_name || "striker")} · ${r.members} участн.</div>
+      </div>
+    </div>
+    ${r.goal ? `<div class="detail-goal">🎯 ${esc(r.goal)}</div>` : ""}
+    <div class="rule-box">${freqLabel(r.period_hours)} · <b>${r.max_lives}</b> ❤️ · ${regenLabel(r.regen_hours)}.</div>
+    ${r.already_member
+      ? `<button class="cta ghost" id="jOpen"><span>Ты уже в забеге — открыть</span></button>`
+      : `<button class="cta" id="jJoin"><span>Присоединиться</span><span class="cta-icon">🔥</span></button>`}
+  `);
+  const join = $("#jJoin");
+  if (join) join.onclick = async () => {
+    haptic("medium");
+    try {
+      const res = await api(`/api/join/${encodeURIComponent(code)}`, { method: "POST" });
+      notify("success"); closeSheet("modal"); switchTab("runs");
+      toast("Ты в забеге! 🔥");
+      setTimeout(() => openDetail(res.run.id), 400);
+    } catch (e) { toast("Не удалось войти"); }
+  };
+  const open = $("#jOpen");
+  if (open) open.onclick = async () => {
+    const res = await api(`/api/join/${encodeURIComponent(code)}`, { method: "POST" });
+    closeSheet("modal"); switchTab("runs"); setTimeout(() => openDetail(res.run.id), 300);
+  };
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+function esc(s) { return (s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function enterApp() {
+  $("#app").classList.remove("hidden");
+  applyAccent(STATE.user.accent || "ember");
+  switchTab("runs");
+  // pending join from share link
+  if (STATE.pendingJoin) {
+    const code = STATE.pendingJoin; STATE.pendingJoin = null;
+    setTimeout(() => showJoinPreview(code), 500);
+  }
+}
+
+function wireGlobal() {
+  $$(".dock-btn").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+  $("#createBtn").onclick = openCreate;
+  $("#createBtnProfile").onclick = openCreate;
+  $("#joinBtn").onclick = openJoinPrompt;
+}
+
+async function boot() {
+  wireGlobal();
+  // detect join code
+  const url = new URL(location.href);
+  let join = url.searchParams.get("join");
+  if (!join && tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) join = tg.initDataUnsafe.start_param;
+  if (join) STATE.pendingJoin = join;
+
+  try {
+    const r = await api("/api/auth", { method: "POST" });
+    STATE.user = r.user;
+  } catch (e) {
+    // brand-new identity: auth still creates a shell user, so retry once
+    try { const r = await api("/api/auth", { method: "POST" }); STATE.user = r.user; } catch (e2) {}
+  }
+
+  setTimeout(() => $("#splash").classList.add("gone"), 700);
+
+  if (!STATE.user || !STATE.user.onboarded) {
+    setTimeout(() => {
+      $("#onboarding").classList.remove("hidden");
+      setupOnboarding();
+    }, 700);
+  } else {
+    setTimeout(enterApp, 700);
+  }
+}
+
+boot();

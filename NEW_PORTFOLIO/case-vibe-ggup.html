@@ -31,6 +31,7 @@
           <li><b>Роль:</b> продукт, дизайн, постановка задач, проверка</li>
           <li><b>Стек:</b> Expo 57, React Native, TypeScript, Skia, Reanimated, Supabase</li>
           <li><b>ИИ:</b> Claude Code, CLAUDE.md и&nbsp;AGENTS.md, Supabase MCP</li>
+          <li><b>Модель:</b> Claude Opus&nbsp;5</li>
           <li><b>Год:</b> 2026</li>
         </ul>
       </div>
@@ -46,12 +47,62 @@
         </div>
         <div class="caseStory__block">
           <span class="caseStory__block-label">Роль ИИ</span>
-          <p>Проект ведётся с&nbsp;Claude Code. В&nbsp;CLAUDE.md&nbsp;— карта кода, правила дизайна и&nbsp;игровая логика, поэтому агент знает, где что&nbsp;лежит и&nbsp;какие решения нельзя ломать: например, «никаких эмодзи» или&nbsp;«состояние игры меняется только через RPC». Supabase подключён к&nbsp;агенту через MCP: схема базы и&nbsp;документация доступны прямо из&nbsp;сессии.</p>
+          <p>Проект ведётся с&nbsp;Claude Code на&nbsp;Claude Opus&nbsp;5. В&nbsp;CLAUDE.md&nbsp;— карта кода, правила дизайна и&nbsp;игровая логика, поэтому агент знает, где что&nbsp;лежит и&nbsp;какие решения нельзя ломать: например, «никаких эмодзи» или&nbsp;«состояние игры меняется только через RPC». Supabase подключён к&nbsp;агенту через MCP: схема базы и&nbsp;документация доступны прямо из&nbsp;сессии.</p>
         </div>
         <div class="caseStory__block">
           <span class="caseStory__block-label">Результат</span>
           <p>Android-приложение с&nbsp;друзьями, общими фигурами на&nbsp;двоих, стриками, мини-приложениями (магазин наград, калории, фит-чеки), тремя виджетами и&nbsp;двусторонней синхронизацией задач с&nbsp;TIB. Релизы 1.1.0 и&nbsp;1.2.0 с&nbsp;баннером обновления внутри приложения.</p>
         </div>
+      </div>
+
+      <section class="casePlayer is-mobile" data-player="site" data-src="demos/ggup/" data-live="https://iloveilyalang.com/demos/ggup/" data-title="GG UP" aria-label="Прототип GG UP прямо на странице">
+        <div class="casePlayer__bar">
+          <span class="casePlayer__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="casePlayer__url">iloveilyalang.com/demos/ggup</span>
+          <div class="casePlayer__modes" role="group" aria-label="Ширина экрана">
+            <button type="button" class="casePlayer__mode" data-mode="desktop" aria-pressed="false">Десктоп</button>
+            <button type="button" class="casePlayer__mode" data-mode="mobile" aria-pressed="true">Мобилка</button>
+          </div>
+          <button type="button" class="casePlayer__reload" aria-label="Перезапустить прототип">&#8635;</button>
+          <a class="casePlayer__open" href="demos/ggup/" target="_blank" rel="noopener">Открыть &nearr;</a>
+        </div>
+        <div class="casePlayer__stage">
+          <div class="casePlayer__screen">
+            <img class="casePlayer__poster" src="cases/GG/GG_v1.jpg" alt="" loading="lazy" />
+            <button type="button" class="casePlayer__start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>Открыть приложение</button>
+          </div>
+        </div>
+        <p class="casePlayer__note">Веб-сборка в&nbsp;демо-режиме: вместо Supabase&nbsp;— база в&nbsp;памяти с&nbsp;теми&nbsp;же&nbsp;правилами игры. Отмечайте задачи и&nbsp;привычки&nbsp;— фигура дорисовывается, а&nbsp;после цветения приходят монеты. Данные выдуманные, после перезагрузки всё сбрасывается.</p>
+      </section>
+
+      <h2 class="caseStory__heading">Экраны</h2>
+
+      <div class="caseStory__text caseStory__text--column">
+        <p>Сняты с&nbsp;веб-сборки в&nbsp;демо-режиме: неделя в&nbsp;процессе и&nbsp;после цветения, задачи, привычки, дедлайны, общий цветок с&nbsp;другом и&nbsp;миниаппы. Виджеты и&nbsp;уведомления есть только в&nbsp;Android-версии.</p>
+      </div>
+
+      <div class="caseStory__row">
+        <img src="cases/GG/GG_v1.jpg" width="780" height="1688" style="flex-grow: 0.462" alt="Фигура недели: 29 линий из 37" loading="lazy" />
+        <img src="cases/GG/GG_v2.jpg" width="780" height="1688" style="flex-grow: 0.462" alt="Задачи недели" loading="lazy" />
+        <img src="cases/GG/GG_v3.jpg" width="780" height="1688" style="flex-grow: 0.462" alt="Привычки по периодам" loading="lazy" />
+      </div>
+
+      <div class="caseStory__row">
+        <img src="cases/GG/GG_v4.jpg" width="780" height="1688" style="flex-grow: 0.462" alt="Дедлайны" loading="lazy" />
+        <img src="cases/GG/GG_v5.jpg" width="780" height="1688" style="flex-grow: 0.462" alt="Фигура расцвела: монеты и стрик" loading="lazy" />
+        <img src="cases/GG/GG_v6.jpg" width="780" height="1688" style="flex-grow: 0.462" alt="Итоги недели по дням" loading="lazy" />
+      </div>
+
+      <div class="caseStory__row">
+        <img src="cases/GG/GG_v7.jpg" width="780" height="1688" style="flex-grow: 0.462" alt="Галерея прошлых недель" loading="lazy" />
+        <img src="cases/GG/GG_v8.jpg" width="780" height="1688" style="flex-grow: 0.462" alt="Общий цветок с другом" loading="lazy" />
+        <img src="cases/GG/GG_v9.jpg" width="780" height="1688" style="flex-grow: 0.462" alt="Миниаппы" loading="lazy" />
+      </div>
+
+      <div class="caseStory__row">
+        <img src="cases/GG/GG_v10.jpg" width="780" height="1688" style="flex-grow: 0.462" alt="Магазин наград" loading="lazy" />
+        <img src="cases/GG/GG_v11.jpg" width="780" height="1688" style="flex-grow: 0.462" alt="Калории" loading="lazy" />
+        <img src="cases/GG/GG_v12.jpg" width="780" height="1688" style="flex-grow: 0.462" alt="Фит-чеки с другом" loading="lazy" />
       </div>
 
       <h2 class="caseStory__heading">Генератор фигур</h2>

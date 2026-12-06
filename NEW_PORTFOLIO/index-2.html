@@ -170,7 +170,7 @@
     <section class="casesV2" id="cases" aria-label="Кейсы">
       <div class="casesV2__meta" data-reveal>
         <span>[Кейсы]</span>
-        <span>24 работы</span>
+        <span>23 работы</span>
         <span>2026</span>
       </div>
 
@@ -179,7 +179,7 @@
         <div class="casesTabs" role="tablist" aria-label="Направление" data-reveal>
           <button class="casesTabs__tab" type="button" role="tab" id="tab-comm" aria-selected="true" aria-controls="panel-comm">Комдиз [07]</button>
           <button class="casesTabs__tab" type="button" role="tab" id="tab-ux" aria-selected="false" aria-controls="panel-ux" tabindex="-1">UX/UI [06]</button>
-          <button class="casesTabs__tab" type="button" role="tab" id="tab-vibe" aria-selected="false" aria-controls="panel-vibe" tabindex="-1">Вайб-код [11]</button>
+          <button class="casesTabs__tab" type="button" role="tab" id="tab-vibe" aria-selected="false" aria-controls="panel-vibe" tabindex="-1">Вайб-код [10]</button>
         </div>
       </div>
       <!-- у каждой вкладки свой лид — переключается вместе с панелью (scripts.js) -->
@@ -419,14 +419,14 @@
             <span class="casesV2__year">26’</span>
           </a>
           <a class="casesV2__row" href="case-vibe-letmeout-v2.html" data-reveal style="--i: 6">
-            <img class="casesV2__thumb" src="images/cases/vibe-letmeout.jpg" alt="" loading="lazy" />
+            <img class="casesV2__thumb" src="images/cases/letmeout.jpg" alt="" loading="lazy" />
             <span class="casesV2__num">.07</span>
             <span class="casesV2__name">
-              <span class="casesV2__cover"><img src="images/cases/vibe-letmeout.jpg" alt="" loading="lazy" /></span>
-              <span class="casesV2__label">l3t m3 0ut</span>
+              <span class="casesV2__cover"><img src="images/cases/letmeout.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Let me out</span>
             </span>
-            <span class="casesV2__tag">Генеративный веб-арт</span>
-            <span class="casesV2__role">JS, Web Audio</span>
+            <span class="casesV2__tag">Интерактивная история</span>
+            <span class="casesV2__role">Vite, TypeScript</span>
             <span class="casesV2__year">26’</span>
           </a>
           <a class="casesV2__row" href="case-vibe-lavka-v2.html" data-reveal style="--i: 7">
@@ -440,20 +440,9 @@
             <span class="casesV2__role">JS, Canvas</span>
             <span class="casesV2__year">26’</span>
           </a>
-          <a class="casesV2__row" href="case-vibe-tibs-v2.html" data-reveal style="--i: 8">
-            <img class="casesV2__thumb" src="images/cases/vibe-tibs.jpg" alt="" loading="lazy" />
-            <span class="casesV2__num">.09</span>
-            <span class="casesV2__name">
-              <span class="casesV2__cover"><img src="images/cases/vibe-tibs.jpg" alt="" loading="lazy" /></span>
-              <span class="casesV2__label">ТИБЫ&nbsp;— лендинг</span>
-            </span>
-            <span class="casesV2__tag">Лендинг</span>
-            <span class="casesV2__role">Figma MCP, HTML/CSS</span>
-            <span class="casesV2__year">26’</span>
-          </a>
-          <a class="casesV2__row" href="case-vibe-deadlines-v2.html" data-reveal style="--i: 9">
+          <a class="casesV2__row" href="case-vibe-deadlines-v2.html" data-reveal style="--i: 8">
             <img class="casesV2__thumb" src="images/cases/vibe-deadlines.jpg" alt="" loading="lazy" />
-            <span class="casesV2__num">.10</span>
+            <span class="casesV2__num">.09</span>
             <span class="casesV2__name">
               <span class="casesV2__cover"><img src="images/cases/vibe-deadlines.jpg" alt="" loading="lazy" /></span>
               <span class="casesV2__label">Трекер дедлайнов</span>
@@ -462,9 +451,9 @@
             <span class="casesV2__role">JS, localStorage</span>
             <span class="casesV2__year">26’</span>
           </a>
-          <a class="casesV2__row" href="case-vibe-portfolio-v2.html" data-reveal style="--i: 10">
+          <a class="casesV2__row" href="case-vibe-portfolio-v2.html" data-reveal style="--i: 9">
             <img class="casesV2__thumb" src="images/cases/vibe-portfolio.jpg" alt="" loading="lazy" />
-            <span class="casesV2__num">.11</span>
+            <span class="casesV2__num">.10</span>
             <span class="casesV2__name">
               <span class="casesV2__cover"><img src="images/cases/vibe-portfolio.jpg" alt="" loading="lazy" /></span>
               <span class="casesV2__label">Портфолио v1</span>
@@ -549,10 +538,9 @@
     </section>
 
     <!-- ===================== ФУТЕР (вариант 2) =====================
-         Чёрный, та же сетка. Справа по мере скролла персонаж падает сверху,
-         бьёт кулаком в пол и встаёт (кадры images/footer/land, вырезаны из
-         фона; javascripts/footer-v2.js). На дне страницы он стоит и улыбается.
-         Без JS — постер с последним кадром -->
+         Чёрный, та же сетка. Справа — место под персонажа футера. Прежний
+         (кадры images/footer/land, javascripts/footer-v2.js) убран до замены:
+         без canvas footer-v2.js ничего не делает -->
     <footer class="footerV2" id="contacts">
       <div class="footerV2__meta" data-reveal>
         <span>[Контакты]</span>
@@ -576,9 +564,8 @@
         </nav>
       </div>
 
-      <div class="footerV2__stage" aria-hidden="true">
-        <img class="footerV2__poster" src="images/footer/land-poster.webp" alt="" width="800" height="1000" loading="lazy" />
-        <canvas class="footerV2__faller"></canvas>
+      <div class="footerV2__stage footerV2__stage--empty" aria-hidden="true">
+        <!-- ЗАГЛУШКА: новый персонаж футера -->
       </div>
 
       <div class="footerV2__bottom">

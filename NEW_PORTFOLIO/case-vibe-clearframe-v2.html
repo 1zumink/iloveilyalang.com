@@ -44,6 +44,7 @@
           <li><b>Роль:</b> продукт и&nbsp;исследование рынка, постановка задач, ревью</li>
           <li><b>Стек:</b> Flask, SQLAlchemy, JWT, React 18, Vite, Zustand, Tailwind</li>
           <li><b>Стандарты:</b> EU AI Act, ISO/IEC 42001, NIST AI RMF</li>
+          <li><b>Модель:</b> Claude Opus&nbsp;4.8</li>
           <li><b>Год:</b> 2026</li>
         </ul>
       </div>
@@ -59,7 +60,7 @@
         </div>
         <div class="caseStory__block">
           <span class="caseStory__block-label">Роль ИИ</span>
-          <p>ИИ здесь и&nbsp;инструмент, и&nbsp;тема. Код написан в&nbsp;паре с&nbsp;ИИ-агентом, а&nbsp;сам продукт&nbsp;— про&nbsp;регулирование ИИ: опросник из&nbsp;9 вопросов относит систему к&nbsp;уровню риска EU AI Act со&nbsp;ссылками на&nbsp;статьи и&nbsp;превращает обязательства в&nbsp;задачи.</p>
+          <p>ИИ здесь и&nbsp;инструмент, и&nbsp;тема. Код написан в&nbsp;паре с&nbsp;ИИ-агентом на&nbsp;Claude Opus&nbsp;4.8, а&nbsp;сам продукт&nbsp;— про&nbsp;регулирование ИИ: опросник из&nbsp;9 вопросов относит систему к&nbsp;уровню риска EU AI Act со&nbsp;ссылками на&nbsp;статьи и&nbsp;превращает обязательства в&nbsp;задачи.</p>
           <p>Copilot отвечает на&nbsp;вопросы по&nbsp;реестру и&nbsp;собирает Model Card, техдокументацию по&nbsp;Annex IV и&nbsp;уведомления по&nbsp;статье 50. Он намеренно детерминированный: ответы строятся из&nbsp;проверенной базы норм и&nbsp;данных реестра, без&nbsp;галлюцинаций, а&nbsp;интерфейс готов к&nbsp;подключению LLM.</p>
         </div>
         <div class="caseStory__block">
@@ -67,6 +68,26 @@
           <p>Работающий продукт: лендинг, регистрация, дашборд готовности, реестр, задачи, Copilot и&nbsp;генератор документов. Готовность считается сразу по&nbsp;трём стандартам, аудит-пакет выгружается одной кнопкой.</p>
         </div>
       </div>
+
+      <section class="casePlayer" data-player="site" data-src="demos/clearframe/" data-live="https://iloveilyalang.com/demos/clearframe/" data-title="Clearframe" aria-label="Прототип Clearframe прямо на странице">
+        <div class="casePlayer__bar">
+          <span class="casePlayer__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="casePlayer__url">iloveilyalang.com/demos/clearframe</span>
+          <div class="casePlayer__modes" role="group" aria-label="Ширина экрана">
+            <button type="button" class="casePlayer__mode" data-mode="desktop" aria-pressed="true">Десктоп</button>
+            <button type="button" class="casePlayer__mode" data-mode="mobile" aria-pressed="false">Мобилка</button>
+          </div>
+          <button type="button" class="casePlayer__reload" aria-label="Перезапустить прототип">&#8635;</button>
+          <a class="casePlayer__open" href="demos/clearframe/" target="_blank" rel="noopener">Открыть &nearr;</a>
+        </div>
+        <div class="casePlayer__stage">
+          <div class="casePlayer__screen">
+            <img class="casePlayer__poster" src="cases/CF/CF_1.jpg" alt="" loading="lazy" />
+            <button type="button" class="casePlayer__start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>Открыть платформу</button>
+          </div>
+        </div>
+        <p class="casePlayer__note">Демо работает в&nbsp;браузере без&nbsp;сервера: API Flask повторён на&nbsp;JS, ответы совпадают с&nbsp;настоящим бэкендом. Компания и&nbsp;данные выдуманные, часы демо стоят на&nbsp;7 июня 2026, чтобы дедлайн закона был впереди. Вход&nbsp;— «View live demo», затем «Explore the demo workspace».</p>
+      </section>
 
       <img class="caseStory__img" src="cases/CF/CF_1.jpg" width="1920" height="1200" alt="Лендинг Clearframe" loading="lazy" />
 

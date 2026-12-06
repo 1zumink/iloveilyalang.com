@@ -43,6 +43,7 @@
         <ul class="caseStory__meta">
           <li><b>Роль:</b> постановка задачи, проверка</li>
           <li><b>Стек:</b> HTML, CSS, JavaScript, localStorage</li>
+          <li><b>Модель:</b> Claude Opus&nbsp;4.8</li>
           <li><b>Год:</b> 2026</li>
         </ul>
       </div>
@@ -58,13 +59,33 @@
         </div>
         <div class="caseStory__block">
           <span class="caseStory__block-label">Роль ИИ</span>
-          <p>Пример быстрого вайб-кодинга: от&nbsp;описания задачи до&nbsp;рабочего инструмента в&nbsp;одном файле примерно на&nbsp;360 строк. Цвет считается от&nbsp;остатка времени: красный&nbsp;— меньше часа, жёлтый&nbsp;— до&nbsp;трёх, зелёный&nbsp;— до&nbsp;пяти, серый&nbsp;— больше или&nbsp;просрочено.</p>
+          <p>Пример быстрого вайб-кодинга с&nbsp;Claude Opus&nbsp;4.8: от&nbsp;описания задачи до&nbsp;рабочего инструмента в&nbsp;одном файле примерно на&nbsp;360 строк. Цвет считается от&nbsp;остатка времени: красный&nbsp;— меньше часа, жёлтый&nbsp;— до&nbsp;трёх, зелёный&nbsp;— до&nbsp;пяти, серый&nbsp;— больше или&nbsp;просрочено.</p>
         </div>
         <div class="caseStory__block">
           <span class="caseStory__block-label">Результат</span>
           <p>Работает в&nbsp;любом браузере и&nbsp;без&nbsp;интернета, ничего не&nbsp;нужно устанавливать.</p>
         </div>
       </div>
+
+      <section class="casePlayer" data-player="site" data-src="demos/deadlines/index.html" data-title="Трекер дедлайнов" aria-label="Прототип Трекер дедлайнов прямо на странице">
+        <div class="casePlayer__bar">
+          <span class="casePlayer__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="casePlayer__url">iloveilyalang.com/demos/deadlines</span>
+          <div class="casePlayer__modes" role="group" aria-label="Ширина экрана">
+            <button type="button" class="casePlayer__mode" data-mode="desktop" aria-pressed="true">Десктоп</button>
+            <button type="button" class="casePlayer__mode" data-mode="mobile" aria-pressed="false">Мобилка</button>
+          </div>
+          <button type="button" class="casePlayer__reload" aria-label="Перезапустить прототип">&#8635;</button>
+          <a class="casePlayer__open" href="demos/deadlines/index.html" target="_blank" rel="noopener">Открыть &nearr;</a>
+        </div>
+        <div class="casePlayer__stage">
+          <div class="casePlayer__screen">
+            <img class="casePlayer__poster" src="cases/DDL/DDL_1.jpg" alt="" loading="lazy" />
+            <button type="button" class="casePlayer__start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>Открыть трекер</button>
+          </div>
+        </div>
+        <p class="casePlayer__note">Живая версия. Пять задач для&nbsp;примера добавлены при&nbsp;первом заходе, свои сохраняются в&nbsp;браузере.</p>
+      </section>
 
       <img class="caseStory__img" src="cases/DDL/DDL_1.jpg" width="1920" height="1200" alt="Список дедлайнов с таймерами" loading="lazy" />
 

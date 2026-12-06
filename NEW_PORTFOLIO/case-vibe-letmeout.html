@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>l3t m3 0ut&nbsp;— глитч-версия Let me out&nbsp;— Илья Ланг</title>
+    <title>Let me out&nbsp;— как&nbsp;собрана история&nbsp;— Илья Ланг</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,17 +20,18 @@
     style="--case-bg: #0a0a0a; --case-text: #ffffff; --case-head: #ffffff"
   >
 
-    <!-- Вайб-код: проект, собранный в паре с ИИ-агентом. Тексты — по README и коду проекта -->
+    <!-- Вайб-код: проект, собранный в паре с ИИ-агентом. Тексты — по README, CLAUDE_CODE_PROMPT.md и коду репозитория let-me-out-v2 -->
     <main class="caseStory">
       <div class="caseStory__intro">
         <a class="caseStory__back" href="index.html#vibe">&larr; Все проекты</a>
-        <span class="caseStory__tag">вайб-код · генеративный веб-арт</span>
-        <h1 class="caseStory__title">l3t m3 0ut&nbsp;— первая, глитч-версия Let me out</h1>
-        <p class="caseStory__subtitle">Экспериментальный сайт, с&nbsp;которого начался лонгрид Let me out: текст, запертый в&nbsp;записи камеры наблюдения, ломается всё сильнее, а&nbsp;звук синтезируется прямо в&nbsp;браузере</p>
+        <span class="caseStory__tag">вайб-код · интерактивная история</span>
+        <h1 class="caseStory__title">Let me out&nbsp;— история, собранная по&nbsp;ТЗ для&nbsp;агента</h1>
+        <p class="caseStory__subtitle">Человечек поднимается из&nbsp;ямы по&nbsp;девяти этажам, на&nbsp;этажах&nbsp;— мини-игры, финал&nbsp;— стекло экрана и&nbsp;«отпусти», потом второй круг, где герой помнит первый. Дизайн и&nbsp;текст&nbsp;— мои, код написан Claude Code по&nbsp;моему техническому заданию</p>
         <ul class="caseStory__meta">
-          <li><b>Роль:</b> идея, арт-дирекшн, постановка задач, проверка</li>
-          <li><b>Стек:</b> HTML, CSS, JavaScript, Web Audio API, Canvas</li>
-          <li><b>ИИ:</b> Claude Code</li>
+          <li><b>Роль:</b> автор текста и&nbsp;дизайна, ТЗ для&nbsp;агента, приёмка по&nbsp;фазам</li>
+          <li><b>Стек:</b> Vite, TypeScript без&nbsp;фреймворка, DOM + SVG, Web Animations, Vitest, sharp</li>
+          <li><b>ИИ:</b> Claude Code, иллюстрации и&nbsp;спрайты&nbsp;— ChatGPT</li>
+          <li><b>Модель:</b> Claude Opus&nbsp;5</li>
           <li><b>Год:</b> 2026</li>
         </ul>
       </div>
@@ -38,52 +39,66 @@
       <div class="caseStory__star">
         <div class="caseStory__block">
           <span class="caseStory__block-label">Идея</span>
-          <p>Тема «выпустите меня» в&nbsp;двух прочтениях: тёмное&nbsp;— со&nbsp;звуком и&nbsp;сюжетом, светлое&nbsp;— минималистичное. С&nbsp;главной в&nbsp;каждое ведёт своя «дверь» под&nbsp;треснувшим стеклом. Следующей итерацией стал лонгрид&nbsp;— <a href="case-letmeout.html">дизайн-кейс Let me out</a>.</p>
+          <p>Интерактивная история о&nbsp;свободе на&nbsp;10–&#8288;15 минут: можно&nbsp;ли&nbsp;выбраться совсем, если даже отношение к&nbsp;ограничениям чем-то обусловлено. Читатель&nbsp;— тот самый «ты», который смотрит сверху. Проигрыша нет. Про&nbsp;концепцию и&nbsp;визуальный язык&nbsp;— <a href="case-letmeout-v2.html">дизайн-кейс Let me out</a>, здесь&nbsp;— как&nbsp;это собрано.</p>
         </div>
         <div class="caseStory__block">
           <span class="caseStory__block-label">Как&nbsp;собрано</span>
-          <p>Тёмный вариант стилизован под&nbsp;запись камеры наблюдения: REC CAM_03, таймкод, скан-линии, затемнения «NO SIGNAL». Буквы подменяются на&nbsp;leet и&nbsp;похожие символы Unicode и&nbsp;перебирают семь шрифтов.</p>
+          <p>Прежде чем писать код, я&nbsp;написал для&nbsp;агента ТЗ: стек и&nbsp;ограничения (статичный сайт, без&nbsp;внешних запросов, открывается из&nbsp;России без&nbsp;VPN, JS до&nbsp;150 КБ), слои стиля, архитектуру папок, таблицу мини-игр с&nbsp;альтернативами для&nbsp;клавиатуры и&nbsp;без&nbsp;удержания, чек-лист приёмки.</p>
+          <p>Работа шла по&nbsp;пяти фазам&nbsp;— прототип, стиль, этажи, сайд-сцены и&nbsp;второй круг, доступность&nbsp;— и&nbsp;агент не&nbsp;переходил к&nbsp;следующей без&nbsp;моего «ок». После каждой фазы&nbsp;— деплой и&nbsp;отметки по&nbsp;чек-листу.</p>
         </div>
         <div class="caseStory__block">
           <span class="caseStory__block-label">Роль ИИ</span>
-          <p>Генеративная механика собрана с&nbsp;ИИ-агентом: глитч нарастает около двух с&nbsp;половиной минут и&nbsp;усиливается, когда курсор рядом с&nbsp;текстом. Звук&nbsp;— без&nbsp;единого аудиофайла: гул и&nbsp;помехи синтезируются в&nbsp;Web Audio API из&nbsp;осцилляторов. При&nbsp;prefers-reduced-motion вспышки и&nbsp;инверсия экрана отключаются.</p>
+          <p>Код писал Claude Code на&nbsp;Claude Opus&nbsp;5, а&nbsp;правила в&nbsp;ТЗ держали его в&nbsp;рамках. Главное&nbsp;— не&nbsp;сочинять: все реплики, этажи и&nbsp;сцены берутся из&nbsp;моего текста в&nbsp;JSON, а&nbsp;где текста не&nbsp;хватает, агент оставляет TODO и&nbsp;говорит мне. Цитата философа без&nbsp;указанного источника роняет сборку.</p>
+          <p>Спорные решения агент выносил на&nbsp;выбор из&nbsp;двух вариантов. Героя и&nbsp;вещи для&nbsp;коллажа я&nbsp;рисовал в&nbsp;ChatGPT, а&nbsp;скрипты на&nbsp;sharp приводят их к&nbsp;общему виду: режут ленты на&nbsp;кадры 256×256, выравнивают героя по&nbsp;линии ног, убирают фон.</p>
         </div>
         <div class="caseStory__block">
           <span class="caseStory__block-label">Результат</span>
-          <p>Опубликованный сайт с&nbsp;двумя вариантами на&nbsp;GitHub Pages.</p>
+          <p>29 коммитов с&nbsp;22 по&nbsp;28 октября 2026, 14&nbsp;файлов тестов на&nbsp;Vitest (стейт-машина, сид, маршрут, второй круг, хранилище, валидатор данных), сборка и&nbsp;выкладка на&nbsp;GitHub Pages через Actions.</p>
         </div>
       </div>
 
-      <section class="casePlayer" data-player="site" data-src="https://1zumink.github.io/let-me-out/" data-title="l3t m3 0ut" aria-label="l3t m3 0ut прямо на странице">
+      <section class="casePlayer" data-player="site" data-src="https://1zumink.github.io/let-me-out-v2/" data-title="Let me out" aria-label="История Let me out прямо на странице">
         <div class="casePlayer__bar">
           <span class="casePlayer__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="casePlayer__url">1zumink.github.io/let-me-out</span>
+          <span class="casePlayer__url">1zumink.github.io/let-me-out-v2</span>
           <div class="casePlayer__modes" role="group" aria-label="Ширина экрана">
             <button type="button" class="casePlayer__mode" data-mode="desktop" aria-pressed="true">Десктоп</button>
             <button type="button" class="casePlayer__mode" data-mode="mobile" aria-pressed="false">Мобилка</button>
           </div>
-          <button type="button" class="casePlayer__reload" aria-label="Перезапустить сайт">&#8635;</button>
-          <a class="casePlayer__open" href="https://1zumink.github.io/let-me-out/" target="_blank" rel="noopener">Открыть &nearr;</a>
+          <button type="button" class="casePlayer__reload" aria-label="Начать историю заново">&#8635;</button>
+          <a class="casePlayer__open" href="https://1zumink.github.io/let-me-out-v2/" target="_blank" rel="noopener">Открыть &nearr;</a>
         </div>
         <div class="casePlayer__stage">
           <div class="casePlayer__screen">
-            <img class="casePlayer__poster" src="cases/LMO/LMO_g1.jpg" alt="" loading="lazy" />
-            <button type="button" class="casePlayer__start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>Запустить сайт</button>
+            <img class="casePlayer__poster" src="cases/LMO/LMO_7.jpg" alt="" loading="lazy" />
+            <button type="button" class="casePlayer__start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>Начать историю</button>
           </div>
         </div>
-        <p class="casePlayer__note">Внутри мигающий свет и&nbsp;звук&nbsp;— лучше в&nbsp;наушниках.</p>
+        <p class="casePlayer__note">Листайте вверх&nbsp;— это подъём. Мини-игры управляются кликом, пробелом или&nbsp;тапом.</p>
       </section>
 
-      <img class="caseStory__img" src="cases/LMO/LMO_g3.jpg" width="1920" height="1200" alt="Глитч-надпись поверх треснувшего стекла" loading="lazy" />
+      <img class="caseStory__img" src="cases/LMO/LMO_12.jpg" width="1920" height="1080" alt="Экраны истории на десктопе" loading="lazy" />
 
-      <div class="caseStory__row">
-        <img src="cases/LMO/LMO_g2.jpg" width="1920" height="1200" style="flex-grow: 1.6" alt="Запись камеры наблюдения" loading="lazy" />
-        <img src="cases/LMO/LMO_g4.jpg" width="1920" height="1200" style="flex-grow: 1.6" alt="Глитч усиливается" loading="lazy" />
+      <h2 class="caseStory__heading">Что&nbsp;внутри</h2>
+
+      <div class="caseStory__cols caseStory__cols--3">
+        <div class="caseStory__col">
+          <h3 class="caseStory__col-title">Данные отдельно от&nbsp;кода</h3>
+          <p>Этажи, сцены, цитаты, кредиты и&nbsp;подписи интерфейса&nbsp;— в&nbsp;JSON. Скрипт проверяет их перед каждым запуском и&nbsp;сборкой.</p>
+        </div>
+        <div class="caseStory__col">
+          <h3 class="caseStory__col-title">Повторяемый рандом</h3>
+          <p>Маршрут круга и&nbsp;сайд-сцены зависят от&nbsp;сида: ?seed=123 воспроизводит баг, ?floor=5 открывает нужный этаж.</p>
+        </div>
+        <div class="caseStory__col">
+          <h3 class="caseStory__col-title">Второй круг помнит первый</h3>
+          <p>Комната, крылья, увиденные сцены сохраняются в&nbsp;localStorage, а&nbsp;при&nbsp;ошибке хранилища состояние живёт в&nbsp;памяти.</p>
+        </div>
       </div>
 
       <div class="caseStory__row">
-        <img src="cases/LMO/LMO_g5.jpg" width="1920" height="1200" style="flex-grow: 1.6" alt="Светлый вариант" loading="lazy" />
-        <img src="cases/LMO/LMO_g6.jpg" width="1920" height="1200" style="flex-grow: 1.6" alt="Светлый вариант: буквы подменяются" loading="lazy" />
+        <img src="cases/LMO/LMO_3.jpg" width="1920" height="1080" style="flex-grow: 1.78" alt="Шесть мини-игр" loading="lazy" />
+        <img src="cases/LMO/LMO_10.jpg" width="1920" height="1080" style="flex-grow: 1.78" alt="Экраны на телефоне" loading="lazy" />
       </div>
 
       <div class="caseStory__cta">

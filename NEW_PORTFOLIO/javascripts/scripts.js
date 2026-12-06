@@ -383,7 +383,13 @@ document.querySelectorAll('.casePlayer[data-player="site"]').forEach((player) =>
   const screen = player.querySelector('.casePlayer__screen');
   const start = player.querySelector('.casePlayer__start');
   const reload = player.querySelector('.casePlayer__reload');
-  const src = player.dataset.src;
+  // data-live — адрес демо на сайте. Нужен, когда страницу открыли с диска
+  // (file://): демо GG UP и TIB ссылаются на файлы от корня сайта, а Clearframe —
+  // ES-модуль, поэтому с диска они не запускаются и берутся с iloveilyalang.com
+  const src =
+    location.protocol === 'file:' && player.dataset.live ? player.dataset.live : player.dataset.src;
+  const openLink = player.querySelector('.casePlayer__open');
+  if (openLink) openLink.href = src;
   let frame = null;
 
   const launch = () => {

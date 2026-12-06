@@ -1294,6 +1294,11 @@ body.v2 ::-moz-selection {
     border-bottom-width: 0.27vw;
   }
 
+  /* пока персонажа футера нет — не оставлять пустой блок на телефоне */
+  .footerV2__stage--empty {
+    display: none;
+  }
+
   .footerV2__links {
     margin-top: 8vw;
     border-top-width: 0.27vw;

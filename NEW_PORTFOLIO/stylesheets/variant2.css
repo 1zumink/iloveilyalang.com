@@ -1485,6 +1485,31 @@ body.v2 ::-moz-selection {
   color: inherit;
 }
 
+/* Строитель с тачкой вместо падающего персонажа: стоит по центру сцены,
+   при загрузке въезжает слева. Белый фон картинки растворяется через
+   multiply, который уже есть у .hero__faller */
+.v2 .hero--404 .hero__builder {
+  top: 46%;
+  left: 50%;
+  width: 32vw;
+  margin: -15.64vw 0 0 -16vw; /* половина высоты (пропорция 1.023) и ширины */
+  will-change: auto;
+  animation: builderIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes builderIn {
+  from {
+    opacity: 0;
+    translate: -8vw 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2 .hero--404 .hero__builder {
+    animation: none;
+  }
+}
+
 @media (max-width: 700px) {
   .v2 .hero--404 {
     height: auto;
@@ -1492,6 +1517,13 @@ body.v2 ::-moz-selection {
 
   .v2 .hero--404 .hero__stage {
     position: relative;
+  }
+
+  .v2 .hero--404 .hero__builder {
+    top: auto;
+    left: auto;
+    width: 84vw;
+    margin: auto auto 0;
   }
 
   /* на мобилке имя главной идёт столбиком, а «404» остаётся строкой */

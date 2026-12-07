@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Страница не найдена&nbsp;— Илья Ланг</title>
+    <title>Страница строится&nbsp;— Илья Ланг</title>
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/images/iconSite.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,7 +19,9 @@
   <body class="v2">
     <!-- ===================== 404 =====================
          Тот же первый экран, что на главной, только без дорожки улёта:
-         персонаж просто падает, вместо имени — «404» во всю ширину -->
+         вместо падающего персонажа — строитель с тачкой, вместо имени —
+         «404» во всю ширину. Страница служит и заглушкой для ещё не готовых
+         ссылок, поэтому текст про стройку подходит к обоим случаям -->
     <main class="hero hero--404">
       <div class="hero__stage">
         <div class="heroV2__meta">
@@ -36,23 +38,18 @@
         </div>
 
         <div class="heroV2__intro">
-          <p class="heroV2__hello">[Ошибка 404]</p>
+          <p class="heroV2__hello">[Идёт стройка]</p>
           <p class="heroV2__lead">
-            Такой страницы нет. Видимо, <span class="accent">улетела</span>
-            вместе с&nbsp;персонажем.
+            Здесь пока <span class="accent">стройка</span>: страница ещё не&nbsp;готова
+            или&nbsp;её нет. Загляни позже или&nbsp;вернись на&nbsp;главную.
           </p>
         </div>
 
-        <video
-          class="hero__faller"
-          src="/images/hero/fall.mp4"
-          poster="/images/hero/fall-poster.jpg"
-          autoplay
-          muted
-          loop
-          playsinline
-          aria-label="3D-персонаж Ильи Ланга в свободном падении"
-        ></video>
+        <img
+          class="hero__faller hero__builder"
+          src="/images/404/builder.webp"
+          alt="3D-персонаж Ильи Ланга в каске везёт тачку — страница строится"
+        />
 
         <nav class="heroV2__socials" aria-label="Куда дальше">
           <a class="heroV2__social" href="/"><span class="heroV2__num">.01</span>На главную<span class="heroV2__arrow" aria-hidden="true">↗</span></a>
@@ -62,7 +59,7 @@
         </nav>
 
         <div class="heroV2__footer">
-          <span>[Не найдено]</span>
+          <span>[В работе]</span>
           <a href="/">На главную →</a>
           <span>2026</span>
         </div>

@@ -266,6 +266,13 @@ body.v2 ::-moz-selection {
   /* высота, а не padding: sticky держится только в контентной части обёртки */
   height: calc(var(--about-h, 100vh) + var(--push-track));
   overflow-x: clip; /* уехавшая секция не даёт горизонтального скролла */
+  /* кейсы поднимаются под обёртку (margin-top: -100vh), и её пустой
+     хвост перекрывал бы клики по вкладкам — кликабельна только секция */
+  pointer-events: none;
+}
+
+.aboutPush.is-push .aboutV2 {
+  pointer-events: auto;
 }
 
 .aboutPush.is-push .aboutV2 {

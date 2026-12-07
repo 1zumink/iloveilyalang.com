@@ -136,11 +136,12 @@ body.v2 ::-moz-selection {
 
 /* Где работаю сейчас — строкой под приветствием */
 .heroV2__now {
-  max-width: 20.83vw; /* 300 */
+  max-width: 25vw; /* 360 */
   margin-top: 1.67vw; /* 24 */
-  font-size: 1.11vw; /* 16 */
+  font-size: 1.94vw; /* 28 — как приветствие */
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 /* Соцсети справа — нумерованный список */
@@ -1005,9 +1006,9 @@ body.v2 ::-moz-selection {
   }
 
   .heroV2__now {
-    max-width: 80vw;
+    max-width: none;
     margin-top: 4.27vw; /* 16 */
-    font-size: 3.73vw; /* 14 */
+    font-size: 5.33vw; /* 20 — как приветствие */
   }
 
   /* соцсети — строкой с номерами */

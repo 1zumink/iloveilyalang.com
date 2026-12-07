@@ -72,6 +72,25 @@
       </div>
     </main>
 
+    <!-- С диска (file://) пути от корня ведут в корень компьютера: переписываем
+         их на папку страницы, ссылки на главную — на index-2.html. На сайте
+         скрипт ничего не делает -->
+    <script>
+      if (location.protocol === 'file:') {
+        const dir = location.href.replace(/[^/]*$/, '');
+        document.querySelectorAll('[href^="/"], [src^="/"]').forEach((el) => {
+          const attr = el.hasAttribute('src') ? 'src' : 'href';
+          const path = el.getAttribute(attr).slice(1);
+          el.setAttribute(attr, dir + (path === '' || path[0] === '#' ? 'index-2.html' + path : path));
+        });
+        ['javascripts/scripts.js', 'javascripts/about-v2.js'].forEach((src) => {
+          const s = document.createElement('script');
+          s.src = dir + src;
+          s.async = false;
+          document.body.append(s);
+        });
+      }
+    </script>
     <script src="/javascripts/scripts.js"></script>
     <!-- живые часы по Москве -->
     <script src="/javascripts/about-v2.js"></script>

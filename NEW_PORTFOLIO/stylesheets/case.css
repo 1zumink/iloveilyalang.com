@@ -305,6 +305,14 @@ body.caseStory-page .footer {
   text-decoration: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
+/* Плашка «Код открыт» над «Следующим проектом» (вайб-код) */
+.caseStory__cta--repo {
+  padding-bottom: 0;
+}
+.caseStory__cta--repo + .caseStory__cta {
+  padding-top: 4vw;
+  border-top: none;
+}
 
 /* ===================== БЛОКИ ИЗ ТАБЛИЦЫ КЕЙСОВ =====================
    Типы блоков из листа «Инструкция» в кейсы_портфолио.xlsx: подзаголовок,

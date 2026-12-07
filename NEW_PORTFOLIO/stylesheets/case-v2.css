@@ -510,6 +510,13 @@ body.caseV2 {
   letter-spacing: -0.03em;
   transition: opacity 0.3s ease;
 }
+/* «Код открыт» — такой же строкой над «Следующим проектом» */
+.caseV2 .caseStory__cta--repo {
+  padding-bottom: 0;
+}
+.caseV2 .caseStory__cta--repo + .caseStory__cta {
+  padding-top: 4.17vw;
+}
 
 /* ---------- Подвал — колонтитулом ---------- */
 .caseV2 .footer {
@@ -822,6 +829,13 @@ body.caseV2 {
     padding: 4.27vw 0 0;
     border-top-width: 0.27vw;
     font-size: 7.47vw; /* 28 */
+  }
+  .caseV2 .caseStory__cta--repo .caseStory__cta-btn {
+    font-size: 5.87vw; /* длинный адрес репозитория */
+    overflow-wrap: anywhere;
+  }
+  .caseV2 .caseStory__cta--repo + .caseStory__cta {
+    padding-top: 10.67vw;
   }
 
   .caseV2 .footer {

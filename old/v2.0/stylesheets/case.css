@@ -1,0 +1,1432 @@
+/* ===================== СТРАНИЦА-ИСТОРИЯ КЕЙСА =====================
+   Перенесено со старого сайта; правила старой шапки, курсора и
+   полоски прогресса убраны — в новом портфолио их нет.
+   Для кейсов «Нижний Новгород» и «Мерч Т-Банка». Вертикальная
+   последовательность блоков: заголовки, текст и фото. Фото — во всю
+   ширину без боковых отступов; текст — с отступами 10vw на десктопе
+   и 5vw на мобилке. Цвета задаёт <body> через переменные
+   --case-bg / --case-text / --case-head (инлайн-стиль на странице).
+   Все размеры — в vw по правилу проекта. */
+
+body.caseStory-page {
+  background: var(--case-bg);
+  color: var(--case-text);
+}
+
+/* Все акцентные элементы на странице кейса — акцентным цветом кейса
+   (--case-head: Нижний — жёлтый, Т-Банк — фиолетовый), а не розовым. */
+body.caseStory-page ::selection {
+  background: var(--case-head);
+  color: var(--case-bg);
+}
+body.caseStory-page ::-moz-selection {
+  background: var(--case-head);
+  color: var(--case-bg);
+}
+/* Подвал страницы кейса */
+.footer {
+  padding: 4vw 10vw 2vw;
+  font-size: 1vw;
+  text-align: center;
+}
+body.caseStory-page .footer {
+  color: var(--case-text);
+  opacity: 0.6;
+  background: var(--case-bg);
+}
+
+.caseStory {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* --- Шапка кейса (текст, поэтому с отступами) --- */
+.caseStory__intro {
+  padding: 9vw 10vw 4vw;
+}
+.caseStory__back {
+  display: inline-block;
+  margin-bottom: 2.5vw;
+  color: var(--case-text);
+  opacity: 0.7;
+  text-decoration: none;
+  font-size: 1.2vw;
+}
+.caseStory__tag {
+  display: inline-block;
+  padding: 0.4vw 1vw;
+  border-radius: 2vw;
+  background: var(--case-head);
+  color: var(--case-bg);
+  font-weight: 500;
+  font-size: 0.9vw;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.caseStory__title {
+  margin-top: 1.4vw;
+  font-weight: 500;
+  font-size: 5.5vw;
+  line-height: 1.03;
+  letter-spacing: 0.012em;
+  color: var(--case-head);
+}
+.caseStory__subtitle {
+  margin-top: 1.2vw;
+  max-width: 60vw;
+  font-size: 1.9vw;
+  line-height: 1.3;
+}
+/* роль, команда и инструменты — каждая на своей строке */
+.caseStory__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6vw;
+  list-style: none;
+  padding: 0;
+  margin-top: 2vw;
+  font-size: 1.1vw;
+}
+.caseStory__meta b {
+  font-weight: 500;
+  color: var(--case-head);
+}
+
+/* --- СОВА: ситуация / задача / действия / результат --- */
+.caseStory__star {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5vw 4vw;
+  padding: 3vw 10vw 5vw;
+}
+.caseStory__block-label {
+  display: block;
+  font-weight: 700;
+  font-size: 1.7vw;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--case-head);
+  margin-bottom: 0.9vw;
+}
+.caseStory__block p {
+  font-size: 1.25vw;
+  line-height: 1.55;
+  margin-bottom: 0.9vw;
+}
+.caseStory__block p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Контентные блоки тела --- */
+.caseStory__heading {
+  padding: 5vw 10vw 2vw;
+  font-weight: 500;
+  font-size: 3.4vw;
+  line-height: 1.05;
+  letter-spacing: 0.012em;
+  color: var(--case-head);
+}
+.caseStory__text {
+  padding: 2vw 10vw;
+  font-size: 1.4vw;
+  line-height: 1.6;
+}
+.caseStory__text p {
+  margin-bottom: 0.9vw;
+}
+.caseStory__text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Фото во всю ширину, без отступов */
+.caseStory__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Фото по два в ряд без отступов между ними (десктоп).
+   Обе фотки в паре выравниваются по единой высоте: заполняют ячейку
+   через object-fit: cover, центрируются — ровно под границы. */
+.caseStory__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+.caseStory__pair img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Слайдер: горизонтальный скролл со снапом, во всю ширину.
+   Обёртку, стрелки и точки-индикатор добавляет scripts.js. */
+.caseStory__sliderWrap {
+  position: relative;
+}
+.caseStory__slider {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.caseStory__slider::-webkit-scrollbar {
+  display: none;
+}
+.caseStory__slider img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: auto;
+  scroll-snap-align: center;
+}
+
+/* Стрелки по бокам — полупрозрачное «матовое стекло» */
+.caseStory__sliderBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 3.6vw;
+  height: 3.6vw;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.28);
+  -webkit-backdrop-filter: blur(0.6vw);
+  backdrop-filter: blur(0.6vw);
+  color: #fff;
+  box-shadow: inset 0 0 0 0.1vw rgba(255, 255, 255, 0.55);
+  font-size: 2vw;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.caseStory__sliderBtn svg {
+  width: 1.5vw;
+  height: 1.5vw;
+}
+.caseStory__sliderBtn--prev {
+  left: 1.5vw;
+}
+.caseStory__sliderBtn--next {
+  right: 1.5vw;
+}
+
+/* Индикатор — оверлеем внутри фото, снизу по центру; активная точка
+   вытянута в прогресс-пилюлю. Никакого отступа между слайдами и
+   следующим блоком. */
+.caseStory__sliderDots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.4vw;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1vw;
+}
+.caseStory__dot {
+  box-shadow: 0 0.1vw 0.5vw rgba(0, 0, 0, 0.35);
+}
+.caseStory__dot {
+  width: 0.7vw;
+  height: 0.7vw;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--case-text);
+  opacity: 0.35;
+  cursor: pointer;
+  transition: opacity 0.25s ease, width 0.25s ease, background-color 0.25s ease;
+}
+.caseStory__dot.is-active {
+  width: 2.4vw;
+  border-radius: 0.35vw;
+  background: var(--case-head);
+  opacity: 1;
+}
+
+/* --- Участники --- */
+.caseStory__people {
+  padding: 6vw 10vw 8vw;
+}
+.caseStory__people-title {
+  font-weight: 500;
+  font-size: 2.2vw;
+  color: var(--case-head);
+  margin-bottom: 1.6vw;
+}
+.caseStory__people-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1vw 2.5vw;
+  list-style: none;
+  padding: 0;
+  font-size: 1.3vw;
+}
+.caseStory__people-list a {
+  color: var(--case-text);
+  text-decoration: none;
+  box-shadow: inset 0 -0.12vw 0 var(--case-head);
+}
+
+/* --- CTA-плашка внизу кейса (как на СПАРК/Inkspace), под цвета кейса --- */
+.caseStory__cta {
+  padding: 6vw 10vw 8vw;
+  text-align: center;
+  border-top: 0.14vw solid var(--case-head);
+}
+.caseStory__cta-text {
+  font-size: 2.2vw;
+  line-height: 1.3;
+  margin-bottom: 2vw;
+}
+.caseStory__cta-text a {
+  color: var(--case-head);
+  text-decoration: none;
+  font-weight: 500;
+}
+.caseStory__cta-btn {
+  display: inline-block;
+  padding: 1.1vw 2.6vw;
+  border-radius: 3vw;
+  background: var(--case-head);
+  color: var(--case-bg);
+  font-weight: 500;
+  font-size: 1.5vw;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+/* Плашка «Код открыт» над «Следующим проектом» (вайб-код) */
+.caseStory__cta--repo {
+  padding-bottom: 0;
+}
+.caseStory__cta--repo + .caseStory__cta {
+  padding-top: 4vw;
+  border-top: none;
+}
+
+/* ===================== БЛОКИ ИЗ ТАБЛИЦЫ КЕЙСОВ =====================
+   Типы блоков из листа «Инструкция» в кейсы_портфолио.xlsx: подзаголовок,
+   акцентный текст, два столбца, плашка, N в ряд, карточки, картинка +
+   текст, таблица, палитра, шрифт. Первым их использует кейс
+   «Рос.техно.сфера.». */
+
+/* Вторая плашка рядом с тегом — достижение кейса */
+.caseStory__award {
+  display: inline-block;
+  margin-left: 0.6vw;
+  padding: 0.33vw 0.93vw;
+  border: 0.07vw solid var(--case-head);
+  border-radius: 2vw;
+  color: var(--case-head);
+  font-weight: 500;
+  font-size: 0.9vw;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Текстовый блок колонкой ~860px макета */
+.caseStory__text--column p {
+  max-width: 59.72vw;
+}
+
+.caseStory__sub {
+  padding: 1vw 10vw 2vw;
+  font-size: 2.222vw;
+  line-height: 1.3;
+}
+
+.caseStory__accent {
+  padding: 5vw 10vw;
+  font-weight: 700;
+  font-size: 3.611vw;
+  line-height: 1.15;
+  color: var(--case-head);
+}
+
+/* Два столбца: заголовок + текст рядом */
+.caseStory__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw;
+  padding: 2vw 10vw;
+}
+.caseStory__col-title {
+  margin-bottom: 0.8vw;
+  font-weight: 500;
+  font-size: 1.7vw;
+  color: var(--case-head);
+}
+.caseStory__col p {
+  font-size: 1.4vw;
+  line-height: 1.6;
+}
+/* три столбца в ряд */
+.caseStory__cols--3 {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3vw;
+}
+
+/* Плашка: цветная полоса на всю ширину, текст по центру.
+   Цвета — инлайн-переменными --strip-bg / --strip-text. */
+.caseStory__strip {
+  margin: 4vw 0;
+  padding: 5vw 10vw;
+  background: var(--strip-bg);
+  color: var(--strip-text);
+  text-align: center;
+}
+.caseStory__strip-label {
+  display: block;
+  margin-bottom: 1vw;
+  font-size: 1vw;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.caseStory__strip-text {
+  font-weight: 500;
+  font-size: 3.611vw;
+  line-height: 1.15;
+}
+
+/* 2/3 в ряд без зазоров: одинаковая высота, ширина по пропорциям
+   файла — flex-grow = width / height задан инлайном на каждой фотке */
+.caseStory__row {
+  display: flex;
+  align-items: flex-start;
+}
+.caseStory__row img {
+  display: block;
+  flex-basis: 0;
+  min-width: 0;
+  width: 0;
+  height: auto;
+}
+
+/* текст сразу после картиночного блока не прилипает к фото
+   (слайдер к этому моменту уже обёрнут в .caseStory__sliderWrap) */
+:is(.caseStory__img, .caseStory__pair, .caseStory__row, .caseStory__sliderWrap)
+  + :is(.caseStory__sub, .caseStory__cols, .caseStory__text) {
+  padding-top: 4vw;
+}
+
+/* 2 в ряд пополам: обе фотки ровно по половине экрана, стык
+   посередине, одинаковый размер — общая пропорция --pair-ratio (среднее
+   пропорций двух файлов, инлайн на блоке), лишнее срезает object-fit */
+.caseStory__pair--even img {
+  height: auto;
+  aspect-ratio: var(--pair-ratio);
+}
+
+/* Карточки: 3 в ряд, круглая картинка, заголовок и список цветом карточки */
+.caseStory__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5vw;
+  padding: 2vw 10vw 4vw;
+}
+.caseStory__card {
+  padding: 2.5vw;
+  border: 0.1vw solid var(--card-color);
+  border-radius: 1.5vw;
+  color: var(--card-color);
+}
+.caseStory__card-img {
+  display: block;
+  width: 11.11vw;
+  height: auto;
+  border-radius: 50%;
+}
+.caseStory__card-title {
+  margin: 1.5vw 0 1vw;
+  font-weight: 500;
+  font-size: 1.94vw;
+}
+.caseStory__card-list {
+  padding-left: 1.2vw;
+  list-style: disc;
+  font-size: 1.2vw;
+  line-height: 1.5;
+}
+.caseStory__card-list li {
+  margin-bottom: 0.5vw;
+}
+
+/* Картинка слева, текст справа */
+.caseStory__media {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5vw;
+  align-items: center;
+  padding: 4vw 10vw;
+}
+.caseStory__media-img {
+  display: block;
+  width: 24vw;
+  height: auto;
+}
+.caseStory__media-title {
+  margin-bottom: 1.2vw;
+  font-weight: 500;
+  font-size: 2.2vw;
+  color: var(--case-head);
+}
+.caseStory__media-list {
+  padding-left: 1.6vw;
+  list-style: decimal;
+  font-size: 1.4vw;
+  line-height: 1.6;
+}
+.caseStory__media-list li {
+  margin-bottom: 0.6vw;
+}
+/* обычный текст вместо нумерованного списка */
+.caseStory__media-text {
+  font-size: 1.4vw;
+  line-height: 1.6;
+}
+
+/* Таблица: первая строка — шапка цветом заголовков */
+.caseStory__tableWrap {
+  padding: 2vw 10vw 4vw;
+}
+.caseStory__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.caseStory__table th {
+  padding: 1vw 1.5vw 1vw 0;
+  border-bottom: 0.14vw solid var(--case-head);
+  color: var(--case-head);
+  font-weight: 700;
+  font-size: 1.1vw;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.caseStory__table td {
+  padding: 1.4vw 1.5vw 1.4vw 0;
+  border-bottom: 0.07vw solid
+    color-mix(in srgb, var(--case-text) 18%, transparent);
+  font-size: 1.3vw;
+  line-height: 1.5;
+  vertical-align: top;
+}
+.caseStory__table td:first-child {
+  width: 18%;
+  font-weight: 500;
+}
+
+/* Палитра: круг цвета, HEX, CMYK · Pantone, значение */
+.caseStory__palette {
+  padding: 2vw 10vw 4vw;
+}
+.caseStory__palette-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3vw 2.5vw;
+  padding: 0;
+  list-style: none;
+}
+.caseStory__swatch-dot,
+.caseStory__palette-chip i {
+  display: block;
+  border-radius: 50%;
+  /* тонкая обводка, чтобы белый круг не пропадал на белом фоне */
+  box-shadow: inset 0 0 0 0.07vw
+    color-mix(in srgb, var(--case-text) 20%, transparent);
+}
+.caseStory__swatch-dot {
+  width: 7vw;
+  height: 7vw;
+}
+.caseStory__swatch-hex {
+  display: block;
+  margin-top: 1.2vw;
+  font-weight: 500;
+  font-size: 1.5vw;
+}
+.caseStory__swatch-codes {
+  display: block;
+  margin: 0.3vw 0 0.6vw;
+  font-size: 1vw;
+  opacity: 0.6;
+}
+.caseStory__swatch-text {
+  font-size: 1.2vw;
+  line-height: 1.45;
+}
+.caseStory__palette-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1vw 2vw;
+  margin-top: 3vw;
+}
+.caseStory__palette-extra-label {
+  font-size: 1vw;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.caseStory__palette-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6vw;
+  font-size: 1.1vw;
+}
+.caseStory__palette-chip i {
+  width: 1.8vw;
+  height: 1.8vw;
+}
+/* палитра только из HEX (без CMYK/Pantone/значений) — плотнее, 6 в ряд */
+.caseStory__palette--compact .caseStory__palette-grid {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2.5vw 2vw;
+}
+.caseStory__palette--compact .caseStory__swatch-dot {
+  width: 5.5vw;
+  height: 5.5vw;
+}
+.caseStory__palette--compact .caseStory__swatch-hex {
+  margin-top: 0.9vw;
+  font-size: 1.2vw;
+}
+
+/* Шрифт: название крупно, описание, строка алфавита */
+.caseStory__font {
+  padding: 2vw 10vw 4vw;
+}
+.caseStory__font-name {
+  font-size: 6.94vw;
+  line-height: 1;
+  color: var(--case-head);
+}
+.caseStory__font-desc {
+  margin: 1.2vw 0 2vw;
+  font-size: 1.4vw;
+  line-height: 1.5;
+}
+.caseStory__font-abc {
+  font-size: 2.2vw;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+/* ===================== МОБИЛЬНАЯ ВЕРСИЯ ===================== */
+@media screen and (max-width: 700px) {
+  .footer {
+    padding: 10.667vw 5vw 5.333vw;
+    font-size: 3.2vw;
+  }
+
+  /* текст — отступы 5vw; фото остаются во всю ширину */
+  .caseStory__intro {
+    padding: 20vw 5vw 4vw;
+  }
+  .caseStory__back {
+    margin-bottom: 5.333vw;
+    font-size: 4vw;
+  }
+  .caseStory__tag {
+    padding: 1.2vw 3.2vw;
+    border-radius: 5.333vw;
+    font-size: 3vw;
+  }
+  .caseStory__title {
+    margin-top: 3.2vw;
+    font-size: 11vw;
+  }
+  .caseStory__subtitle {
+    margin-top: 3.2vw;
+    max-width: none;
+    font-size: 5vw;
+  }
+  .caseStory__meta {
+    flex-direction: column;
+    gap: 1.6vw;
+    margin-top: 5.333vw;
+    font-size: 4vw;
+  }
+  .caseStory__star {
+    grid-template-columns: 1fr;
+    gap: 8vw;
+    padding: 4vw 5vw 8vw;
+  }
+  .caseStory__block-label {
+    font-size: 5.2vw;
+    margin-bottom: 2.4vw;
+  }
+  .caseStory__block p {
+    font-size: 4.3vw;
+    margin-bottom: 3.2vw;
+  }
+  .caseStory__heading {
+    padding: 10vw 5vw 3vw;
+    font-size: 8vw;
+  }
+  .caseStory__text {
+    padding: 4vw 5vw;
+    font-size: 4.4vw;
+  }
+  .caseStory__text p {
+    margin-bottom: 3.2vw;
+  }
+  /* по одной фотке в ряд без отступов */
+  .caseStory__pair {
+    grid-template-columns: 1fr;
+  }
+  /* слайдер: крупнее стрелки и точки под палец */
+  .caseStory__sliderBtn {
+    width: 11vw;
+    height: 11vw;
+    box-shadow: inset 0 0 0 0.4vw rgba(255, 255, 255, 0.55);
+  }
+  .caseStory__sliderBtn svg {
+    width: 5vw;
+    height: 5vw;
+  }
+  .caseStory__sliderBtn--prev {
+    left: 4vw;
+  }
+  .caseStory__sliderBtn--next {
+    right: 4vw;
+  }
+  .caseStory__sliderDots {
+    bottom: 4vw;
+    gap: 2.4vw;
+  }
+  .caseStory__dot {
+    width: 2.4vw;
+    height: 2.4vw;
+  }
+  .caseStory__dot.is-active {
+    width: 7vw;
+    border-radius: 1.2vw;
+  }
+  .caseStory__people {
+    padding: 10vw 5vw 12vw;
+  }
+  .caseStory__people-title {
+    font-size: 6.4vw;
+    margin-bottom: 4.267vw;
+  }
+  .caseStory__people-list {
+    gap: 2.667vw 5.333vw;
+    font-size: 4.4vw;
+  }
+  .caseStory__cta {
+    padding: 12vw 5vw 14vw;
+  }
+  .caseStory__cta-text {
+    font-size: 5.2vw;
+    margin-bottom: 5.333vw;
+  }
+  .caseStory__cta-btn {
+    padding: 3.2vw 6.4vw;
+    border-radius: 6.933vw;
+    font-size: 4.4vw;
+  }
+
+  /* --- блоки из таблицы кейсов --- */
+  .caseStory__award {
+    margin: 1.6vw 0 0;
+    padding: 0.933vw 3.2vw;
+    border-width: 0.267vw;
+    border-radius: 5.333vw;
+    font-size: 3vw;
+  }
+  .caseStory__text--column p {
+    max-width: none;
+  }
+  .caseStory__sub {
+    padding: 2vw 5vw 4vw;
+    font-size: 5.6vw;
+  }
+  .caseStory__accent {
+    padding: 10vw 5vw;
+    font-size: 6.933vw;
+  }
+  .caseStory__cols {
+    grid-template-columns: 1fr;
+    gap: 6.4vw;
+    padding: 4vw 5vw;
+  }
+  .caseStory__col-title {
+    margin-bottom: 2.133vw;
+    font-size: 5.2vw;
+  }
+  .caseStory__col p {
+    font-size: 4.4vw;
+  }
+  .caseStory__cols--3 {
+    grid-template-columns: 1fr;
+    gap: 6.4vw;
+  }
+  .caseStory__strip {
+    margin: 8vw 0;
+    padding: 12vw 5vw;
+  }
+  .caseStory__strip-label {
+    margin-bottom: 2.667vw;
+    font-size: 3.2vw;
+  }
+  .caseStory__strip-text {
+    font-size: 6.933vw;
+  }
+  :is(.caseStory__img, .caseStory__pair, .caseStory__row, .caseStory__sliderWrap)
+    + :is(.caseStory__sub, .caseStory__cols, .caseStory__text) {
+    padding-top: 8vw;
+  }
+  /* пары на мобилке — по одной, в родной пропорции файла */
+  .caseStory__pair--even img {
+    aspect-ratio: auto;
+  }
+  /* по одной фотке в ряд без отступов */
+  .caseStory__row {
+    flex-direction: column;
+  }
+  .caseStory__row img {
+    flex: none;
+    width: 100%;
+  }
+  .caseStory__cards {
+    grid-template-columns: 1fr;
+    gap: 5.333vw;
+    padding: 4vw 5vw 8vw;
+  }
+  .caseStory__card {
+    padding: 6.4vw;
+    border-width: 0.267vw;
+    border-radius: 4.267vw;
+  }
+  .caseStory__card-img {
+    width: 32vw;
+  }
+  .caseStory__card-title {
+    margin: 4vw 0 2.667vw;
+    font-size: 6.4vw;
+  }
+  .caseStory__card-list {
+    padding-left: 4.8vw;
+    font-size: 4.267vw;
+  }
+  .caseStory__card-list li {
+    margin-bottom: 1.6vw;
+  }
+  .caseStory__media {
+    grid-template-columns: 1fr;
+    gap: 6.4vw;
+    padding: 8vw 5vw;
+  }
+  .caseStory__media-img {
+    width: 70vw;
+    justify-self: center;
+  }
+  .caseStory__media-title {
+    margin-bottom: 3.2vw;
+    font-size: 6.4vw;
+  }
+  .caseStory__media-list {
+    padding-left: 5.333vw;
+    font-size: 4.4vw;
+  }
+  .caseStory__media-list li {
+    margin-bottom: 2.133vw;
+  }
+  .caseStory__media-text {
+    font-size: 4.4vw;
+  }
+  /* таблица: каждая строка — карточка, первая ячейка жирным,
+     дальше «Шапка: значение» (подпись из data-label) */
+  .caseStory__tableWrap {
+    padding: 4vw 5vw 8vw;
+  }
+  .caseStory__table thead {
+    display: none;
+  }
+  .caseStory__table,
+  .caseStory__table tbody,
+  .caseStory__table tr,
+  .caseStory__table td {
+    display: block;
+  }
+  .caseStory__table tr {
+    margin-bottom: 3.2vw;
+    padding: 4.267vw;
+    border: 0.267vw solid
+      color-mix(in srgb, var(--case-text) 18%, transparent);
+    border-radius: 3.2vw;
+  }
+  .caseStory__table td {
+    padding: 0.8vw 0;
+    border: none;
+    font-size: 4.267vw;
+  }
+  .caseStory__table td:first-child {
+    width: auto;
+    margin-bottom: 1.6vw;
+    font-weight: 700;
+    font-size: 5.2vw;
+    color: var(--case-head);
+  }
+  .caseStory__table td:not(:first-child)::before {
+    content: attr(data-label) ': ';
+    font-weight: 500;
+  }
+  .caseStory__palette {
+    padding: 4vw 5vw 8vw;
+  }
+  .caseStory__palette-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6.4vw 4.267vw;
+  }
+  .caseStory__swatch-dot,
+  .caseStory__palette-chip i {
+    box-shadow: inset 0 0 0 0.267vw
+      color-mix(in srgb, var(--case-text) 20%, transparent);
+  }
+  .caseStory__swatch-dot {
+    width: 18vw;
+    height: 18vw;
+  }
+  .caseStory__swatch-hex {
+    margin-top: 3.2vw;
+    font-size: 4.8vw;
+  }
+  .caseStory__swatch-codes {
+    margin: 1.067vw 0 1.6vw;
+    font-size: 3.2vw;
+  }
+  .caseStory__swatch-text {
+    font-size: 3.733vw;
+  }
+  .caseStory__palette-extra {
+    gap: 2.667vw 4.267vw;
+    margin-top: 8vw;
+  }
+  .caseStory__palette-extra-label {
+    width: 100%;
+    font-size: 3.2vw;
+  }
+  .caseStory__palette-chip {
+    gap: 1.6vw;
+    font-size: 3.733vw;
+  }
+  .caseStory__palette-chip i {
+    width: 5.333vw;
+    height: 5.333vw;
+  }
+  .caseStory__palette--compact .caseStory__palette-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5.333vw 4.267vw;
+  }
+  .caseStory__palette--compact .caseStory__swatch-dot {
+    width: 16vw;
+    height: 16vw;
+  }
+  .caseStory__palette--compact .caseStory__swatch-hex {
+    margin-top: 2.133vw;
+    font-size: 3.733vw;
+  }
+  .caseStory__font {
+    padding: 4vw 5vw 8vw;
+  }
+  .caseStory__font-name {
+    font-size: 16vw;
+  }
+  .caseStory__font-desc {
+    margin: 3.2vw 0 5.333vw;
+    font-size: 4.4vw;
+  }
+  .caseStory__font-abc {
+    font-size: 5.333vw;
+  }
+}
+
+/* ===================== ПЛЕЕР: ЖИВОЙ САЙТ И ЭКРАНЫ ПРИЛОЖЕНИЯ =====================
+   .casePlayer — блок кейса, в котором проект можно посмотреть прямо на
+   странице, без перехода на GitHub. Два варианта:
+   — data-player="site": окно браузера, внутри iframe с задеплоенным сайтом.
+     До клика — обложка и кнопка «Запустить» (iframe создаёт scripts.js,
+     чтобы чужой сайт не грузился вместе с кейсом). Переключатель
+     «Десктоп / Мобилка» сужает экран до телефона — встроенный сайт сам
+     перестраивается на мобильную вёрстку;
+   — data-player="phone": телефон, в котором листаются экраны приложения
+     (картинки), справа — список экранов как плейлист, автопрокрутка.
+   Цвета — от переменных кейса (--case-text / --case-bg), рамка телефона
+   всегда тёмная. Десктоп 1440: 1px = 0.0694vw. */
+.casePlayer {
+  padding: 2vw var(--pad, 10vw) 5vw;
+}
+.casePlayer__note {
+  margin-top: 1.11vw;
+  font-size: 0.97vw;
+  line-height: 1.4;
+  opacity: 0.55;
+}
+
+/* --- Окно браузера --- */
+.casePlayer__bar {
+  display: flex;
+  align-items: center;
+  gap: 1.11vw;
+  height: 3.61vw;
+  padding: 0 1.11vw;
+  border: 0.07vw solid var(--rule, rgba(0, 0, 0, 0.12));
+  border-bottom: none;
+  border-radius: 0.83vw 0.83vw 0 0;
+  font-size: 0.97vw;
+}
+.casePlayer__dots {
+  display: flex;
+  gap: 0.42vw;
+  flex-shrink: 0;
+}
+.casePlayer__dots i {
+  width: 0.69vw;
+  height: 0.69vw;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.2;
+}
+.casePlayer__url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0.55;
+}
+.casePlayer__modes {
+  display: flex;
+  padding: 0.21vw;
+  border-radius: 2vw;
+  background: var(--rule, rgba(0, 0, 0, 0.08));
+}
+:is(.casePlayer__mode, .casePlayer__reload, .casePlayer__open, .casePlayer__ctrl) {
+  padding: 0.42vw 0.97vw;
+  border: none;
+  border-radius: 2vw;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.casePlayer__mode[aria-pressed='true'] {
+  background: var(--case-text, #121212);
+  color: var(--case-bg, #fff);
+}
+.casePlayer__open {
+  border: 0.07vw solid currentColor;
+  white-space: nowrap;
+}
+.casePlayer__reload {
+  font-size: 1.39vw;
+}
+.casePlayer__stage {
+  display: flex;
+  justify-content: center;
+  border: 0.07vw solid var(--rule, rgba(0, 0, 0, 0.12));
+  border-radius: 0 0 0.83vw 0.83vw;
+  background: rgba(127, 127, 127, 0.08);
+  overflow: hidden;
+  transition: padding 0.4s ease;
+}
+.casePlayer__screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0b0b0c;
+  transition: width 0.4s ease, border-radius 0.4s ease;
+}
+.casePlayer.is-mobile .casePlayer__stage {
+  padding: 2.5vw 0;
+}
+.casePlayer.is-mobile .casePlayer__screen {
+  width: 24vw;
+  aspect-ratio: 9 / 19.5;
+  border: 0.69vw solid #121212;
+  border-radius: 3.33vw;
+}
+.casePlayer__screen iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #fff;
+}
+.casePlayer__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: brightness(0.6);
+}
+.casePlayer__start {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 0.83vw;
+  padding: 1.11vw 2.22vw;
+  border: none;
+  border-radius: 3vw;
+  background: #fff;
+  color: #121212;
+  font: inherit;
+  font-size: 1.25vw;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+.casePlayer__start svg {
+  width: 1.11vw;
+  height: 1.11vw;
+}
+.casePlayer.is-mobile .casePlayer__start {
+  padding: 0.83vw 1.39vw;
+  font-size: 0.97vw;
+}
+
+/* --- Телефон с экранами --- */
+.casePlayer--phone {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 5vw;
+}
+.casePlayer__phone {
+  position: relative;
+  width: 22vw;
+  aspect-ratio: 393 / 852;
+  border: 0.69vw solid #121212;
+  border-radius: 3.33vw;
+  overflow: hidden;
+  background: #121212;
+  box-shadow: 0 2.78vw 5.56vw rgba(0, 0, 0, 0.18);
+}
+.casePlayer__slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+.casePlayer__slide::-webkit-scrollbar {
+  display: none;
+}
+.casePlayer__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s ease, visibility 0s;
+}
+.casePlayer__slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* полоса прогресса автопрокрутки — по низу телефона */
+.casePlayer__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 0.28vw;
+  background: rgba(255, 255, 255, 0.15);
+}
+.casePlayer__progress i {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.casePlayer__progress i.is-running {
+  animation: casePlayerProgress var(--dur, 3.5s) linear forwards;
+}
+.casePlayer.is-paused .casePlayer__progress i {
+  animation-play-state: paused;
+}
+@keyframes casePlayerProgress {
+  to {
+    transform: scaleX(1);
+  }
+}
+.casePlayer__side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.67vw;
+  min-width: 0;
+}
+.casePlayer__label {
+  font-size: 0.97vw;
+  font-weight: 500;
+}
+.casePlayer__list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 0.07vw solid var(--rule, rgba(0, 0, 0, 0.12));
+}
+.casePlayer__item {
+  display: grid;
+  grid-template-columns: 3.33vw 1fr;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.9vw 0;
+  border: none;
+  border-bottom: 0.07vw solid var(--rule, rgba(0, 0, 0, 0.12));
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.25vw;
+  text-align: left;
+  opacity: 0.4;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+.casePlayer__item span {
+  font-size: 0.97vw;
+}
+.casePlayer__item[aria-current='true'] {
+  opacity: 1;
+  font-weight: 600;
+}
+.casePlayer__ctrls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.56vw;
+}
+.casePlayer__ctrl {
+  border: 0.07vw solid currentColor;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .casePlayer__start:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+  :is(.casePlayer__open, .casePlayer__ctrl, .casePlayer__reload):hover {
+    background: var(--case-text, #121212);
+    color: var(--case-bg, #fff);
+  }
+  .casePlayer__item:hover {
+    opacity: 1;
+  }
+}
+
+/* Мобилка (макет 375: 1px = 0.2667vw): окно браузера во всю ширину,
+   сайт сразу в мобильной пропорции, переключателя нет — экран и так
+   телефонный. Плеер экранов — телефон сверху, список ниже. */
+@media screen and (max-width: 700px) {
+  .casePlayer {
+    padding: 4vw 5vw 10vw;
+  }
+  .casePlayer__note {
+    margin-top: 3.2vw;
+    font-size: 3.2vw;
+  }
+  .casePlayer__bar {
+    gap: 2.13vw;
+    height: 10.67vw;
+    padding: 0 3.2vw;
+    border-radius: 3.2vw 3.2vw 0 0;
+    font-size: 3.2vw;
+  }
+  .casePlayer__dots {
+    gap: 1.07vw;
+  }
+  .casePlayer__dots i {
+    width: 2.13vw;
+    height: 2.13vw;
+  }
+  .casePlayer__modes {
+    display: none;
+  }
+  :is(.casePlayer__mode, .casePlayer__reload, .casePlayer__open, .casePlayer__ctrl) {
+    padding: 1.6vw 3.2vw;
+    border-radius: 6vw;
+  }
+  .casePlayer__reload {
+    font-size: 4.27vw;
+  }
+  .casePlayer__stage {
+    border-radius: 0 0 3.2vw 3.2vw;
+  }
+  .casePlayer__screen,
+  .casePlayer.is-mobile .casePlayer__screen {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border: none;
+    border-radius: 0;
+  }
+  .casePlayer.is-mobile .casePlayer__stage {
+    padding: 0;
+  }
+  .casePlayer__start,
+  .casePlayer.is-mobile .casePlayer__start {
+    gap: 2.13vw;
+    padding: 3.2vw 5.33vw;
+    border-radius: 8vw;
+    font-size: 4.27vw;
+  }
+  .casePlayer__start svg {
+    width: 3.73vw;
+    height: 3.73vw;
+  }
+
+  /* minmax(0, 1fr): строка чипов не распирает колонку, телефон остаётся по центру */
+  .casePlayer--phone {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 6.4vw;
+  }
+  .casePlayer__phone {
+    width: 64vw;
+    border-width: 2.13vw;
+    border-radius: 9.6vw;
+  }
+  .casePlayer__progress {
+    height: 0.8vw;
+  }
+  .casePlayer__side {
+    width: 100%;
+    gap: 4.27vw;
+  }
+  .casePlayer__label {
+    font-size: 3.2vw;
+  }
+  /* на телефоне список экранов — строка чипов с прокруткой */
+  .casePlayer__list {
+    flex-direction: row;
+    gap: 2.13vw;
+    overflow-x: auto;
+    border-top: none;
+    scrollbar-width: none;
+  }
+  .casePlayer__list::-webkit-scrollbar {
+    display: none;
+  }
+  .casePlayer__item {
+    display: block;
+    width: auto;
+    padding: 2.13vw 3.73vw;
+    border: 0.27vw solid currentColor;
+    border-radius: 6vw;
+    font-size: 3.73vw;
+    white-space: nowrap;
+  }
+  .casePlayer__item span {
+    display: none;
+  }
+  .casePlayer__ctrls {
+    gap: 2.13vw;
+  }
+}
+
+/* --- Демо фигуры GG UP (тёмный «телефон» с SVG, логика — в scripts.js) --- */
+.ggDemo__phone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #05070c;
+  color: #fff;
+}
+.ggDemo__week {
+  position: absolute;
+  top: 3.5vw;
+  left: 0;
+  right: 0;
+  font-size: 1.11vw;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0.6;
+}
+.ggDemo__svg {
+  width: 86%;
+  aspect-ratio: 1;
+  overflow: visible;
+  fill: none;
+  stroke: #5b9bff;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 0.35vw rgba(91, 155, 255, 0.7));
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ggDemo__ghost {
+  stroke: rgba(91, 155, 255, 0.12);
+}
+.ggDemo__line {
+  transition: stroke-dashoffset 0.7s ease;
+}
+.ggDemo.is-bloom .ggDemo__svg {
+  transform: scale(1.06) rotate(8deg);
+  animation: ggDemoGlow 2.4s ease-in-out infinite alternate;
+}
+@keyframes ggDemoGlow {
+  to {
+    filter: drop-shadow(0 0 1.2vw rgba(91, 155, 255, 0.9));
+  }
+}
+.ggDemo__status {
+  position: absolute;
+  bottom: 3.5vw;
+  left: 0;
+  right: 0;
+  font-size: 1.11vw;
+  font-weight: 600;
+  text-align: center;
+}
+.ggDemo__task {
+  font-size: 2.22vw;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.ggDemo__count {
+  font-size: 1.11vw;
+  opacity: 0.6;
+}
+@media screen and (max-width: 700px) {
+  .ggDemo__week,
+  .ggDemo__status {
+    font-size: 3.73vw;
+  }
+  .ggDemo__week {
+    top: 10vw;
+  }
+  .ggDemo__status {
+    bottom: 10vw;
+  }
+  .ggDemo__task {
+    font-size: 5.87vw;
+  }
+  .ggDemo__count {
+    font-size: 3.73vw;
+  }
+}

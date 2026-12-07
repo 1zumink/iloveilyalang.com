@@ -1,0 +1,53 @@
+// Английский — вайб-код «GG UP». Формат — как в common.js.
+I18N.add({
+ "вайб-код · Android-приложение": "vibe code · Android app",
+ "GG UP — трекер привычек с генеративной графикой": "GG UP&nbsp;— a habit tracker with generative graphics",
+ "Техническая сторона GG UP: генератор фигур, игровая логика в Postgres, виджеты, синхронизация с TIB и работа с ИИ-агентом, у которого есть «память» проекта": "The technical side of GG UP: the figure generator, game logic in Postgres, widgets, sync with TIB and working with an AI agent that has the project&rsquo;s &laquo;memory&raquo;",
+ "Стек: Expo 57, React Native, TypeScript, Skia, Reanimated, Supabase": "<b>Stack:</b> Expo 57, React Native, TypeScript, Skia, Reanimated, Supabase",
+ "ИИ: Claude Code, CLAUDE.md и AGENTS.md, Supabase MCP": "<b>AI:</b> Claude Code, CLAUDE.md and AGENTS.md, Supabase MCP",
+ "Недельный трекер, где каждое сделанное дело — светящаяся линия в фигуре недели, а дорисованная фигура приносит монеты на награды. Про интерфейс и визуал — в дизайн-кейсе GG UP.": "A weekly tracker where every completed task is a glowing line in the week&rsquo;s figure, and a finished figure earns coins for rewards. For the interface and visuals, see the <a href=\"case-ggup-v2.html\">GG UP design case</a>.",
+ "Приложение на Expo и React Native, фигура рисуется на Skia. Правила игры живут в Postgres: 16 миграций, а монеты, линии и недели клиент не может менять напрямую — только через серверные функции, привязанные к пользователю. Неделя закрывается по расписанию в базе.": "The app is built on Expo and React Native, and the figure is drawn with Skia. The game rules live in Postgres: 16 migrations, and the client can&rsquo;t change coins, lines or weeks directly&nbsp;— only through server functions scoped to the user. The week closes on a schedule in the database.",
+ "Проект ведётся с Claude Code на Claude Opus 5. В CLAUDE.md — карта кода, правила дизайна и игровая логика, поэтому агент знает, где что лежит и какие решения нельзя ломать: например, «никаких эмодзи» или «состояние игры меняется только через RPC». Supabase подключён к агенту через MCP: схема базы и документация доступны прямо из сессии.": "The project is developed with Claude Code on Claude Opus&nbsp;5. CLAUDE.md holds a map of the code, the design rules and the game logic, so the agent knows where everything is and which decisions must not be broken: for example, &laquo;no emoji&raquo; or &laquo;game state changes only through RPC&raquo;. Supabase is connected to the agent via MCP: the database schema and docs are available right from the session.",
+ "Android-приложение с друзьями, общими фигурами на двоих, стриками, мини-приложениями (магазин наград, калории, фит-чеки), тремя виджетами и двусторонней синхронизацией задач с TIB. Релизы 1.1.0 и 1.2.0 с баннером обновления внутри приложения.": "An Android app with friends, shared figures for two, streaks, mini apps (a rewards shop, calories, fit-checks), three widgets and two-way task sync with TIB. Releases 1.1.0 and 1.2.0 with an in-app update banner.",
+ "Веб-сборка в демо-режиме: вместо Supabase — база в памяти с теми же правилами игры. Отмечайте задачи и привычки — фигура дорисовывается, а после цветения приходят монеты. Данные выдуманные, после перезагрузки всё сбрасывается.": "A web build in demo mode: instead of Supabase, an in-memory database with the same game rules. Check off tasks and habits&nbsp;— the figure fills in, and once it blooms the coins arrive. The data is made up, and everything resets on reload.",
+ "Сняты с веб-сборки в демо-режиме: неделя в процессе и после цветения, задачи, привычки, дедлайны, общий цветок с другом и миниаппы. Виджеты и уведомления есть только в Android-версии.": "Captured from the web build in demo mode: a week in progress and after blooming, tasks, habits, deadlines, a shared flower with a friend and the mini apps. Widgets and notifications exist only in the Android version.",
+ "Генератор фигур": "Figure generator",
+ "Генератор детерминированный: зерно — хеш от владельца и недели, поэтому форму следующей недели можно показать заранее. Каждая важность дел — свой слой с мотивом под число линий, всего 17 мотивов: звёзды, розетки, орбиты, лепестки, спирали.": "The generator is deterministic: the seed is a hash of the owner and the week, so next week&rsquo;s shape can be shown in advance. Each importance level is its own layer with a motif that fits its number of lines&nbsp;— 17 motifs in total: stars, rosettes, orbits, petals, spirals.",
+ "Виджеты на домашнем экране рисуют фигуру тем же генератором, что и приложение, только в SVG. Приложение сохраняет снимок, а фоновая задача обновляет его из базы.": "Home-screen widgets draw the figure with the same generator as the app, only in SVG. The app saves a snapshot, and a background task refreshes it from the database.",
+ "Правила в базе": "Rules in the database",
+ "Игровая логика в Postgres-функциях и политиках доступа, клиент только читает и вызывает действия.": "Game logic lives in Postgres functions and access policies; the client only reads and calls actions.",
+ "Синхронизация с TIB": "Sync with TIB",
+ "Триггеры в базе TIB отправляют задачи в GG UP, а выполненное возвращается обратно. Повторные события ничего не ломают.": "Triggers in the TIB database send tasks to GG UP, and completed ones come back. Repeated events break nothing.",
+ "Свой релиз-цикл": "Its own release cycle",
+ "Сборки APK публикуются скриптом, приложение само предлагает обновиться.": "APK builds are published by a script, and the app offers the update by itself.",
+ "Следующий проект: City Synth — синтезатор-квартал →": "Next project: City Synth&nbsp;— a city-block synthesizer &rarr;",
+ "Прототип GG UP прямо на странице": "The GG UP prototype right on the page",
+ "Фигура недели: 29 линий из 37": "The week&rsquo;s figure: 29 of 37 lines",
+ "Задачи недели": "The week&rsquo;s tasks",
+ "Привычки по периодам": "Habits by period",
+ "Фигура расцвела: монеты и стрик": "The figure bloomed: coins and a streak",
+ "Итоги недели по дням": "Weekly recap by day",
+ "Галерея прошлых недель": "Gallery of past weeks",
+ "Общий цветок с другом": "A shared flower with a friend",
+ "Миниаппы": "Mini apps",
+ "Магазин наград": "Rewards shop",
+ "Калории": "Calories",
+ "Фит-чеки с другом": "Fit-checks with a friend",
+ "GG UP — как устроено приложение — Илья Ланг": "GG UP — how the app is built — Ilya Lang"
+});
+
+// скриншоты демо на английском
+I18N.addImages({
+ "cases/GG/GG_v1.jpg": "cases/GG/GG_v1.en.jpg",
+ "cases/GG/GG_v2.jpg": "cases/GG/GG_v2.en.jpg",
+ "cases/GG/GG_v3.jpg": "cases/GG/GG_v3.en.jpg",
+ "cases/GG/GG_v4.jpg": "cases/GG/GG_v4.en.jpg",
+ "cases/GG/GG_v5.jpg": "cases/GG/GG_v5.en.jpg",
+ "cases/GG/GG_v6.jpg": "cases/GG/GG_v6.en.jpg",
+ "cases/GG/GG_v7.jpg": "cases/GG/GG_v7.en.jpg",
+ "cases/GG/GG_v8.jpg": "cases/GG/GG_v8.en.jpg",
+ "cases/GG/GG_v9.jpg": "cases/GG/GG_v9.en.jpg",
+ "cases/GG/GG_v10.jpg": "cases/GG/GG_v10.en.jpg",
+ "cases/GG/GG_v11.jpg": "cases/GG/GG_v11.en.jpg",
+ "cases/GG/GG_v12.jpg": "cases/GG/GG_v12.en.jpg"
+});

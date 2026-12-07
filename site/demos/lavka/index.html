@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЛАВКА РЕДКИХ ТРАВ // RARE HERBS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#/" class="nav__brand" data-link>
+      <span class="pix-flower" aria-hidden="true"></span>
+      <span class="nav__title" data-en="RARE·HERBS·SHOP">ЛАВКА·РЕДКИХ·ТРАВ</span>
+    </a>
+    <nav class="nav__links" id="nav-links">
+      <a href="#/catalog" data-link data-route="catalog" data-en="「01」 CATALOG">「01」 КАТАЛОГ</a>
+      <a href="#/recipes" data-link data-route="recipes" data-en="「02」 RECIPES">「02」 РЕЦЕПТЫ</a>
+      <a href="#/tracking" data-link data-route="tracking" data-en="「03」 DELIVERY">「03」 ДОСТАВКА</a>
+      <a href="#/subscribe" data-link data-route="subscribe" data-en="「04」 SUBSCRIPTION">「04」 ПОДПИСКА</a>
+    </nav>
+    <button class="btn btn--pill nav__cart"><span data-en="CART">КОРЗИНА</span> · <span id="cart-count">0</span></button>
+  </header>
+
+  <!-- ============ ROUTED VIEW ============ -->
+  <main id="app"></main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__big" data-en="RARE·HERBS·SHOP">ЛАВКА·РЕДКИХ·ТРАВ</div>
+    <div class="footer__cols">
+      <div data-en="&lt;span&gt;[ A ].&lt;/span&gt; owls@lavka-trav.zw"><span>[ A ].</span> совы@lavka-trav.zw</div>
+      <div data-en="&lt;span&gt;[ B ].&lt;/span&gt; Tower No. 7, Misty Lane"><span>[ B ].</span> Башня №7, Туманный Переулок</div>
+      <div><span>[ C ].</span> © 1347–2026 ALL SPELLS RESERVED</div>
+    </div>
+  </footer>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__head">
+      <span data-en="「CART」 // YOUR HAUL">「КОРЗИНА」 // CART</span>
+      <button class="drawer__close" id="drawer-close" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="drawer__body" id="drawer-body"></div>
+    <div class="drawer__foot">
+      <div class="drawer__total"><span data-en="TOTAL">ИТОГО</span><b id="drawer-total">0 ◈</b></div>
+      <button class="btn btn--pill btn--invert btn--block" data-en="SEND THE OWL →">ОТПРАВИТЬ СОВУ →</button>
+    </div>
+  </div>
+  <div class="scrim" id="scrim"></div>
+
+  <script src="i18n.js"></script>
+  <script src="data.js"></script>
+  <script src="data.en.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

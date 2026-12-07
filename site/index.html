@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Илья Ланг&nbsp;— дизайнер (вариант 2)</title>
+    <link rel="icon" href="images/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <meta
+      name="description"
+      content="Илья Ланг — мультидисциплинарный дизайнер: веб и интерфейсы."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="stylesheets/style.css" />
+    <!-- вариант 2: герой в свободном падении, остальное на белом -->
+    <link rel="stylesheet" href="stylesheets/variant2.css" />
+    <!-- язык: русский или английский (словари i18n/en) -->
+    <script src="javascripts/i18n.js"></script>
+    <script src="i18n/en/common.js"></script>
+    <script src="i18n/en/index.js"></script>
+  </head>
+  <body class="v2">
+    <!-- ===================== ГЕРОЙ ===================== -->
+    <main class="hero">
+      <!-- Сцена залипает на всю «дорожку» героя: пока листается дорожка,
+           тексты по очереди сдувает, а персонаж улетает вверх (fall.js) -->
+      <div class="hero__stage">
+        <!-- Строка меток — как в «Обо мне» и «Кейсах» -->
+        <div class="heroV2__meta">
+          <span data-blow>Илья Ланг</span>
+          <span class="heroV2__clock" data-clock data-blow aria-label="Время в Москве">--:--:-- МСК</span>
+          <nav class="heroV2__nav" aria-label="Разделы" data-blow>
+            <a href="#about">Обо мне,</a>
+            <a href="#cases">Кейсы,</a>
+            <a href="#vibe">Вайб-код,</a>
+            <a href="#resume">Резюме,</a>
+            <a href="#contacts">Контакты,</a>
+          </nav>
+          <a class="heroV2__cta" href="https://t.me/kkklounada" target="_blank" rel="noopener" data-blow>Написать →</a>
+          <span class="langSwitch" data-blow role="group" aria-label="Язык сайта"><button type="button" data-set-lang="ru" lang="ru">RU</button><span aria-hidden="true">/</span><button type="button" data-set-lang="en" lang="en">EN</button></span>
+        </div>
+
+        <div class="heroV2__intro">
+          <p class="heroV2__hello" data-blow>[Привет]</p>
+          <p class="heroV2__lead" data-blow>
+            Мультидисциплинарный <span class="accent">дизайнер</span>:
+            <span class="accent">веб</span>, <span class="accent">интерфейсы</span>
+            и&nbsp;айдентика.
+          </p>
+          <p class="heroV2__now" data-blow>
+            Сейчас работаю <span class="accent">коммуникационным дизайнером в&nbsp;Царицыно</span>
+            и&nbsp;принимаю фриланс&#8209;заказы.
+          </p>
+        </div>
+
+        <!-- Персонаж в свободном падении: петля 0–1.8 с из source/hero-fall.mp4
+             (вперёд и обратно). При скролле улетает вверх — javascripts/fall.js -->
+        <video
+          class="hero__faller"
+          src="images/hero/fall.mp4"
+          poster="images/hero/fall-poster.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          aria-label="3D-персонаж Ильи Ланга в свободном падении"
+        ></video>
+
+        <nav class="heroV2__socials" aria-label="Соцсети">
+          <!-- ЗАГЛУШКА: ссылка на Behance (пока ведёт на 404.html) -->
+          <a class="heroV2__social" href="404.html" data-blow><span class="heroV2__num">.01</span>Behance<span class="heroV2__arrow" aria-hidden="true">↗</span></a>
+          <!-- ЗАГЛУШКА: ссылка на LinkedIn (пока ведёт на 404.html) -->
+          <a class="heroV2__social" href="404.html" data-blow><span class="heroV2__num">.02</span>LinkedIn<span class="heroV2__arrow" aria-hidden="true">↗</span></a>
+          <!-- ЗАГЛУШКА: ссылка на Dprofile (пока ведёт на 404.html) -->
+          <a class="heroV2__social" href="404.html" data-blow><span class="heroV2__num">.03</span>Dprofile<span class="heroV2__arrow" aria-hidden="true">↗</span></a>
+          <!-- ЗАГЛУШКА: ссылка на Instagram (пока ведёт на 404.html) -->
+          <a class="heroV2__social" href="404.html" data-blow><span class="heroV2__num">.04</span>Instagram<span class="heroV2__arrow" aria-hidden="true">↗</span></a>
+          <a class="heroV2__social" href="https://t.me/kkklounada" target="_blank" rel="noopener" data-blow><span class="heroV2__num">.05</span>Telegram<span class="heroV2__arrow" aria-hidden="true">↗</span></a>
+          <a class="heroV2__social" href="mailto:imlang2109@gmail.com" data-blow><span class="heroV2__num">.06</span>Почта<span class="heroV2__arrow" aria-hidden="true">↗</span></a>
+        </nav>
+
+        <div class="heroV2__footer">
+          <span data-blow>[Портфолио]</span>
+          <span data-blow>Листай вниз ↓</span>
+          <span data-blow>2026</span>
+        </div>
+
+        <!-- Имя во всю ширину; слова сдувает по отдельности -->
+        <h1 class="heroV2__name">
+          <span data-blow>Илья</span>
+          <span data-blow>Ланг</span>
+        </h1>
+      </div>
+    </main>
+
+    <!-- ===================== ОБО МНЕ (вариант 2) =====================
+         Редакционная сетка по референсам: метки, крупное заявление,
+         фото от края, таблица достижений, нумерованные качества -->
+    <!-- Обёртка — «дорожка» толчка: в конце секция залипает, персонаж
+         выходит слева и выталкивает её вправо (javascripts/about-push.js) -->
+    <div class="aboutPush">
+    <section class="aboutV2" id="about">
+      <h2 class="aboutV2__title" data-reveal>[Обо мне]</h2>
+      <p class="aboutV2__statement" data-reveal>
+        Мультидисциплинарный дизайнер: веб, интерфейсы и&nbsp;айдентика. Прежде чем
+        открыть Figma, разбираюсь, зачем и&nbsp;для&nbsp;кого делаю&nbsp;— без&nbsp;этого красивая
+        картинка ничего не&nbsp;стоит. Минимализм, сильная типографика и&nbsp;внимание
+        к&nbsp;деталям&nbsp;— моя база.
+      </p>
+
+      <figure class="aboutV2__photo" data-reveal>
+        <figcaption class="aboutV2__caption">
+          <span>[Илья Ланг]</span>
+          <span class="aboutV2__muted">[Арт-директор]</span>
+          <span class="aboutV2__muted">[Мультидисциплинарный дизайнер]</span>
+          <span class="aboutV2__muted">[ИИ-технолог]</span>
+        </figcaption>
+        <img class="aboutV2__img" src="images/about/ilya.jpg" alt="Илья Ланг" loading="lazy" />
+      </figure>
+
+      <div class="aboutV2__side">
+        <h3 class="aboutV2__subtitle" data-reveal>[Достижения]</h3>
+        <div class="aboutV2__table" role="table" aria-label="Достижения">
+          <div class="aboutV2__row aboutV2__row--head" role="row" data-reveal>
+            <span role="columnheader">Проект</span>
+            <span role="columnheader">Где</span>
+            <span role="columnheader">Результат</span>
+            <span role="columnheader" class="aboutV2__year">Год</span>
+          </div>
+          <a class="aboutV2__row" role="row" href="case-gorky-v2.html" data-reveal style="--i: 0">
+            <span role="cell">Киностудия Горького</span>
+            <span role="cell">Дизайн-цех</span>
+            <span role="cell">Шорт-лист топ-5 команд</span>
+            <span role="cell" class="aboutV2__year"><span class="aboutV2__arrow" aria-hidden="true">→</span>26’</span>
+          </a>
+          <a class="aboutV2__row" role="row" href="case-rostech-v2.html" data-reveal style="--i: 1">
+            <span role="cell">Долина Ростеха</span>
+            <span role="cell">Дизайн-цех</span>
+            <span role="cell">Победитель</span>
+            <span role="cell" class="aboutV2__year"><span class="aboutV2__arrow" aria-hidden="true">→</span>26’</span>
+          </a>
+          <a class="aboutV2__row" role="row" href="case-zoo-v2.html" data-reveal style="--i: 2">
+            <span role="cell">Московский зоопарк</span>
+            <span role="cell">Дизайн-цех</span>
+            <span role="cell">Победитель</span>
+            <span role="cell" class="aboutV2__year"><span class="aboutV2__arrow" aria-hidden="true">→</span>26’</span>
+          </a>
+          <a class="aboutV2__row" role="row" href="case-nizhniy-v2.html" data-reveal style="--i: 3">
+            <span role="cell">НиНоСРД-26</span>
+            <span role="cell">Конкурс от&nbsp;ВШЭ</span>
+            <span role="cell">Победитель, айдентика</span>
+            <span role="cell" class="aboutV2__year"><span class="aboutV2__arrow" aria-hidden="true">→</span>26’</span>
+          </a>
+        </div>
+
+        <div class="aboutV2__extra">
+          <ol class="aboutV2__traits" data-reveal>
+            <li><span class="aboutV2__num">.01</span>Сначала смысл, потом Figma</li>
+            <li><span class="aboutV2__num">.02</span>Минимализм</li>
+            <li><span class="aboutV2__num">.03</span>Сильная типографика</li>
+            <li><span class="aboutV2__num">.04</span>Внимание к&nbsp;деталям</li>
+            <li><span class="aboutV2__num">.05</span>Защищаю решения</li>
+            <li><span class="aboutV2__num">.06</span>Довожу макеты до&nbsp;кода</li>
+            <li><span class="aboutV2__num">.07</span>Работаю в&nbsp;команде и&nbsp;соло</li>
+          </ol>
+          <div class="aboutV2__approach" data-reveal>
+            <p class="aboutV2__label">[Подход]</p>
+            <p class="aboutV2__text">
+              Работаю в&nbsp;команде и&nbsp;соло: рисую, защищаю решения и&nbsp;довожу макеты
+              до&nbsp;живого кода.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+      <canvas class="aboutPush__hero" aria-hidden="true"></canvas>
+    </div>
+
+    <!-- ===================== КЕЙСЫ (вариант 2) =====================
+         Та же редакционная сетка, что у «Обо мне»: метки, заголовок,
+         индекс кейсов строками; у мыши за курсором — обложка (cases-v2.js) -->
+    <section class="casesV2" id="cases" aria-label="Кейсы">
+      <div class="casesV2__meta" data-reveal>
+        <span>[Кейсы]</span>
+        <span>23 работы</span>
+        <span>2026</span>
+      </div>
+
+      <div class="casesV2__head">
+        <!-- переключатель направлений: выбранное крупнее; скрипт вкладок из scripts.js -->
+        <div class="casesTabs" role="tablist" aria-label="Направление" data-reveal>
+          <button class="casesTabs__tab" type="button" role="tab" id="tab-comm" aria-selected="true" aria-controls="panel-comm">Комдиз [07]</button>
+          <button class="casesTabs__tab" type="button" role="tab" id="tab-ux" aria-selected="false" aria-controls="panel-ux" tabindex="-1">UX/UI [06]</button>
+          <button class="casesTabs__tab" type="button" role="tab" id="tab-vibe" aria-selected="false" aria-controls="panel-vibe" tabindex="-1">Вайб-код [10]</button>
+        </div>
+      </div>
+      <!-- у каждой вкладки свой лид — переключается вместе с панелью (scripts.js) -->
+      <p class="casesV2__lead" data-lead="panel-comm" data-reveal>
+        Айдентика, мерч и&nbsp;визуальные системы&nbsp;— от&nbsp;идеи и&nbsp;нейминга до&nbsp;мокапов
+        и&nbsp;моушна. В&nbsp;основном конкурсные проекты, сделанные в&nbsp;команде.
+      </p>
+      <p class="casesV2__lead" data-lead="panel-ux" data-reveal hidden>
+        Сайты, приложения и&nbsp;интерактивные истории&nbsp;— от&nbsp;исследования и&nbsp;прототипа
+        до&nbsp;вёрстки и&nbsp;кода. Сайты можно запустить прямо в&nbsp;кейсе, экраны приложений&nbsp;— пролистать.
+      </p>
+      <p class="casesV2__lead" data-lead="panel-vibe" data-reveal hidden>
+        Проекты, собранные в&nbsp;паре с&nbsp;ИИ-агентом: я&nbsp;ставлю задачу, задаю контекст и&nbsp;проверяю результат,
+        агент пишет код. От&nbsp;дообучения нейросети до&nbsp;SaaS, приложений и&nbsp;веб-арта.
+      </p>
+
+      <div class="casesV2__panel" role="tabpanel" id="panel-comm" aria-labelledby="tab-comm">
+        <div class="casesV2__list">
+          <a class="casesV2__row" href="case-nizhniy-v2.html" data-reveal style="--i: 0">
+            <img class="casesV2__thumb" src="images/cases/nizhniy.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.01</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/nizhniy.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Нижний Новгород</span>
+            </span>
+            <span class="casesV2__tag">Айдентика и&nbsp;брендинг</span>
+            <span class="casesV2__role">Мокапы, презентации, AI-моушн</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-tbank-v2.html" data-reveal style="--i: 1">
+            <img class="casesV2__thumb" src="images/cases/tbank.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.02</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/tbank.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Мерч для&nbsp;дизайнеров Т-Банка</span>
+            </span>
+            <span class="casesV2__tag">Мерч</span>
+            <span class="casesV2__role">Мокапы, презентации, AI-моушн</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-rostech-v2.html" data-reveal style="--i: 2">
+            <img class="casesV2__thumb" src="images/cases/rostech.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.03</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/rostech.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Долина Ростеха</span>
+            </span>
+            <span class="casesV2__tag">Айдентика и&nbsp;брендинг</span>
+            <span class="casesV2__role">Арт-директор, айдентика и&nbsp;мерч</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-tsaritsyno-v2.html" data-reveal style="--i: 3">
+            <img class="casesV2__thumb" src="images/cases/tsaritsyno.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.04</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/tsaritsyno.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Царицыно</span>
+            </span>
+            <span class="casesV2__tag">Мерч</span>
+            <span class="casesV2__role">Арт-директор, айдентика и&nbsp;мерч</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-zoo-v2.html" data-reveal style="--i: 4">
+            <img class="casesV2__thumb" src="images/cases/zoo.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.05</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/zoo.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Московский зоопарк</span>
+            </span>
+            <span class="casesV2__tag">Мерч</span>
+            <span class="casesV2__role">Арт-директор, айдентика и&nbsp;мерч</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-gorky-v2.html" data-reveal style="--i: 5">
+            <img class="casesV2__thumb" src="images/cases/gorky.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.06</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/gorky.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Киностудия Горького</span>
+            </span>
+            <span class="casesV2__tag">Айдентика и&nbsp;брендинг</span>
+            <span class="casesV2__role">Айдентика и&nbsp;мерч</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-spark-v2.html" data-reveal style="--i: 6">
+            <img class="casesV2__thumb" src="images/cases/spark.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.07</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/spark.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Спарк</span>
+            </span>
+            <span class="casesV2__tag">Айдентика и&nbsp;брендинг</span>
+            <span class="casesV2__role">Айдентика и&nbsp;мерч</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="casesV2__panel" role="tabpanel" id="panel-ux" aria-labelledby="tab-ux" hidden>
+        <div class="casesV2__list">
+          <a class="casesV2__row" href="case-spark-site-v2.html" data-reveal style="--i: 0">
+            <img class="casesV2__thumb" src="images/cases/spark-site.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.01</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/spark-site.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Спарк&nbsp;— сайт</span>
+            </span>
+            <span class="casesV2__tag">Сайт</span>
+            <span class="casesV2__role">UX/UI и&nbsp;вёрстка</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-orbital-v2.html" data-reveal style="--i: 1">
+            <img class="casesV2__thumb" src="images/cases/orbital.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.02</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/orbital.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Orbital&nbsp;— веб-плакат</span>
+            </span>
+            <span class="casesV2__tag">Веб-плакат</span>
+            <span class="casesV2__role">Дизайн и&nbsp;вёрстка</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-letmeout-v2.html" data-reveal style="--i: 2">
+            <img class="casesV2__thumb" src="images/cases/letmeout.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.03</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/letmeout.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Let me out</span>
+            </span>
+            <span class="casesV2__tag">Интерактивный лонгрид</span>
+            <span class="casesV2__role">Автор, дизайн и&nbsp;код</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-inkspace-v2.html" data-reveal style="--i: 3">
+            <img class="casesV2__thumb" src="images/cases/inkspace.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.04</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/inkspace.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Inkspace</span>
+            </span>
+            <span class="casesV2__tag">Мобильное приложение</span>
+            <span class="casesV2__role">UX/UI, бренд, Android</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-tib-v2.html" data-reveal style="--i: 4">
+            <img class="casesV2__thumb" src="images/cases/tib.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.05</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/tib.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">TIB</span>
+            </span>
+            <span class="casesV2__tag">Мобильное приложение</span>
+            <span class="casesV2__role">Дизайн и&nbsp;разработка</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-ggup-v2.html" data-reveal style="--i: 5">
+            <img class="casesV2__thumb" src="images/cases/ggup.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.06</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/ggup.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">GG UP</span>
+            </span>
+            <span class="casesV2__tag">Мобильное приложение</span>
+            <span class="casesV2__role">Дизайн, фронтенд, логика</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Вайб-код: проекты, собранные в паре с ИИ-агентом; страницы — case-vibe-*-v2.html -->
+      <div class="casesV2__panel" role="tabpanel" id="panel-vibe" aria-labelledby="tab-vibe" hidden>
+        <div class="casesV2__list">
+          <a class="casesV2__row" href="case-vibe-deepvecfont-v2.html" data-reveal style="--i: 0">
+            <img class="casesV2__thumb" src="images/cases/vibe-deepvecfont.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.01</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/vibe-deepvecfont.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">DeepVecFont-v2 Workbench</span>
+            </span>
+            <span class="casesV2__tag">ML-пайплайн</span>
+            <span class="casesV2__role">PyTorch, дообучение</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-vibe-clearframe-v2.html" data-reveal style="--i: 1">
+            <img class="casesV2__thumb" src="images/cases/vibe-clearframe.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.02</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/vibe-clearframe.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Clearframe&nbsp;— EU AI Act</span>
+            </span>
+            <span class="casesV2__tag">SaaS для&nbsp;ИИ-комплаенса</span>
+            <span class="casesV2__role">Flask, React</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-vibe-ggup-v2.html" data-reveal style="--i: 2">
+            <img class="casesV2__thumb" src="images/cases/vibe-ggup.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.03</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/vibe-ggup.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">GG UP</span>
+            </span>
+            <span class="casesV2__tag">Android-приложение</span>
+            <span class="casesV2__role">Expo, Skia, Supabase</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-vibe-citysynth-v2.html" data-reveal style="--i: 3">
+            <img class="casesV2__thumb" src="images/cases/vibe-citysynth.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.04</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/vibe-citysynth.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">City Synth</span>
+            </span>
+            <span class="casesV2__tag">Музыкальный инструмент</span>
+            <span class="casesV2__role">Tone.js, Three.js</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-vibe-tib-v2.html" data-reveal style="--i: 4">
+            <img class="casesV2__thumb" src="images/cases/tib.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.05</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/tib.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">TIB</span>
+            </span>
+            <span class="casesV2__tag">Кроссплатформенное приложение</span>
+            <span class="casesV2__role">Expo, Supabase</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-vibe-striker-v2.html" data-reveal style="--i: 5">
+            <img class="casesV2__thumb" src="images/cases/vibe-striker.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.06</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/vibe-striker.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Striker</span>
+            </span>
+            <span class="casesV2__tag">Telegram Mini App</span>
+            <span class="casesV2__role">Flask, SQLite</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-vibe-letmeout-v2.html" data-reveal style="--i: 6">
+            <img class="casesV2__thumb" src="images/cases/letmeout.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.07</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/letmeout.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Let me out</span>
+            </span>
+            <span class="casesV2__tag">Интерактивная история</span>
+            <span class="casesV2__role">Vite, TypeScript</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-vibe-lavka-v2.html" data-reveal style="--i: 7">
+            <img class="casesV2__thumb" src="images/cases/vibe-lavka.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.08</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/vibe-lavka.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Лавка редких трав</span>
+            </span>
+            <span class="casesV2__tag">Интернет-магазин</span>
+            <span class="casesV2__role">JS, Canvas</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-vibe-deadlines-v2.html" data-reveal style="--i: 8">
+            <img class="casesV2__thumb" src="images/cases/vibe-deadlines.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.09</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/vibe-deadlines.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Трекер дедлайнов</span>
+            </span>
+            <span class="casesV2__tag">Утилита</span>
+            <span class="casesV2__role">JS, localStorage</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+          <a class="casesV2__row" href="case-vibe-portfolio-v2.html" data-reveal style="--i: 9">
+            <img class="casesV2__thumb" src="images/cases/vibe-portfolio.jpg" alt="" loading="lazy" />
+            <span class="casesV2__num">.10</span>
+            <span class="casesV2__name">
+              <span class="casesV2__cover"><img src="images/cases/vibe-portfolio.jpg" alt="" loading="lazy" /></span>
+              <span class="casesV2__label">Портфолио v1</span>
+            </span>
+            <span class="casesV2__tag">Сайт-портфолио</span>
+            <span class="casesV2__role">HTML, CSS, JS</span>
+            <span class="casesV2__year">26’</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== РЕЗЮМЕ (вариант 2) =====================
+         Тексты — из резюме первого сайта; раскладка — как «Обо мне»:
+         заголовок слева, лид справа, ниже группы строками по сетке -->
+    <section class="resumeV2" id="resume">
+      <h2 class="resumeV2__title" data-reveal>[Резюме]</h2>
+      <p class="resumeV2__lead" data-reveal>
+        Ищешь дизайнера в&nbsp;команду? Здесь всё по&nbsp;делу: опыт, стек, проекты.
+      </p>
+
+      <div class="resumeV2__group">
+        <h3 class="resumeV2__label" data-reveal>[Опыт]</h3>
+        <ul class="resumeV2__list">
+          <li class="resumeV2__row" data-reveal style="--i: 0">
+            <span class="resumeV2__period">2024&nbsp;— сейчас</span>
+            <span class="resumeV2__role">
+              Дизайнер-фрилансер
+              <span class="resumeV2__place">Собственные проекты</span>
+            </span>
+            <p class="resumeV2__desc">
+              Лендинги, айдентика и&nbsp;интерфейсы под&nbsp;ключ: от&nbsp;брифа и&nbsp;исследования до&nbsp;передачи макетов в&nbsp;разработку.
+            </p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="resumeV2__group">
+        <h3 class="resumeV2__label" data-reveal>[Образование]</h3>
+        <ul class="resumeV2__list">
+          <li class="resumeV2__row" data-reveal style="--i: 0">
+            <span class="resumeV2__period">2025&nbsp;— сейчас</span>
+            <span class="resumeV2__role">
+              НИУ ВШЭ, Школа дизайна
+              <span class="resumeV2__place">Направление «Дизайн и&nbsp;программирование»</span>
+            </span>
+            <p class="resumeV2__desc">
+              Дизайн на&nbsp;стыке с&nbsp;кодом: интерфейсы, типографика и&nbsp;генеративная
+              графика&nbsp;— проектирую макеты и&nbsp;сразу собираю их вживую.
+            </p>
+          </li>
+          <li class="resumeV2__row" data-reveal style="--i: 1">
+            <span class="resumeV2__period">2020&nbsp;— 2025</span>
+            <span class="resumeV2__role">
+              Лицей 1535
+            </span>
+            <p class="resumeV2__desc">
+              Один из&nbsp;сильнейших лицеев Москвы: серьёзная академическая база
+              и&nbsp;привычка доводить работу до&nbsp;результата.
+            </p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="resumeV2__group">
+        <h3 class="resumeV2__label" data-reveal>[Стек]</h3>
+        <p class="resumeV2__stack" data-reveal>
+          Figma, Illustrator, Photoshop, After Effects, HTML / CSS, JavaScript,
+          Прототипирование
+        </p>
+      </div>
+
+      <div class="resumeV2__group">
+        <h3 class="resumeV2__label" data-reveal>[Ссылки]</h3>
+        <!-- ЗАГЛУШКА: подставь реальные ссылки (пока ведут на 404.html) -->
+        <div class="resumeV2__links" data-reveal>
+          <a href="404.html">Скачать PDF ↗</a>
+          <a href="404.html">hh.ru ↗</a>
+          <a href="404.html">Behance ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ФУТЕР (вариант 2) =====================
+         Чёрный, та же сетка. Справа — место под персонажа футера. Прежний
+         (кадры images/footer/land, javascripts/footer-v2.js) убран до замены:
+         без canvas footer-v2.js ничего не делает -->
+    <footer class="footerV2" id="contacts">
+      <div class="footerV2__meta" data-reveal>
+        <span>[Контакты]</span>
+        <span>Москва</span>
+        <span>2026</span>
+      </div>
+
+      <div class="footerV2__main">
+        <h2 class="footerV2__title" data-reveal>
+          <a class="footerV2__write" href="https://t.me/kkklounada" target="_blank" rel="noopener">[Напиши мне]<span class="footerV2__writeArrow" aria-hidden="true">↗</span></a>
+        </h2>
+        <p class="footerV2__lead" data-reveal>
+          Айдентика, мерч и&nbsp;веб: обсудим проект или&nbsp;стажировку.
+        </p>
+        <nav class="footerV2__links" aria-label="Контакты" data-reveal>
+          <a class="footerV2__link" href="https://t.me/kkklounada" target="_blank" rel="noopener"><span class="footerV2__num">.01</span>Telegram<span class="footerV2__arrow" aria-hidden="true">↗</span></a>
+          <a class="footerV2__link" href="mailto:imlang2109@gmail.com"><span class="footerV2__num">.02</span>Почта<span class="footerV2__arrow" aria-hidden="true">↗</span></a>
+          <!-- ЗАГЛУШКА: ссылки на Behance, LinkedIn, Dprofile, Instagram (пока ведут на 404.html) -->
+          <a class="footerV2__link" href="404.html"><span class="footerV2__num">.03</span>Behance<span class="footerV2__arrow" aria-hidden="true">↗</span></a>
+          <a class="footerV2__link" href="404.html"><span class="footerV2__num">.04</span>LinkedIn<span class="footerV2__arrow" aria-hidden="true">↗</span></a>
+          <a class="footerV2__link" href="404.html"><span class="footerV2__num">.05</span>Dprofile<span class="footerV2__arrow" aria-hidden="true">↗</span></a>
+          <a class="footerV2__link" href="404.html"><span class="footerV2__num">.06</span>Instagram<span class="footerV2__arrow" aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+
+      <!-- сидящий персонаж на линии пола (images/footer/sit.webp) -->
+      <div class="footerV2__stage footerV2__stage--sit" aria-hidden="true">
+        <img class="footerV2__sitter" src="images/footer/sit.webp" alt="" loading="lazy" data-reveal />
+      </div>
+
+      <div class="footerV2__bottom">
+        <span>© Илья Ланг, 2026</span>
+        <span>iloveilyalang.com</span>
+        <a href="#">Наверх ↑</a>
+      </div>
+    </footer>
+
+    <script>I18N.apply()</script>
+    <script src="javascripts/scripts.js"></script>
+    <script src="javascripts/fall.js"></script>
+    <script src="javascripts/about-v2.js"></script>
+    <script src="javascripts/about-push.js"></script>
+    <script src="javascripts/cases-v2.js"></script>
+    <script src="javascripts/footer-v2.js"></script>
+  </body>
+</html>

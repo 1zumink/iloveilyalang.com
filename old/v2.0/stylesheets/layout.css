@@ -1,0 +1,430 @@
+/* Десктопный макет — 1440: 1px = 0.0694vw */
+:root {
+  --accent: #0064c8;
+  --ink: #121212;
+  /* цвет фона видео с персонажем — страница должна с ним сливаться */
+  --hero-bg: #f3f3f2;
+  --about-bg: var(--accent); /* фон «Обо мне» — тот же синий акцент */
+  /* высота персонажа: по высоте экрана, но не шире, чем позволяет ширина */
+  --character-h: min(94vh, 62vw);
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background: var(--hero-bg);
+  color: var(--ink);
+  font-family: 'Manrope', sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+/* ===================== ГЕРОЙ ===================== */
+/* Герой залипает, «Обо мне» проезжает поверх него. Sticky действует
+   только внутри .stack — дальше страница листается как обычно.
+   --hero-top ставит scripts.js, если герой выше экрана (низкий телефон) */
+.hero {
+  position: sticky;
+  top: var(--hero-top, 0);
+  z-index: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--hero-bg);
+}
+
+/* Слева — основной текст */
+.hero__intro {
+  position: absolute;
+  top: 50%;
+  left: 5.56vw; /* 80 */
+  z-index: 2;
+  transform: translateY(-50%);
+}
+
+.hero__hello {
+  margin-bottom: 1.67vw; /* 24 */
+  font-size: 1.39vw; /* 20 */
+  font-weight: 500;
+}
+
+.hero__name {
+  font-size: 8.33vw; /* 120 */
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.hero__role {
+  margin-top: 2.22vw; /* 32 */
+  font-size: 1.39vw; /* 20 */
+  line-height: 1.4;
+}
+
+/* По центру — персонаж, обрезан низом экрана */
+.hero__character {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 1;
+  height: var(--character-h);
+  width: calc(var(--character-h) * 600 / 720);
+  margin-left: calc(var(--character-h) * -300 / 720);
+  background: url('../images/hero/frames/frame_043.jpg') center / cover no-repeat;
+  /* бока и верх кадра растворяются в фоне, чтобы не было видно стыка */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 15%, #000 85%, transparent),
+    linear-gradient(to bottom, transparent, #000 5%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 15%, #000 85%, transparent),
+    linear-gradient(to bottom, transparent, #000 5%);
+  mask-composite: intersect;
+}
+
+/* Справа — соцсети */
+.hero__socials {
+  position: absolute;
+  top: 50%;
+  right: 5.56vw; /* 80 */
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.83vw; /* 12 */
+  transform: translateY(-50%);
+}
+
+.hero__social {
+  position: relative;
+  font-size: 1.39vw; /* 20 */
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* подчёркивание, которое выезжает при наведении (анимация — в animation.css) */
+.hero__social::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.14vw; /* -2 */
+  height: 0.1vw;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+}
+
+/* ===================== ОБО МНЕ + ДОСТИЖЕНИЯ ===================== */
+/* Синий блок со скруглённым верхом наезжает на героя.
+   Внутри всё белое: и основной цвет, и акцент */
+.about {
+  --ink: #fff;
+  --accent: #fff;
+  position: relative;
+  z-index: 1;
+  border-radius: 2.78vw 2.78vw 0 0; /* 40 */
+  background: var(--about-bg);
+  color: var(--ink);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 5.56vw; /* 80 */
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 8.33vw 5.56vw; /* 120 80 */
+}
+
+/* Слева — текст, остаётся на месте, пока листается ветка */
+.about__text {
+  position: sticky;
+  top: 8.33vw; /* 120 */
+  width: 36.11vw; /* 520 */
+}
+
+.section__title {
+  margin-bottom: 2.78vw; /* 40 */
+  font-size: 5.56vw; /* 80 */
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.about__paragraph {
+  font-size: 1.67vw; /* 24 */
+  line-height: 1.45;
+}
+
+.about__paragraph + .about__paragraph {
+  margin-top: 1.67vw; /* 24 */
+}
+
+/* Справа — достижения веткой */
+.about__achievements {
+  width: 45.83vw; /* 660 */
+}
+
+.about__subtitle {
+  margin-bottom: 2.78vw; /* 40 */
+  font-size: 1.11vw; /* 16 */
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.branch {
+  --dot: 6.94vw; /* 100 — диаметр кружка */
+  --gap: 3.33vw; /* 48 — расстояние между пунктами */
+  --line: 0.14vw; /* 2 — толщина линии */
+  position: relative;
+  isolation: isolate; /* линия под кружками, но не уходит под фон секции */
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  list-style: none;
+}
+
+/* Нечётные: кружок слева, текст справа; чётные — наоборот */
+.branch__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2.22vw; /* 32 */
+}
+
+.branch__item:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.branch__icon {
+  position: relative;
+  z-index: 1; /* кружок поверх линии */
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--dot);
+  height: var(--dot);
+  border: var(--line) solid var(--ink);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: var(--about-bg);
+  color: var(--ink);
+}
+
+.branch__icon svg {
+  width: 40%;
+  height: 40%;
+}
+
+.branch__info {
+  flex: 1;
+}
+
+.branch__year {
+  display: block;
+  margin-bottom: 0.56vw; /* 8 */
+  font-size: 1.11vw; /* 16 */
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.branch__name {
+  font-size: 1.39vw; /* 20 */
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.branch__meta {
+  margin-top: 0.56vw; /* 8 */
+  font-size: 1.11vw; /* 16 */
+  opacity: 0.55;
+}
+
+.branch__link {
+  display: inline-block;
+  margin-top: 0.83vw; /* 12 */
+  font-size: 1.11vw; /* 16 */
+  font-weight: 600;
+  border-bottom: 0.07vw solid currentColor;
+}
+
+/* Линия ветки — один SVG-путь со скруглёнными поворотами (строит scripts.js):
+   из центра кружка вниз → вбок → вниз в центр следующего */
+.branch__line {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.branch__line path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--line);
+  stroke-linecap: round;
+}
+
+/* ===================== КЕЙСЫ ===================== */
+.cases {
+  position: relative;
+  z-index: 1;
+  padding: 8.33vw 5.56vw; /* 120 80 */
+  background: var(--hero-bg);
+}
+
+.cases__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2.78vw; /* 40 */
+  margin-bottom: 3.33vw; /* 48 */
+}
+
+.cases__head .section__title {
+  margin-bottom: 0;
+}
+
+/* Переключатель «Комдизайн / UX/UI»: вкладки равной ширины,
+   тёмная таблетка уезжает под активную (--active ставит scripts.js) */
+.casesTabs {
+  position: relative;
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  padding: 0.42vw; /* 6 */
+  border: 0.14vw solid var(--ink); /* 2 */
+  border-radius: 100vw;
+}
+
+.casesTabs__pill {
+  position: absolute;
+  top: 0.42vw;
+  bottom: 0.42vw;
+  left: 0.42vw;
+  width: calc((100% - 0.84vw) / 2);
+  border-radius: 100vw;
+  background: var(--ink);
+  translate: calc(var(--active, 0) * 100%) 0;
+}
+
+.casesTabs__tab {
+  position: relative; /* текст поверх таблетки */
+  padding: 0.83vw 2.22vw; /* 12 32 */
+  border: 0;
+  border-radius: 100vw;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.25vw; /* 18 */
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.casesTabs__tab[aria-selected='true'] {
+  color: var(--hero-bg);
+}
+
+.cases__panel {
+  display: grid;
+  place-items: center;
+  min-height: 27.78vw; /* 400 */
+  padding: 2.78vw; /* 40 */
+  border: 0.14vw dashed rgba(18, 18, 18, 0.25);
+  border-radius: 1.67vw; /* 24 */
+  box-sizing: border-box;
+}
+
+/* Панель с кейсами — без рамки-заглушки; внутри карусель,
+   а сетка карточек — запасной вариант без JS */
+.cases__panel--carousel {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.caseGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.67vw; /* 24 */
+}
+
+.caseGrid[hidden] {
+  display: none;
+}
+
+.caseCard {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 1.67vw; /* 24 */
+  color: #fff;
+}
+
+.caseCard__cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 124 / 175; /* пропорция обложек */
+  object-fit: cover;
+}
+
+/* затемнение снизу — белое название читается на любой обложке */
+.caseCard::after {
+  content: '';
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  pointer-events: none;
+}
+
+.caseCard__tag {
+  position: absolute;
+  top: 1.11vw; /* 16 */
+  left: 1.11vw;
+  z-index: 1;
+  padding: 0.42vw 0.83vw; /* 6 12 */
+  border-radius: 100vw;
+  background: var(--accent);
+  font-size: 0.83vw; /* 12 */
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.caseCard__title {
+  position: absolute;
+  right: 1.67vw;
+  bottom: 1.39vw; /* 20 */
+  left: 1.67vw; /* 24 */
+  z-index: 1;
+  font-size: 1.67vw; /* 24 */
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.cases__panel[hidden] {
+  display: none;
+}
+
+.cases__empty {
+  font-size: 1.39vw; /* 20 */
+  text-align: center;
+  opacity: 0.5;
+}

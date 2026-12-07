@@ -1,0 +1,878 @@
+/* ===================== КЕЙСЫ ВАРИАНТА 2 (case-*-v2.html) =====================
+   Подключается после case.css и переопределяет его под body.caseV2 —
+   та же редакционная стилистика, что на index.html: белый фон, сетка
+   12 колонок с полями 5.56vw, мелкие метки, заголовки в квадратных
+   скобках, тонкие линии, болд вместо цвета. Скобки дорисовывает CSS,
+   тексты кейсов в разметке те же, что в первом варианте.
+   Раскладка по сетке (десктоп 1440, 1px = 0.0694vw):
+   колонка 5.88vw, зазор 1.67vw, шаг 7.55vw;
+   от поля до 4-й колонки — 22.64vw, до 7-й — 45.28vw.
+   Фото, пары, ряды и слайдеры — как в case.css, во всю ширину.
+   Мобилка (max-width: 700px) — в конце файла. */
+
+body.caseV2 {
+  /* все цвета case.css завязаны на эти переменные — делаем их чёрно-белыми */
+  --case-bg: #fff;
+  --case-text: #121212;
+  --case-head: #121212;
+  --muted: rgba(18, 18, 18, 0.45);
+  --rule: rgba(18, 18, 18, 0.12);
+  --pad: 5.56vw; /* поле страницы, 80 */
+  --to4: 22.64vw; /* от поля до 4-й колонки */
+  --to7: 45.28vw; /* от поля до 7-й колонки */
+  --gap: 1.67vw; /* зазор сетки, 24 */
+  background: #fff;
+  color: #121212;
+}
+
+/* Квадратные скобки вокруг меток и заголовков */
+.caseV2 :is(
+    .caseStory__tag,
+    .caseStory__award,
+    .caseStory__block-label,
+    .caseStory__heading,
+    .caseStory__col-title,
+    .caseStory__strip-label,
+    .caseStory__people-title,
+    .caseStory__palette-extra-label
+  )::before {
+  content: '[';
+}
+.caseV2 :is(
+    .caseStory__tag,
+    .caseStory__award,
+    .caseStory__block-label,
+    .caseStory__heading,
+    .caseStory__col-title,
+    .caseStory__strip-label,
+    .caseStory__people-title,
+    .caseStory__palette-extra-label
+  )::after {
+  content: ']';
+}
+
+/* Мелкая метка — как строки меток на index.html */
+.caseV2 :is(
+    .caseStory__back,
+    .caseStory__tag,
+    .caseStory__award,
+    .caseStory__block-label,
+    .caseStory__col-title,
+    .caseStory__strip-label,
+    .caseStory__people-title,
+    .caseStory__palette-extra-label
+  ) {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  opacity: 1;
+  font-size: 0.97vw; /* 14 */
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- Строка меток сверху ---------- */
+.caseV2__meta {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  align-items: baseline;
+  padding: 2.78vw var(--pad) 0; /* 40 */
+  font-size: 0.97vw;
+  font-weight: 500;
+}
+.caseV2__meta > :nth-child(1) { grid-column: 1 / 2; white-space: nowrap; }
+.caseV2__meta > :nth-child(2) { grid-column: 2 / 4; justify-self: end; font-variant-numeric: tabular-nums; }
+.caseV2__meta > :nth-child(3) { grid-column: 7 / 11; justify-self: start; }
+.caseV2__meta > :nth-child(4) { grid-column: 11 / 13; justify-self: end; }
+.caseV2__nav a + a {
+  margin-left: 0.28vw;
+}
+
+/* Переключатель языка RU / EN — пятым в строке меток, посередине между часами и навигацией */
+.caseV2__meta > :nth-child(5) { grid-column: 4 / 7; grid-row: 1; justify-self: center; }
+.langSwitch {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28vw;
+  white-space: nowrap;
+}
+.langSwitch button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  opacity: 0.4;
+}
+.langSwitch button.is-active {
+  opacity: 1;
+  cursor: default;
+}
+.caseV2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Шапка кейса ---------- */
+.caseV2 .caseStory__intro {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  align-items: baseline;
+  padding: 8.33vw var(--pad) 0; /* 120 */
+}
+.caseV2 .caseStory__back {
+  grid-column: 1 / 4;
+  grid-row: 1;
+  display: block;
+  color: var(--muted);
+}
+.caseV2 .caseStory__tag {
+  grid-column: 7 / 10;
+  grid-row: 1;
+  display: block;
+}
+.caseV2 .caseStory__award {
+  grid-column: 10 / 13;
+  grid-row: 1;
+  display: block;
+  justify-self: end;
+  text-align: right;
+}
+.caseV2 .caseStory__title {
+  grid-column: 1 / 13;
+  grid-row: 2;
+  margin-top: 5.56vw; /* 80 */
+  font-size: 5.56vw; /* 80 */
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: inherit;
+}
+.caseV2 .caseStory__subtitle {
+  grid-column: 7 / 13;
+  grid-row: 3;
+  max-width: none;
+  margin-top: 2.78vw; /* 40 */
+  font-size: 1.94vw; /* 28 */
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+/* Роль / Команда / Инструменты — строками, как таблица достижений */
+.caseV2 .caseStory__meta {
+  grid-column: 1 / 13;
+  grid-row: 4;
+  display: block;
+  margin-top: 5.56vw;
+  font-size: 0.97vw;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.caseV2 .caseStory__meta li {
+  display: grid;
+  grid-template-columns: var(--to4) 1fr;
+  padding: 0.97vw 0; /* 14 */
+  border-top: 0.07vw solid var(--rule);
+}
+.caseV2 .caseStory__meta li:last-child {
+  border-bottom: 0.07vw solid var(--rule);
+}
+.caseV2 .caseStory__meta b {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ---------- СОВА: метка слева, текст по колонкам 4–10 ---------- */
+.caseV2 .caseStory__star {
+  display: block;
+  padding: 8.33vw var(--pad) 0;
+}
+.caseV2 .caseStory__block {
+  position: relative;
+  padding: 1.67vw 15.09vw 2.78vw var(--to4); /* справа — колонки 11–12 */
+  border-top: 0.07vw solid var(--rule);
+}
+.caseV2 .caseStory__block:last-child {
+  border-bottom: 0.07vw solid var(--rule);
+}
+.caseV2 .caseStory__block-label {
+  position: absolute;
+  top: 1.67vw;
+  left: 0;
+}
+.caseV2 .caseStory__block p {
+  font-size: 1.25vw; /* 18 */
+  line-height: 1.5;
+  margin-bottom: 0.83vw;
+}
+.caseV2 .caseStory__block p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Заголовки разделов: [Заголовок], как [Обо мне] ---------- */
+.caseV2 .caseStory__heading {
+  padding: 8.33vw calc(var(--pad) + 22.64vw) 2.78vw var(--pad);
+  font-size: 3.33vw; /* 48 */
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+/* Тексты — по колонкам 4–10 */
+.caseV2 :is(.caseStory__text, .caseStory__sub, .caseStory__cols) {
+  padding: 1.39vw 20.65vw 1.39vw calc(var(--pad) + var(--to4));
+}
+.caseV2 .caseStory__text {
+  font-size: 1.25vw;
+  line-height: 1.5;
+}
+.caseV2 .caseStory__text p {
+  margin-bottom: 0.83vw;
+}
+.caseV2 .caseStory__text--column p {
+  max-width: none;
+}
+.caseV2 .caseStory__sub {
+  font-size: 1.94vw; /* 28 */
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* Акцент — крупное заявление справа, как в «Обо мне» */
+.caseV2 .caseStory__accent {
+  padding: 4.17vw var(--pad) 4.17vw calc(var(--pad) + var(--to7));
+  font-size: 2.5vw; /* 36 */
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: inherit;
+}
+
+/* Столбцы: линия сверху, метка в скобках, текст */
+.caseV2 .caseStory__cols {
+  gap: var(--gap);
+  padding-right: var(--pad);
+}
+.caseV2 .caseStory__col {
+  padding-top: 1.11vw;
+  border-top: 0.07vw solid var(--rule);
+}
+.caseV2 .caseStory__col-title {
+  display: block;
+  margin-bottom: 0.83vw;
+}
+.caseV2 .caseStory__col p {
+  font-size: 1.25vw;
+  line-height: 1.5;
+}
+
+/* текст сразу после фото не прилипает */
+.caseV2 :is(.caseStory__img, .caseStory__pair, .caseStory__row, .caseStory__sliderWrap)
+  + :is(.caseStory__sub, .caseStory__cols, .caseStory__text) {
+  padding-top: 4.17vw;
+}
+
+/* ---------- Плашка: без заливки, между двумя линиями ---------- */
+.caseV2 .caseStory__strip {
+  position: relative;
+  margin: 4.17vw var(--pad);
+  padding: 2.78vw 0 2.78vw var(--to4);
+  border-top: 0.07vw solid #121212;
+  border-bottom: 0.07vw solid #121212;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.caseV2 .caseStory__strip-label {
+  position: absolute;
+  top: 2.78vw;
+  left: 0;
+}
+.caseV2 .caseStory__strip-text {
+  font-size: 3.33vw;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Карточки: колонки под линией, цвет — точкой у заголовка ---------- */
+.caseV2 .caseStory__cards {
+  gap: var(--gap);
+  padding: 2.78vw var(--pad) 4.17vw;
+}
+.caseV2 .caseStory__card {
+  padding: 1.67vw 0 0;
+  border: none;
+  border-top: 0.07vw solid var(--rule);
+  border-radius: 0;
+  color: inherit;
+}
+.caseV2 .caseStory__card-img {
+  width: 11.11vw;
+}
+.caseV2 .caseStory__card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.69vw;
+  margin: 1.67vw 0 0.83vw;
+  font-size: 1.67vw; /* 24 */
+  letter-spacing: -0.01em;
+}
+.caseV2 .caseStory__card-title::before {
+  content: '';
+  flex: none;
+  width: 0.69vw;
+  height: 0.69vw;
+  border-radius: 50%;
+  background: var(--card-color);
+}
+.caseV2 .caseStory__card-list {
+  padding-left: 1.11vw;
+  font-size: 1.11vw;
+  line-height: 1.45;
+}
+
+/* ---------- Картинка + текст: картинка в колонках 1–4, текст в 7–12 ---------- */
+.caseV2 .caseStory__media {
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gap);
+  padding: 4.17vw var(--pad);
+}
+.caseV2 .caseStory__media-img {
+  grid-column: 1 / 5;
+  width: 100%;
+}
+.caseV2 .caseStory__media-body {
+  grid-column: 7 / 13;
+}
+.caseV2 .caseStory__media-title {
+  margin-bottom: 1.11vw;
+  font-size: 1.94vw;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+.caseV2 :is(.caseStory__media-list, .caseStory__media-text) {
+  font-size: 1.25vw;
+  line-height: 1.5;
+}
+
+/* ---------- Таблица — как таблица достижений ---------- */
+.caseV2 .caseStory__tableWrap {
+  padding: 2.78vw var(--pad) 4.17vw;
+}
+.caseV2 .caseStory__table th {
+  padding: 0.97vw 1.67vw 0.97vw 0;
+  border-bottom: 0.07vw solid var(--rule);
+  color: var(--muted);
+  font-size: 0.97vw;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.caseV2 .caseStory__table td {
+  padding: 1.11vw 1.67vw 1.11vw 0;
+  border-bottom: 0.07vw solid var(--rule);
+  font-size: 1.11vw;
+  line-height: 1.45;
+}
+.caseV2 .caseStory__table td:first-child {
+  width: calc(var(--to4) - var(--gap));
+}
+
+/* ---------- Палитра и шрифт: цвета кружков — контент, остаются ---------- */
+.caseV2 :is(.caseStory__palette, .caseStory__font) {
+  padding: 2.78vw var(--pad) 4.17vw;
+}
+.caseV2 .caseStory__palette-grid {
+  gap: 2.78vw var(--gap);
+}
+.caseV2 .caseStory__swatch-codes {
+  opacity: 1;
+  color: var(--muted);
+}
+.caseV2 .caseStory__palette-extra {
+  padding-top: 1.11vw;
+  border-top: 0.07vw solid var(--rule);
+}
+.caseV2 .caseStory__font-name {
+  letter-spacing: -0.03em;
+  color: inherit;
+}
+
+/* Образцы шрифтов бренда — набраны самими шрифтами (метку data-font ставит
+   tools/make-cases-v2.py по названию шрифта); описание остаётся Manrope */
+@font-face {
+  font-family: 'Styrene A';
+  src: url('../fonts/StyreneA-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TT Firs Neue';
+  src: url('../fonts/TTFirsNeue-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-display: swap;
+}
+/* Normal — отдельным семейством, чтобы не спорить с Regular по весу */
+@font-face {
+  font-family: 'TT Firs Neue Normal';
+  src: url('../fonts/TTFirsNeue-Normal.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+.caseV2 [data-font='styrene'] :is(.caseStory__font-name, .caseStory__font-abc) {
+  font-family: 'Styrene A', 'Manrope', sans-serif;
+  font-weight: 400;
+}
+/* Extrabold — заголовки, Normal — основной текст */
+.caseV2 [data-font='firs'] .caseStory__font-name {
+  font-family: 'TT Firs Neue', 'Manrope', sans-serif;
+  font-weight: 800;
+}
+.caseV2 [data-font='firs'] .caseStory__font-abc {
+  font-family: 'TT Firs Neue Normal', 'Manrope', sans-serif;
+  font-weight: 400;
+}
+
+/* ONDER — из проекта Orbital (кейсы Orbital и Inkspace), Neucha — Google Fonts,
+   подключается в <head> кейса Let me out */
+@font-face {
+  font-family: 'ONDER';
+  src: url('../fonts/ONDER-REGULAR.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+.caseV2 [data-font='onder'] :is(.caseStory__font-name, .caseStory__font-abc) {
+  font-family: 'ONDER', 'Manrope', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caseV2 [data-font='neucha'] :is(.caseStory__font-name, .caseStory__font-abc) {
+  font-family: 'Neucha', 'Manrope', cursive;
+  font-weight: 400;
+}
+
+/* ---------- Слайдер: тёмные контролы ---------- */
+.caseV2 .caseStory__sliderBtn {
+  background: rgba(18, 18, 18, 0.55);
+  box-shadow: none;
+}
+.caseV2 .caseStory__dot {
+  background: #fff;
+  opacity: 0.5;
+}
+.caseV2 .caseStory__dot.is-active {
+  background: #fff;
+  opacity: 1;
+}
+
+/* ---------- Над кейсом работали: метка слева, имена через запятую ---------- */
+.caseV2 .caseStory__people {
+  position: relative;
+  margin: 8.33vw var(--pad) 0;
+  padding: 1.67vw 0 0 var(--to4);
+  border-top: 0.07vw solid var(--rule);
+}
+.caseV2 .caseStory__people-title {
+  position: absolute;
+  top: 1.67vw;
+  left: 0;
+}
+.caseV2 .caseStory__people-list {
+  gap: 0 0.56vw;
+  font-size: 1.94vw; /* 28 */
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.caseV2 .caseStory__people-list li:not(:last-child)::after {
+  content: ',';
+}
+.caseV2 .caseStory__people-list a {
+  box-shadow: none;
+}
+
+/* ---------- Следующий кейс: крупная строка с линией ---------- */
+.caseV2 .caseStory__cta {
+  padding: 8.33vw var(--pad) 5.56vw;
+  border-top: none;
+  text-align: left;
+}
+.caseV2 .caseStory__cta-text {
+  margin-bottom: 1.11vw;
+  padding-left: var(--to4);
+  font-size: 0.97vw;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.caseV2 .caseStory__cta-text a {
+  color: #121212;
+}
+.caseV2 .caseStory__cta-btn {
+  display: block;
+  padding: 1.67vw 0 0 var(--to4);
+  border-top: 0.07vw solid #121212;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: 3.33vw; /* 48 */
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  transition: opacity 0.3s ease;
+}
+/* «Код открыт» — такой же строкой над «Следующим проектом» */
+.caseV2 .caseStory__cta--repo {
+  padding-bottom: 0;
+}
+.caseV2 .caseStory__cta--repo + .caseStory__cta {
+  padding-top: 4.17vw;
+}
+
+/* ---------- Подвал — колонтитулом ---------- */
+.caseV2 .footer {
+  padding: 1.67vw var(--pad) 2.78vw;
+  border-top: 0.07vw solid var(--rule);
+  background: #fff;
+  color: var(--muted);
+  opacity: 1;
+  font-size: 0.97vw;
+  font-weight: 500;
+  text-align: left;
+}
+
+/* Ховеры — только для мыши */
+@media (hover: hover) and (pointer: fine) {
+  .caseV2__meta a,
+  .caseV2 .caseStory__back,
+  .caseV2 .caseStory__cta-text a,
+  .caseV2 .caseStory__people-list a {
+    transition: opacity 0.3s ease;
+  }
+  .caseV2__meta a:hover,
+  .caseV2 .caseStory__back:hover,
+  .caseV2 .caseStory__cta-text a:hover,
+  .caseV2 .caseStory__people-list a:hover,
+  .caseV2 .caseStory__cta-btn:hover {
+    opacity: 0.5;
+  }
+  .langSwitch button {
+    transition: opacity 0.3s ease;
+  }
+  .langSwitch button:not(.is-active):hover {
+    opacity: 0.75;
+  }
+}
+
+/* ===================== МОБИЛЬНАЯ ВЕРСИЯ =====================
+   Макет 375: 1px = 0.2667vw. Поля 5vw, как у кейсов в case.css,
+   всё в один столбец: метка над текстом. */
+@media screen and (max-width: 700px) {
+  body.caseV2 {
+    --pad: 5vw;
+    --gap: 4.27vw;
+  }
+
+  .caseV2 :is(
+      .caseStory__back,
+      .caseStory__tag,
+      .caseStory__award,
+      .caseStory__block-label,
+      .caseStory__col-title,
+      .caseStory__strip-label,
+      .caseStory__people-title,
+      .caseStory__palette-extra-label
+    ) {
+    font-size: 3.2vw; /* 12 */
+  }
+
+  .caseV2__meta {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 2.13vw;
+    padding-top: 6.4vw;
+    font-size: 3.2vw;
+  }
+  .caseV2__meta > :nth-child(n) {
+    grid-column: auto;
+  }
+  .caseV2__meta > :nth-child(2n) {
+    justify-self: end;
+  }
+  /* четыре раздела не влезают в полстроки — переносятся ровно, без сдвига */
+  .caseV2__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.53vw 1.07vw;
+  }
+  .caseV2__nav a + a {
+    margin-left: 0;
+  }
+
+  /* переключатель языка — отдельной строкой под навигацией */
+  .caseV2__meta > :nth-child(5) { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
+  .langSwitch { gap: 1.07vw; }
+
+  /* шапка: метки в две строки, название и подзаголовок на всю ширину */
+  .caseV2 .caseStory__intro {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 1.6vw;
+    padding-top: 16vw;
+  }
+  .caseV2 .caseStory__back {
+    grid-column: 1 / -1;
+    margin-bottom: 4.27vw;
+  }
+  .caseV2 .caseStory__tag {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .caseV2 .caseStory__award {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: start;
+    text-align: left;
+  }
+  .caseV2 .caseStory__title {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin-top: 8vw;
+    font-size: 10.67vw; /* 40 */
+  }
+  .caseV2 .caseStory__subtitle {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    margin-top: 4.27vw;
+    font-size: 5.33vw; /* 20 */
+  }
+  .caseV2 .caseStory__meta {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    margin-top: 10.67vw;
+    font-size: 3.73vw; /* 14 */
+  }
+  .caseV2 .caseStory__meta li {
+    grid-template-columns: 1fr;
+    row-gap: 1.07vw;
+    padding: 3.2vw 0;
+    border-top-width: 0.27vw;
+  }
+  .caseV2 .caseStory__meta li:last-child {
+    border-bottom-width: 0.27vw;
+  }
+
+  /* СОВА: метка над текстом */
+  .caseV2 .caseStory__star {
+    padding-top: 13.33vw;
+  }
+  .caseV2 .caseStory__block {
+    padding: 4.27vw 0 6.4vw;
+    border-top-width: 0.27vw;
+  }
+  .caseV2 .caseStory__block:last-child {
+    border-bottom-width: 0.27vw;
+  }
+  .caseV2 .caseStory__block-label {
+    position: static;
+    display: block;
+    margin-bottom: 3.2vw;
+  }
+  .caseV2 .caseStory__block p {
+    font-size: 4.27vw; /* 16 */
+    margin-bottom: 2.67vw;
+  }
+
+  .caseV2 .caseStory__heading {
+    padding: 16vw var(--pad) 4.27vw;
+    font-size: 8.53vw; /* 32 */
+  }
+
+  .caseV2 :is(.caseStory__text, .caseStory__sub, .caseStory__cols) {
+    padding: 3.2vw var(--pad);
+  }
+  .caseV2 .caseStory__text {
+    font-size: 4.27vw;
+  }
+  .caseV2 .caseStory__text p {
+    margin-bottom: 2.67vw;
+  }
+  .caseV2 .caseStory__sub {
+    font-size: 5.33vw;
+  }
+  .caseV2 .caseStory__accent {
+    padding: 8vw var(--pad);
+    font-size: 5.87vw; /* 22 */
+  }
+  .caseV2 .caseStory__cols {
+    gap: 6.4vw;
+  }
+  .caseV2 .caseStory__col {
+    padding-top: 3.2vw;
+    border-top-width: 0.27vw;
+  }
+  .caseV2 .caseStory__col-title {
+    margin-bottom: 2.13vw;
+  }
+  .caseV2 .caseStory__col p {
+    font-size: 4.27vw;
+  }
+  .caseV2 :is(.caseStory__img, .caseStory__pair, .caseStory__row, .caseStory__sliderWrap)
+    + :is(.caseStory__sub, .caseStory__cols, .caseStory__text) {
+    padding-top: 8vw;
+  }
+
+  .caseV2 .caseStory__strip {
+    margin: 8vw var(--pad);
+    padding: 5.33vw 0;
+    border-top-width: 0.27vw;
+    border-bottom-width: 0.27vw;
+  }
+  .caseV2 .caseStory__strip-label {
+    position: static;
+    display: block;
+    margin-bottom: 3.2vw;
+  }
+  .caseV2 .caseStory__strip-text {
+    font-size: 8.53vw;
+  }
+
+  .caseV2 .caseStory__cards {
+    gap: 8vw;
+    padding: 4.27vw var(--pad) 8vw;
+  }
+  .caseV2 .caseStory__card {
+    padding: 4.27vw 0 0;
+    border-top-width: 0.27vw;
+  }
+  .caseV2 .caseStory__card-img {
+    width: 32vw;
+  }
+  .caseV2 .caseStory__card-title {
+    gap: 2.13vw;
+    margin: 4.27vw 0 2.13vw;
+    font-size: 5.33vw;
+  }
+  .caseV2 .caseStory__card-title::before {
+    width: 2.13vw;
+    height: 2.13vw;
+  }
+  .caseV2 .caseStory__card-list {
+    padding-left: 4.27vw;
+    font-size: 4vw;
+  }
+
+  .caseV2 .caseStory__media {
+    grid-template-columns: 1fr;
+    row-gap: 5.33vw;
+    padding: 8vw var(--pad);
+  }
+  .caseV2 .caseStory__media-img,
+  .caseV2 .caseStory__media-body {
+    grid-column: 1 / -1;
+  }
+  .caseV2 .caseStory__media-img {
+    width: 70vw;
+    justify-self: start;
+  }
+  .caseV2 .caseStory__media-title {
+    margin-bottom: 2.67vw;
+    font-size: 5.87vw;
+  }
+  .caseV2 :is(.caseStory__media-list, .caseStory__media-text) {
+    font-size: 4.27vw;
+  }
+
+  /* таблица: каждая строка — блок под линией, «Шапка: значение» */
+  .caseV2 .caseStory__tableWrap {
+    padding: 4.27vw var(--pad) 8vw;
+  }
+  .caseV2 .caseStory__table tr {
+    margin: 0;
+    padding: 4.27vw 0;
+    border: none;
+    border-top: 0.27vw solid var(--rule);
+    border-radius: 0;
+  }
+  .caseV2 .caseStory__table tr:last-child {
+    border-bottom: 0.27vw solid var(--rule);
+  }
+  .caseV2 .caseStory__table td {
+    width: auto;
+    padding: 0.8vw 0;
+    border: none;
+    font-size: 4vw;
+  }
+  .caseV2 .caseStory__table td:first-child {
+    width: auto;
+    margin-bottom: 1.6vw;
+    font-size: 4.8vw;
+    font-weight: 500;
+    color: inherit;
+  }
+  .caseV2 .caseStory__table td:not(:first-child)::before {
+    color: var(--muted);
+  }
+
+  .caseV2 :is(.caseStory__palette, .caseStory__font) {
+    padding: 4.27vw var(--pad) 8vw;
+  }
+  .caseV2 .caseStory__palette-grid {
+    gap: 6.4vw 4.27vw;
+  }
+  .caseV2 .caseStory__palette-extra {
+    padding-top: 3.2vw;
+    border-top-width: 0.27vw;
+  }
+
+  .caseV2 .caseStory__people {
+    margin-top: 16vw;
+    padding: 4.27vw 0 0;
+    border-top-width: 0.27vw;
+  }
+  .caseV2 .caseStory__people-title {
+    position: static;
+    display: block;
+    margin-bottom: 3.2vw;
+  }
+  .caseV2 .caseStory__people-list {
+    gap: 0 1.6vw;
+    font-size: 5.87vw;
+  }
+
+  .caseV2 .caseStory__cta {
+    padding: 16vw var(--pad) 10.67vw;
+  }
+  .caseV2 .caseStory__cta-text {
+    margin-bottom: 3.2vw;
+    padding-left: 0;
+    font-size: 3.2vw;
+  }
+  .caseV2 .caseStory__cta-btn {
+    padding: 4.27vw 0 0;
+    border-top-width: 0.27vw;
+    font-size: 7.47vw; /* 28 */
+  }
+  .caseV2 .caseStory__cta--repo .caseStory__cta-btn {
+    font-size: 5.87vw; /* длинный адрес репозитория */
+    overflow-wrap: anywhere;
+  }
+  .caseV2 .caseStory__cta--repo + .caseStory__cta {
+    padding-top: 10.67vw;
+  }
+
+  .caseV2 .footer {
+    padding: 4.27vw var(--pad) 6.4vw;
+    border-top-width: 0.27vw;
+    font-size: 3.2vw;
+  }
+}

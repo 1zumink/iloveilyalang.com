@@ -1,0 +1,1573 @@
+/* ===================== ВАРИАНТ 2 (index.html) =====================
+   Подключается после style.css и только переопределяет его под body.v2:
+   герой — персонаж в свободном падении. Герой — длинная «дорожка» скролла,
+   внутри неё залипает сцена; пока дорожка листается, javascripts/fall.js
+   по очереди сдувает тексты (приподнять → наклонить → унести) и поднимает
+   персонажа. «Обо мне», достижения и всё дальше — на белом.
+   Десктоп — 1440: 1px = 0.0694vw */
+
+body.v2 {
+  /* фон видео с персонажем — чисто белый; карусель кейсов тоже берёт его
+     как цвет, в котором растворяются задние карточки */
+  --hero-bg: #fff;
+}
+
+/* Выделения в тексте — болдом, без цвета */
+.v2 .accent {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* Выделение текста — чёрно-белое, как на кейсах второго варианта */
+body.v2 ::selection {
+  background: #121212;
+  color: #fff;
+}
+body.v2 ::-moz-selection {
+  background: #121212;
+  color: #fff;
+}
+
+/* ---------- Герой: дорожка + залипающая сцена ---------- */
+.v2 .hero {
+  position: relative;
+  top: auto;
+  height: 420vh; /* ~320vh скролла уходит на улёт */
+  overflow: visible;
+  overflow-x: clip;
+}
+
+/* Сцена — та же редакционная сетка, что у «Обо мне» и «Кейсов»:
+   метки / середина (вступление, соцсети) / колонтитул / огромное имя */
+.v2 .hero__stage {
+  --muted: rgba(18, 18, 18, 0.45);
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto 1fr auto auto;
+  column-gap: 1.67vw; /* 24 */
+  box-sizing: border-box;
+  height: 100vh;
+  padding: 2.78vw 5.56vw 0; /* 40 80 */
+  overflow-x: clip; /* повёрнутые улетающие тексты не дают горизонтального скролла */
+}
+
+/* Персонаж: по центру сцены чуть выше середины, поверх сетки; белый фон
+   видео растворяется в странице. translate/rotate ставит fall.js (улёт),
+   transform — покачивание в падении */
+.v2 .hero__faller {
+  position: absolute;
+  top: 42%;
+  left: calc(52% - 23vw);
+  z-index: 1;
+  display: block;
+  width: 46vw; /* 662 */
+  height: auto;
+  margin-top: -17.25vw; /* половина высоты кадра 4:3 */
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  will-change: translate, rotate;
+  animation:
+    heroFade 1.2s ease-out backwards,
+    fallerBob 6s ease-in-out infinite;
+}
+
+@keyframes fallerBob {
+  0%,
+  100% {
+    transform: translateY(-1vh);
+  }
+  50% {
+    transform: translateY(1vh);
+  }
+}
+
+/* Всё, что сдувает по одному (fall.js), — по ширине текста, чтобы опора
+   поворота была у края надписи */
+.v2 .hero [data-blow] {
+  will-change: transform, opacity;
+}
+
+/* Строка меток — как в «Обо мне»: часы кончаются вровень с 3-й колонкой */
+.heroV2__meta {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.67vw;
+  align-items: baseline;
+  font-size: 0.97vw; /* 14 */
+  font-weight: 500;
+}
+
+.heroV2__meta > :nth-child(1) { grid-column: 1 / 2; grid-row: 1; white-space: nowrap; }
+.heroV2__meta > :nth-child(2) { grid-column: 2 / 4; grid-row: 1; justify-self: end; font-variant-numeric: tabular-nums; }
+.heroV2__meta > :nth-child(3) { grid-column: 7 / 11; justify-self: start; }
+.heroV2__meta > :nth-child(4) { grid-column: 11 / 13; justify-self: end; }
+
+.heroV2__nav a + a {
+  margin-left: 0.28vw;
+}
+
+/* Переключатель языка RU / EN — пятым в строке меток, посередине между часами и навигацией */
+.heroV2__meta > :nth-child(5) { grid-column: 4 / 7; grid-row: 1; justify-self: center; }
+.langSwitch {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28vw;
+  white-space: nowrap;
+}
+.langSwitch button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  opacity: 0.4;
+}
+.langSwitch button.is-active {
+  opacity: 1;
+  cursor: default;
+}
+
+/* Вступление слева */
+.heroV2__intro {
+  grid-column: 1 / 4;
+  grid-row: 2;
+  align-self: start;
+  margin-top: 5.56vw; /* 80 */
+}
+
+.heroV2__hello {
+  width: fit-content;
+  margin-bottom: 1.11vw; /* 16 */
+  font-size: 0.97vw;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.heroV2__lead {
+  width: fit-content;
+  font-size: 1.94vw; /* 28 */
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* Где работаю сейчас — строкой под приветствием */
+.heroV2__now {
+  max-width: 25vw; /* 360 */
+  margin-top: 1.67vw; /* 24 */
+  font-size: 1.53vw; /* 22 — чуть меньше приветствия */
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* Соцсети справа — нумерованный список */
+.heroV2__socials {
+  display: flex;
+  grid-column: 10 / 13;
+  grid-row: 2;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: center;
+  justify-self: end;
+  font-size: 0.97vw;
+  font-weight: 500;
+  line-height: 2;
+}
+
+.heroV2__social {
+  display: grid;
+  grid-template-columns: 2.78vw auto auto; /* 40 */
+  align-items: baseline;
+}
+
+.heroV2__num {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.heroV2__arrow {
+  margin-left: 0.42vw;
+  opacity: 0;
+  translate: -0.42vw 0;
+}
+
+/* Колонтитул над именем */
+.heroV2__footer {
+  display: flex;
+  grid-column: 1 / -1;
+  grid-row: 3;
+  justify-content: space-between;
+  margin-bottom: 1.11vw;
+  font-size: 0.97vw;
+  font-weight: 500;
+}
+
+/* Огромное имя во всю ширину, слова — по краям */
+.heroV2__name {
+  display: flex;
+  grid-column: 1 / -1;
+  grid-row: 4;
+  justify-content: space-between;
+  margin-bottom: 1.67vw; /* 24 */
+  font-size: 13.6vw; /* 196 */
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Появление при загрузке */
+.heroV2__meta > *,
+.heroV2__intro > *,
+.heroV2__social,
+.heroV2__footer > *,
+.heroV2__name > * {
+  animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.heroV2__intro > * { animation-delay: 0.15s; }
+.heroV2__social { animation-delay: 0.3s; }
+.heroV2__footer > * { animation-delay: 0.35s; }
+.heroV2__name > :nth-child(1) { animation-delay: 0.2s; }
+.heroV2__name > :nth-child(2) { animation-delay: 0.3s; }
+
+@media (hover: hover) and (pointer: fine) {
+  .heroV2__arrow {
+    transition:
+      opacity 0.3s ease,
+      translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .heroV2__social:hover .heroV2__arrow {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .heroV2__meta a,
+  .heroV2__social {
+    transition: opacity 0.3s ease;
+  }
+  .heroV2__meta a:hover {
+    opacity: 0.5;
+  }
+  .langSwitch button {
+    transition: opacity 0.3s ease;
+  }
+  .langSwitch button:not(.is-active):hover {
+    opacity: 0.75;
+  }
+}
+
+/* ---------- Обо мне: редакционная сетка 12 колонок ----------
+   По референсам: строка мелких меток, крупное заявление справа,
+   фото от левого края с подписью, таблица достижений, нумерованные качества */
+.aboutV2 {
+  --muted: rgba(18, 18, 18, 0.45);
+  --rule: rgba(18, 18, 18, 0.12);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.67vw; /* 24 */
+  padding: 2.78vw 5.56vw 8.33vw; /* 40 80 120 */
+  background: #fff;
+  color: var(--ink);
+}
+
+/* ---------- Толчок: персонаж выталкивает «Обо мне» вправо ----------
+   Обёртка наезжает на конец дорожки героя: к тому моменту сцена уже пустая,
+   и без этого после улёта оставался целый пустой экран.
+   Дорожка включается классом is-push (ставит about-push.js): к высоте
+   секции добавляется --push-track скролла, секция залипает, когда её низ доходит
+   до низа экрана (--about-h — её высота, в vw), и уезжает вправо.
+   Без JS и при reduced-motion — обычный поток без толчка. */
+.aboutPush {
+  position: relative;
+  z-index: 1;
+  margin-top: -55vh;
+  --push-track: 150vh;
+}
+
+.aboutPush.is-push {
+  /* высота, а не padding: sticky держится только в контентной части обёртки */
+  height: calc(var(--about-h, 100vh) + var(--push-track));
+  overflow-x: clip; /* уехавшая секция не даёт горизонтального скролла */
+  /* кейсы поднимаются под обёртку (margin-top: -100vh), и её пустой
+     хвост перекрывал бы клики по вкладкам — кликабельна только секция */
+  pointer-events: none;
+}
+
+.aboutPush.is-push .aboutV2 {
+  pointer-events: auto;
+}
+
+.aboutPush.is-push .aboutV2 {
+  position: sticky;
+  top: calc(100vh - var(--about-h, 100vh));
+  /* на телефоне высота экрана меняется с панелью браузера — берём текущую */
+  top: calc(100dvh - var(--about-h, 100vh));
+  /* край белой секции на белом не виден — мягкая тень, как стена в видео;
+     --push-shadow растёт с началом толчка */
+  box-shadow: -1.5vw 0 4vw rgba(18, 18, 18, var(--push-shadow, 0));
+  will-change: translate;
+}
+
+/* кейсы поднимаются из-под уезжающей секции: к концу толчка их верх
+   ровно у верха экрана, без пустого экрана между */
+.aboutPush.is-push + .casesV2 {
+  position: relative;
+  margin-top: -100vh;
+}
+
+/* персонаж — поверх всего, у низа экрана; ладони на правом краю кадра
+   (кадры — images/about/push, нарезка tools/cut-push-frames.py) */
+.aboutPush__hero {
+  display: none;
+}
+
+.aboutPush.is-push .aboutPush__hero {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 3;
+  display: block;
+  height: 62vh;
+  aspect-ratio: var(--push-ratio, 0.8);
+  visibility: hidden;
+  pointer-events: none;
+  will-change: translate;
+}
+
+.aboutPush.is-push .aboutPush__hero.is-active {
+  visibility: visible;
+}
+
+.aboutV2__muted {
+  color: var(--muted);
+}
+
+/* Заголовок и заявление */
+.aboutV2__title {
+  grid-column: 1 / 6;
+  margin-top: 5.56vw; /* 80 */
+  font-size: 3.33vw; /* 48 */
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.aboutV2__statement {
+  grid-column: 7 / 13;
+  margin-top: 5.56vw;
+  font-size: 2.5vw; /* 36 */
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+/* Фото от левого края страницы, подпись — по сетке */
+.aboutV2__photo {
+  grid-column: 1 / 4;
+  align-self: start;
+  margin: 11.11vw 0 0 -5.56vw; /* 160 · к краю */
+}
+
+/* имя и роли — столбиком, одна под другой */
+.aboutV2__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28vw;
+  margin-bottom: 0.83vw; /* 12 */
+  padding-left: 5.56vw;
+  font-size: 0.97vw;
+  font-weight: 500;
+}
+
+/* портретное фото — кадр 4:5, лицо в верхней трети */
+.aboutV2__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* Правая колонка: заголовок «Достижения», таблица, качества */
+.aboutV2__subtitle {
+  margin-bottom: 1.67vw; /* 24 */
+  font-size: 1.67vw; /* 24 */
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+
+.aboutV2__side {
+  grid-column: 7 / 13;
+  margin-top: 11.11vw;
+}
+
+.aboutV2__row {
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr 1.35fr 0.45fr;
+  column-gap: 1.11vw; /* 16 */
+  padding: 0.97vw 0; /* 14 */
+  border-bottom: 0.07vw solid var(--rule);
+  font-size: 0.97vw;
+  font-weight: 500;
+}
+
+.aboutV2__row--head {
+  color: var(--muted);
+}
+
+.aboutV2__year {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0.56vw;
+}
+
+.aboutV2__arrow {
+  opacity: 0;
+  translate: -0.56vw 0;
+}
+
+.aboutV2__extra {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.67vw;
+  margin-top: 5.56vw;
+}
+
+.aboutV2__traits {
+  list-style: none;
+  font-size: 0.83vw; /* 12 */
+  font-weight: 500;
+  line-height: 2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.aboutV2__traits li {
+  display: grid;
+  grid-template-columns: 2.78vw 1fr; /* 40 */
+}
+
+.aboutV2__num {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.aboutV2__label {
+  margin-bottom: 1.11vw;
+  font-size: 0.83vw;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.aboutV2__text {
+  font-size: 1.11vw; /* 16 */
+  line-height: 1.45;
+}
+
+/* Ховеры строк таблицы — только для мыши */
+@media (hover: hover) and (pointer: fine) {
+  .aboutV2__row:not(.aboutV2__row--head) > span:first-child {
+    transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .aboutV2__arrow {
+    transition:
+      opacity 0.3s ease,
+      translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .aboutV2__row:not(.aboutV2__row--head):hover > span:first-child {
+    translate: 0.56vw 0;
+  }
+  .aboutV2__row:hover .aboutV2__arrow {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ---------- Кейсы: индекс строками в той же сетке ----------
+   Метки, заголовок, подводка; кейсы — строки с тонкими линиями,
+   у мыши за курсором — обложка (javascripts/cases-v2.js) */
+.casesV2 {
+  --muted: rgba(18, 18, 18, 0.45);
+  --rule: rgba(18, 18, 18, 0.12);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.67vw; /* 24 */
+  padding: 8.33vw 5.56vw; /* 120 80 */
+  background: #fff;
+  color: var(--ink);
+}
+
+.casesV2__meta {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.67vw;
+  align-items: baseline;
+  font-size: 0.97vw; /* 14 */
+  font-weight: 500;
+}
+
+.casesV2__meta > :nth-child(1) { grid-column: 1 / 4; }
+.casesV2__meta > :nth-child(2) { grid-column: 4 / 7; }
+.casesV2__meta > :nth-child(3) { grid-column: 11 / 13; justify-self: end; }
+
+/* Заголовок, под ним переключатель направлений */
+.casesV2__head {
+  grid-column: 1 / 6;
+  margin-top: 5.56vw; /* 80 */
+}
+
+/* переключатель — текстом, без таблетки; выбранное направление крупнее */
+.casesV2 .casesTabs {
+  display: flex;
+  align-items: baseline;
+  gap: 1.67vw; /* 24 */
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.casesV2 .casesTabs__tab {
+  padding: 0;
+  font-size: 1.39vw; /* 20 */
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+  transition:
+    font-size 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease;
+}
+
+.casesV2 .casesTabs__tab[aria-selected='true'] {
+  font-size: 2.5vw; /* 36 */
+  color: var(--ink);
+}
+
+.casesV2__lead {
+  grid-column: 7 / 13;
+  margin-top: 5.56vw;
+  font-size: 1.94vw; /* 28 */
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.casesV2__panel {
+  grid-column: 1 / -1;
+  margin-top: 8.33vw; /* 120 */
+}
+
+.casesV2__panel[hidden] {
+  display: none;
+}
+
+/* Строка индекса */
+.casesV2__list {
+  border-top: 0.07vw solid var(--rule);
+}
+
+.casesV2__row {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.67vw;
+  align-items: start;
+  padding: 1.67vw 0; /* 24 */
+  border-bottom: 0.07vw solid var(--rule);
+  font-size: 0.97vw;
+  font-weight: 500;
+}
+
+.casesV2__thumb {
+  display: none; /* миниатюры — только на мобилке */
+}
+
+.casesV2__num { grid-column: 1 / 2; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* мелкие ячейки — на одной линии с крупным названием */
+.casesV2__num,
+.casesV2__tag,
+.casesV2__role,
+.casesV2__year {
+  padding-top: 0.69vw; /* 10 */
+}
+
+/* Название: слева от текста — обложка, раскрывается вместе со строкой */
+.casesV2__name {
+  display: flex;
+  grid-column: 2 / 7;
+  align-items: flex-start;
+  font-size: 2.22vw; /* 32 */
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.casesV2__cover {
+  flex-shrink: 0;
+  width: 0;
+  height: 0;
+  margin-right: 0;
+  overflow: hidden;
+  transition:
+    width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-right 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.casesV2__cover img {
+  display: block;
+  width: 12vw; /* 173 */
+  aspect-ratio: 124 / 175;
+  object-fit: cover;
+}
+
+/* раскрытая строка (класс ставит cases-v2.js) */
+.casesV2__row.is-open .casesV2__cover {
+  width: 12vw;
+  height: 16.94vw; /* 12vw × 175/124 */
+  margin-right: 1.67vw;
+}
+.casesV2__tag { grid-column: 7 / 9; color: var(--muted); }
+.casesV2__role { grid-column: 9 / 12; color: var(--muted); }
+.casesV2__year { grid-column: 12 / 13; justify-self: end; }
+
+/* UX/UI — пока заглушка */
+.casesV2__soon {
+  padding: 4.44vw 0; /* 64 */
+  border-top: 0.07vw solid var(--rule);
+  border-bottom: 0.07vw solid var(--rule);
+}
+
+.casesV2__soonTitle {
+  font-size: 6.67vw; /* 96 */
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--muted);
+}
+
+.casesV2__soonText {
+  margin-top: 1.11vw;
+  font-size: 0.97vw;
+  font-weight: 500;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .casesV2__row > * {
+    transition: opacity 0.3s ease;
+  }
+  /* раскрыта одна строка — остальные гаснут */
+  .casesV2__list.has-open .casesV2__row:not(.is-open) > * {
+    opacity: 0.3;
+  }
+  .casesV2 .casesTabs__tab:hover {
+    color: var(--ink);
+  }
+}
+
+/* ---------- Резюме: опыт и образование строками по сетке ----------
+   Как «Обо мне»: заголовок в скобках слева, лид справа; ниже группы —
+   метка в колонках 1–3, строки в 4–12 (период · роль · описание) */
+.resumeV2 {
+  --muted: rgba(18, 18, 18, 0.45);
+  --rule: rgba(18, 18, 18, 0.12);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.67vw; /* 24 */
+  padding: 8.33vw 5.56vw; /* 120 80 */
+  border-top: 0.07vw solid var(--rule);
+  background: #fff;
+  color: var(--ink);
+}
+
+.resumeV2__title {
+  grid-column: 1 / 7;
+  font-size: 3.33vw; /* 48 */
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.resumeV2__lead {
+  grid-column: 7 / 13;
+  font-size: 1.94vw; /* 28 */
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.resumeV2__group {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.67vw;
+  align-items: start;
+  margin-top: 5.56vw; /* 80 */
+}
+
+.resumeV2__group:first-of-type {
+  margin-top: 8.33vw; /* 120 */
+}
+
+.resumeV2__label {
+  grid-column: 1 / 4;
+  padding-top: 0.97vw; /* вровень с текстом первой строки */
+  font-size: 0.97vw; /* 14 */
+  font-weight: 500;
+}
+
+.resumeV2__list,
+.resumeV2__stack,
+.resumeV2__links {
+  grid-column: 4 / 13;
+  border-top: 0.07vw solid var(--rule);
+}
+
+.resumeV2__list {
+  list-style: none;
+}
+
+/* строка: период (2 колонки) · роль и место (3) · описание (4) */
+.resumeV2__row {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  column-gap: 1.67vw;
+  padding: 0.97vw 0 1.67vw;
+  border-bottom: 0.07vw solid var(--rule);
+  font-size: 0.97vw;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.resumeV2__period {
+  grid-column: 1 / 3;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.resumeV2__role {
+  grid-column: 3 / 6;
+  font-size: 1.25vw; /* 18 */
+  line-height: 1.25;
+}
+
+.resumeV2__place {
+  display: block;
+  margin-top: 0.28vw;
+  font-size: 0.97vw;
+  color: var(--muted);
+}
+
+.resumeV2__desc {
+  grid-column: 6 / 10;
+  font-weight: 400;
+  font-size: 1.11vw; /* 16 */
+  line-height: 1.45;
+}
+
+/* стек — одной крупной строкой через запятую */
+.resumeV2__stack {
+  padding-top: 0.97vw;
+  font-size: 1.94vw; /* 28 */
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.resumeV2__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.56vw 2.78vw;
+  padding-top: 0.97vw;
+  font-size: 1.94vw;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.resumeV2__links a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .resumeV2__links a {
+    transition: opacity 0.3s ease;
+  }
+  .resumeV2__links a:hover {
+    opacity: 0.5;
+  }
+}
+
+/* ---------- Футер: чёрный, та же сетка ----------
+   Слева заголовок, лид и контакты строками; справа персонаж приземляется
+   по скроллу (javascripts/footer-v2.js), на дне стоит и улыбается.
+   Кадры со светлым фоном студии — на чёрном они стоят «окном», как фото */
+.footerV2 {
+  --muted: rgba(255, 255, 255, 0.55);
+  --rule: rgba(255, 255, 255, 0.16);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: 1.67vw;
+  min-height: 100vh;
+  padding: 2.78vw 5.56vw; /* 40 80 */
+  background: #121212;
+  color: #fff;
+}
+
+.footerV2 ::selection {
+  background: #fff;
+  color: #121212;
+}
+.footerV2 ::-moz-selection {
+  background: #fff;
+  color: #121212;
+}
+
+.footerV2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footerV2__meta {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1.67vw;
+  font-size: 0.97vw; /* 14 */
+  font-weight: 500;
+}
+.footerV2__meta > :nth-child(1) { grid-column: 1 / 4; }
+.footerV2__meta > :nth-child(2) { grid-column: 4 / 7; color: var(--muted); }
+.footerV2__meta > :nth-child(3) { grid-column: 11 / 13; justify-self: end; }
+
+.footerV2__main {
+  grid-column: 1 / 6;
+  grid-row: 2;
+  align-self: end;
+  padding-bottom: 4.17vw; /* 60 */
+}
+
+.footerV2__title {
+  font-size: 5.56vw; /* 80 */
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* «[Напиши мне]» — кнопка в Telegram; стрелка видна всегда, чтобы и на таче
+   было понятно, что это ссылка */
+.footerV2__write {
+  display: inline-block;
+  white-space: nowrap;
+}
+.footerV2__writeArrow {
+  display: inline-block;
+  margin-left: 0.15em;
+  font-size: 0.45em;
+  line-height: 1;
+  vertical-align: top;
+  color: var(--muted);
+}
+
+.footerV2__lead {
+  margin-top: 1.67vw;
+  font-size: 1.94vw; /* 28 */
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+
+.footerV2__links {
+  margin-top: 4.17vw;
+  border-top: 0.07vw solid var(--rule);
+}
+
+.footerV2__link {
+  display: grid;
+  grid-template-columns: 4.17vw 1fr auto; /* номер 60 */
+  align-items: baseline;
+  padding: 0.97vw 0;
+  border-bottom: 0.07vw solid var(--rule);
+  font-size: 1.39vw; /* 20 */
+  font-weight: 500;
+}
+
+.footerV2__num {
+  font-size: 0.97vw;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.footerV2__arrow {
+  color: var(--muted);
+}
+
+/* Персонаж: колонки 7–12, на всю высоту среднего ряда. Кадры вырезаны
+   из фона; внизу сцены — линия пола, о которую он бьёт кулаком.
+   Сверху сцена обрезана — до начала падения персонаж спрятан за ней */
+.footerV2__stage {
+  position: relative;
+  grid-column: 7 / 13;
+  grid-row: 2;
+  align-self: stretch;
+  min-height: 41.67vw; /* 600 */
+  margin-top: 2.78vw;
+  overflow: hidden;
+  border-bottom: 0.07vw solid var(--rule);
+  container-type: size; /* для размера постера в cqw/cqh */
+}
+
+.footerV2__faller {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* постер — последний кадр, раскладка как у canvas в footer-v2.js:
+   кадр 4:5 по ширине сцены, но не выше, чем помещается фигура (рост ≈ 90 %
+   кадра); ноги — на 94 % высоты кадра, ставим их на линию пола */
+.footerV2__poster {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: auto;
+  height: min(125cqw, 111cqh);
+  max-width: none;
+  translate: -50% 6%;
+}
+
+/* кадры загрузились — постер прячем под canvas */
+.footerV2__stage.is-ready .footerV2__poster {
+  visibility: hidden;
+}
+
+/* Сидящий персонаж: статичная картинка, сидит на линии пола (низ сцены).
+   Чёрная одежда на почти чёрном фоне сливается — за ним мягкий светлый круг */
+.footerV2__stage--sit {
+  background: radial-gradient(ellipse 50% 45% at 50% 72%, rgba(255, 255, 255, 0.08), transparent);
+}
+
+/* по центру — через margin, а не translate: translate занят появлением (data-reveal) */
+.footerV2__sitter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: min(92cqh, 100cqw);
+  max-width: none;
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.footerV2__bottom {
+  display: flex;
+  grid-column: 1 / -1;
+  grid-row: 3;
+  justify-content: space-between;
+  margin-top: 2.78vw;
+  padding-top: 1.11vw;
+  border-top: 0.07vw solid var(--rule);
+  font-size: 0.97vw;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footerV2__link,
+  .footerV2__bottom a {
+    transition: opacity 0.3s ease;
+  }
+  .footerV2__link:hover,
+  .footerV2__bottom a:hover {
+    opacity: 0.5;
+  }
+  .footerV2__write,
+  .footerV2__writeArrow {
+    transition: opacity 0.3s ease, translate 0.3s ease;
+  }
+  .footerV2__write:hover {
+    opacity: 0.5;
+  }
+  .footerV2__write:hover .footerV2__writeArrow {
+    translate: 0.42vw -0.42vw;
+  }
+}
+
+/* ---------- Мобилка — 375: 1px = 0.2667vw ---------- */
+@media (max-width: 700px) {
+  /* раскладка героя из adaptive.css переезжает с .hero на сцену */
+  .v2 .hero {
+    display: block;
+    height: 360vh;
+    min-height: 0;
+    padding-top: 0;
+  }
+
+  .v2 .hero__stage {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100svh;
+    padding: 13.33vw 8vw 0; /* 50 30 */
+  }
+
+  .heroV2__meta {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 2.13vw; /* 8 */
+    font-size: 3.2vw; /* 12 */
+  }
+
+  .heroV2__meta > :nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .heroV2__meta > :nth-child(2n) {
+    justify-self: end;
+  }
+
+  /* четыре раздела не влезают в полстроки — переносятся ровно, без сдвига */
+  .heroV2__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.53vw 1.07vw;
+  }
+
+  .heroV2__nav a + a {
+    margin-left: 0;
+  }
+
+  /* переключатель языка — отдельной строкой под навигацией */
+  .heroV2__meta > :nth-child(5) { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
+  .langSwitch { gap: 1.07vw; }
+
+  .heroV2__intro {
+    margin-top: 8vw; /* 30 */
+  }
+
+  .heroV2__hello {
+    margin-bottom: 2.13vw;
+    font-size: 3.2vw;
+  }
+
+  .heroV2__lead {
+    font-size: 5.33vw; /* 20 */
+  }
+
+  .heroV2__now {
+    max-width: none;
+    margin-top: 4.27vw; /* 16 */
+    font-size: 4.53vw; /* 17 */
+  }
+
+  /* соцсети — строкой с номерами */
+  .heroV2__socials {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 3.2vw;
+    align-self: auto;
+    margin-top: 5.33vw;
+    font-size: 3.2vw;
+  }
+
+  .heroV2__social {
+    grid-template-columns: auto auto;
+    column-gap: 1.07vw;
+  }
+
+  .heroV2__arrow {
+    display: none;
+  }
+
+  /* персонаж между соцсетями и колонтитулом */
+  .v2 .hero__faller {
+    position: relative;
+    top: auto;
+    left: auto;
+    order: 1;
+    width: 100vw;
+    margin: auto -8vw 0;
+  }
+
+  .heroV2__footer {
+    order: 2;
+    margin-bottom: 2.13vw;
+    font-size: 3.2vw;
+  }
+
+  .heroV2__name {
+    order: 3;
+    flex-direction: column;
+    margin-bottom: 4.27vw; /* 16 */
+    font-size: 24vw; /* 90 */
+    line-height: 0.82;
+  }
+
+  /* Обо мне — столбиком */
+  .aboutV2 {
+    grid-template-columns: 1fr;
+    padding: 16vw 8vw; /* 60 30 */
+  }
+
+  .aboutPush {
+    margin-top: -45vh;
+    --push-track: 120vh;
+  }
+
+  .aboutPush.is-push .aboutPush__hero {
+    width: 64vw;
+    height: auto;
+  }
+
+  .aboutV2 > * {
+    grid-column: 1 / -1;
+  }
+
+  .aboutV2__title {
+    margin-top: 13.33vw; /* 50 */
+    font-size: 9.6vw; /* 36 */
+  }
+
+  .aboutV2__statement {
+    margin-top: 4.27vw; /* 16 */
+    font-size: 5.87vw; /* 22 */
+  }
+
+  /* фото от левого края до правого поля — правый край на одной линии с часами */
+  .aboutV2__photo {
+    width: 92vw;
+    margin: 16vw 0 0 -8vw;
+  }
+
+  .aboutV2__caption {
+    gap: 1.07vw; /* 4 */
+    margin-bottom: 2.13vw;
+    padding: 0 0 0 8vw;
+    font-size: 3.2vw;
+  }
+
+  .aboutV2__side {
+    margin-top: 10.67vw; /* 40 */
+  }
+
+  .aboutV2__subtitle {
+    margin-bottom: 3.2vw;
+    font-size: 5.33vw; /* 20 */
+  }
+
+  /* строка таблицы в две строки: проект · год, ниже конкурс · результат */
+  .aboutV2__row {
+    grid-template-columns: 1fr auto;
+    row-gap: 1.07vw; /* 4 */
+    padding: 3.2vw 0; /* 12 */
+    border-bottom-width: 0.27vw; /* 1 */
+    font-size: 3.73vw; /* 14 */
+  }
+
+  .aboutV2__row--head {
+    display: none;
+  }
+
+  .aboutV2__row > :nth-child(1) { grid-area: 1 / 1; }
+  .aboutV2__row > :nth-child(4) { grid-area: 1 / 2; }
+  .aboutV2__row > :nth-child(2) { grid-area: 2 / 1; color: var(--muted); }
+  .aboutV2__row > :nth-child(3) { grid-area: 2 / 2; color: var(--muted); text-align: right; }
+
+  .aboutV2__extra {
+    grid-template-columns: 1fr;
+    row-gap: 10.67vw;
+    margin-top: 10.67vw;
+  }
+
+  .aboutV2__traits {
+    font-size: 3.2vw;
+  }
+
+  .aboutV2__traits li {
+    grid-template-columns: 9.6vw 1fr; /* 36 */
+  }
+
+  .aboutV2__label {
+    margin-bottom: 3.2vw;
+    font-size: 3.2vw;
+  }
+
+  .aboutV2__text {
+    font-size: 4.27vw; /* 16 */
+  }
+
+  /* Кейсы — столбиком, строка с миниатюрой */
+  .casesV2 {
+    grid-template-columns: 1fr;
+    padding: 16vw 8vw;
+  }
+
+  .casesV2 > * {
+    grid-column: 1 / -1;
+  }
+
+  .casesV2__meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 3.2vw;
+  }
+
+  .casesV2__head {
+    margin-top: 13.33vw;
+  }
+
+  /* три вкладки в ширину не помещаются: переносим целыми вкладками,
+     подпись «Вайб-код [11]» не рвётся посередине */
+  .casesV2 .casesTabs {
+    flex-wrap: wrap;
+    gap: 2.13vw 4.27vw; /* 8 16 */
+  }
+
+  .casesV2 .casesTabs__tab {
+    font-size: 4.27vw; /* 16 */
+    white-space: nowrap;
+  }
+
+  .casesV2 .casesTabs__tab[aria-selected='true'] {
+    font-size: 7.47vw; /* 28 */
+  }
+
+  .casesV2__lead {
+    margin-top: 4.27vw;
+    font-size: 5.33vw; /* 20 */
+  }
+
+  .casesV2__panel {
+    margin-top: 10.67vw;
+  }
+
+  .casesV2__list {
+    border-top-width: 0.27vw;
+  }
+
+  .casesV2__row {
+    grid-template-columns: 18vw 1fr auto;
+    grid-template-rows: auto 1fr; /* тег сразу под названием, остаток — миниатюре */
+    grid-template-areas:
+      'thumb name year'
+      'thumb tag  tag';
+    column-gap: 4.27vw;
+    row-gap: 1.07vw;
+    align-items: start;
+    padding: 3.2vw 0;
+    border-bottom-width: 0.27vw;
+    font-size: 3.2vw;
+  }
+
+  .casesV2__thumb {
+    display: block;
+    grid-area: thumb;
+    width: 100%;
+    aspect-ratio: 124 / 175;
+    object-fit: cover;
+  }
+
+  .casesV2__num,
+  .casesV2__role {
+    display: none;
+  }
+
+  .casesV2__name {
+    grid-area: name;
+    font-size: 4.8vw; /* 18 */
+  }
+
+  /* раскрытия на мобилке нет — миниатюра и так слева */
+  .casesV2__cover {
+    display: none;
+  }
+
+  .casesV2__num,
+  .casesV2__tag,
+  .casesV2__role,
+  .casesV2__year {
+    padding-top: 0;
+  }
+
+  .casesV2__tag {
+    grid-area: tag;
+  }
+
+  .casesV2__year {
+    grid-area: year;
+  }
+
+  .casesV2__soon {
+    padding: 10.67vw 0;
+    border-width: 0.27vw;
+  }
+
+  .casesV2__soonTitle {
+    font-size: 14.93vw; /* 56 */
+  }
+
+  .casesV2__soonText {
+    margin-top: 3.2vw;
+    font-size: 3.73vw;
+  }
+
+  /* резюме: один столбец, метка группы над строками */
+  .resumeV2 {
+    grid-template-columns: 1fr;
+    padding: 16vw 8vw;
+    border-top-width: 0.27vw;
+  }
+
+  .resumeV2 > *,
+  .resumeV2__group > * {
+    grid-column: 1 / -1;
+  }
+
+  .resumeV2__title {
+    font-size: 9.6vw; /* 36 */
+  }
+
+  .resumeV2__lead {
+    margin-top: 4.27vw;
+    font-size: 5.33vw; /* 20 */
+  }
+
+  .resumeV2__group {
+    grid-template-columns: 1fr;
+    margin-top: 10.67vw;
+  }
+
+  .resumeV2__group:first-of-type {
+    margin-top: 13.33vw;
+  }
+
+  .resumeV2__label {
+    padding: 0 0 3.2vw;
+    font-size: 3.2vw; /* 12 */
+  }
+
+  .resumeV2__list,
+  .resumeV2__stack,
+  .resumeV2__links {
+    border-top-width: 0.27vw;
+  }
+
+  /* строка: роль · период, ниже место и описание */
+  .resumeV2__row {
+    grid-template-columns: 1fr auto;
+    column-gap: 4.27vw;
+    row-gap: 2.13vw;
+    padding: 3.2vw 0 4.27vw;
+    border-bottom-width: 0.27vw;
+    font-size: 3.73vw; /* 14 */
+  }
+
+  .resumeV2__role {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 4.8vw; /* 18 */
+  }
+
+  .resumeV2__place {
+    margin-top: 1.07vw;
+    font-size: 3.73vw;
+  }
+
+  .resumeV2__period {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  .resumeV2__desc {
+    grid-column: 1 / -1;
+    font-size: 3.73vw;
+  }
+
+  .resumeV2__stack,
+  .resumeV2__links {
+    padding-top: 3.2vw;
+    font-size: 5.87vw; /* 22 */
+  }
+
+  .resumeV2__links {
+    gap: 1.6vw 6.4vw;
+  }
+
+  /* футер: один столбец, персонаж между лидом и контактами */
+  .footerV2 {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    align-content: start;
+    min-height: 0;
+    padding: 10.67vw 8vw 6.4vw;
+  }
+
+  .footerV2 > *,
+  .footerV2__main {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .footerV2__meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 3.2vw; /* 12 */
+  }
+
+  .footerV2__main {
+    display: contents;
+  }
+
+  /* порядок: заголовок, лид, персонаж, контакты, колонтитул */
+  .footerV2__title { order: 1; }
+  .footerV2__lead { order: 2; }
+  .footerV2__stage { order: 3; }
+  .footerV2__links { order: 4; }
+  .footerV2__bottom { order: 5; }
+
+  .footerV2__title {
+    margin-top: 13.33vw;
+    font-size: 12.8vw; /* 48 */
+  }
+
+  .footerV2__lead {
+    margin-top: 3.2vw;
+    font-size: 5.33vw; /* 20 */
+  }
+
+  .footerV2__stage {
+    height: 120vw;
+    min-height: 0;
+    margin-top: 8vw;
+    border-bottom-width: 0.27vw;
+  }
+
+  /* сидящий персонаж почти квадратный — сцена ниже, чем была под падение */
+  .footerV2__stage--sit {
+    height: 96vw;
+  }
+
+  .footerV2__links {
+    margin-top: 8vw;
+    border-top-width: 0.27vw;
+  }
+
+  .footerV2__link {
+    grid-template-columns: 10.67vw 1fr auto;
+    padding: 3.2vw 0;
+    border-bottom-width: 0.27vw;
+    font-size: 4.8vw; /* 18 */
+  }
+
+  .footerV2__num {
+    font-size: 3.2vw;
+  }
+
+  .footerV2__bottom {
+    margin-top: 10.67vw;
+    padding-top: 3.2vw;
+    border-top-width: 0.27vw;
+    font-size: 3.2vw;
+  }
+}
+
+/* Без анимаций — обычный герой без дорожки */
+@media (prefers-reduced-motion: reduce) {
+  .v2 .hero {
+    height: auto;
+  }
+
+  .v2 .hero__stage {
+    position: relative;
+  }
+
+  /* без дорожки наезжать не на что — иначе закроет героя */
+  .aboutPush {
+    margin-top: 0;
+  }
+
+  /* футер: без приземления — сразу постер, где персонаж уже стоит */
+  .footerV2__faller {
+    display: none;
+  }
+}
+
+/* ===================== 404 (404.html) =====================
+   Первый экран главной без дорожки улёта: сцена ровно в экран,
+   вместо имени — «404», цифры разнесены по ширине */
+.v2 .hero--404 {
+  height: 100vh;
+  height: 100svh;
+}
+
+.hero--404 .heroV2__name > :nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.hero--404 .heroV2__footer a {
+  color: inherit;
+}
+
+/* Строитель с тачкой вместо падающего персонажа: стоит по центру сцены,
+   при загрузке въезжает слева. Белый фон картинки растворяется через
+   multiply, который уже есть у .hero__faller */
+.v2 .hero--404 .hero__builder {
+  top: 46%;
+  left: 50%;
+  width: 32vw;
+  margin: -15.64vw 0 0 -16vw; /* половина высоты (пропорция 1.023) и ширины */
+  will-change: auto;
+  animation: builderIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes builderIn {
+  from {
+    opacity: 0;
+    translate: -8vw 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2 .hero--404 .hero__builder {
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .v2 .hero--404 {
+    height: auto;
+  }
+
+  .v2 .hero--404 .hero__stage {
+    position: relative;
+  }
+
+  .v2 .hero--404 .hero__builder {
+    top: auto;
+    left: auto;
+    width: 84vw;
+    margin: auto auto 0;
+  }
+
+  /* на мобилке имя главной идёт столбиком, а «404» остаётся строкой */
+  .hero--404 .heroV2__name {
+    flex-direction: row;
+    font-size: 40vw; /* 150 */
+  }
+}

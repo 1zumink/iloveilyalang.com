@@ -1,0 +1,122 @@
+/* ===================== ВСЁ ДВИЖЕНИЕ ===================== */
+
+/* Появление героя при загрузке */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    translate: 0 3vw;
+  }
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero__intro > *,
+.hero__social {
+  animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.hero__hello { animation-delay: 0.15s; }
+.hero__name { animation-delay: 0.25s; }
+.hero__role { animation-delay: 0.35s; }
+.hero__social:nth-child(1) { animation-delay: 0.3s; }
+.hero__social:nth-child(2) { animation-delay: 0.36s; }
+.hero__social:nth-child(3) { animation-delay: 0.42s; }
+.hero__social:nth-child(4) { animation-delay: 0.48s; }
+.hero__social:nth-child(5) { animation-delay: 0.54s; }
+.hero__social:nth-child(6) { animation-delay: 0.6s; }
+
+.hero__character {
+  animation: heroFade 1.2s ease-out backwards;
+}
+
+/* Параллакс от курсора: scripts.js пишет --look-x / --look-y (−1…1) на .hero.
+   Персонаж чуть сдвигается за курсором, тексты — в противоход */
+.hero__character {
+  translate: calc(var(--look-x, 0) * 0.6vw) calc(var(--look-y, 0) * 0.5vw);
+  transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero__intro,
+.hero__socials {
+  translate: calc(var(--look-x, 0) * -0.5vw) calc(var(--look-y, 0) * -0.4vw);
+  transition: translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Появление при скролле: scripts.js ставит .is-visible на [data-reveal].
+   Скрываем только при включённом JS (класс .js на <html>) и без reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    translate: 0 3vw;
+    transition:
+      opacity 0.8s ease-out,
+      translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 0.12s);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Переключатель кейсов: таблетка едет, панель проявляется */
+.casesTabs__pill {
+  transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.casesTabs__tab {
+  transition: color 0.3s ease;
+}
+.cases__panel:not([hidden]) {
+  animation: heroFade 0.5s ease-out;
+}
+
+/* Все ховеры — только для мыши */
+@media (hover: hover) and (pointer: fine) {
+  .branch__icon {
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease;
+  }
+  .branch__item:hover .branch__icon {
+    background-color: #fff;
+    color: var(--about-bg);
+  }
+  .caseCard {
+    transition: box-shadow 0.4s ease;
+  }
+  .caseCard__cover {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .caseCard:hover {
+    box-shadow: 0 1.11vw 2.78vw rgba(0, 0, 0, 0.15);
+  }
+  .caseCard:hover .caseCard__cover {
+    transform: scale(1.05);
+  }
+  .branch__link {
+    transition: opacity 0.3s ease;
+  }
+  .branch__link:hover {
+    opacity: 0.6;
+  }
+
+  .hero__social::after {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hero__social:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

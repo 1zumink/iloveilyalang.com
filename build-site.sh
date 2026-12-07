@@ -1,32 +1,18 @@
 #!/usr/bin/env bash
 # Собирает то, что уходит на iloveilyalang.com (GitHub Pages через Actions), в папку _site:
-#   корень — второй сайт из NEW_PORTFOLIO (index-2.html становится index.html, только страницы *-v2),
-#   /v1/ — первый сайт из корня репозитория, чтобы старые ссылки не умерли.
-# Исходники (NEW_PORTFOLIO/source, tools) и черновые страницы v2.0 не публикуются.
+# основной сайт из папки site/. Исходники (src/ — исходные кейсы для генератора,
+# source/ — видео и картинки-заготовки, tools/ — скрипты) не публикуются.
+# Старые версии (old/) лежат в репозитории как архив и не публикуются.
 # Запуск: ./build-site.sh [папка-назначения]  (по умолчанию _site)
 set -euo pipefail
 cd "$(dirname "$0")"
 OUT="${1:-_site}"
 rm -rf "$OUT"
-mkdir -p "$OUT/v1"
+mkdir -p "$OUT"
 
-# --- второй сайт в корень ---
 rsync -a \
-  --exclude '.DS_Store' --exclude 'source/' --exclude 'tools/' \
-  --exclude '/index.html' --include 'case-*-v2.html' --exclude '/case-*.html' \
-  NEW_PORTFOLIO/ "$OUT/"
-mv "$OUT/index-2.html" "$OUT/index.html"
-# ссылки «на главную» вели на index-2.html
-perl -pi -e 's/index-2\.html/index.html/g' "$OUT"/*.html "$OUT"/javascripts/*.js
-
-# --- первый сайт в /v1/ ---
-rsync -a --exclude '.DS_Store' \
-  index.html case-*.html cases fonts images javascripts stylesheets \
-  "$OUT/v1/"
-
-# --- 404: своя страница второго сайта (пути от корня) ---
-# у первого сайта — его розовая 404 в /v1/ (старые страницы ссылаются на неё относительно)
-perl -pe 's#<head>#<head>\n    <base href="/v1/" />#; s#href="index\.html"#href="/"#' 404.html > "$OUT/v1/404.html"
+  --exclude '.DS_Store' --exclude '/src/' --exclude '/source/' --exclude '/tools/' \
+  site/ "$OUT/"
 
 cp CNAME "$OUT/CNAME"
 touch "$OUT/.nojekyll"

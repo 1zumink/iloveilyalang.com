@@ -1,0 +1,26 @@
+// Английский — кейс «GG UP». Формат — как в common.js.
+I18N.add({
+ "GG UP — трекер привычек, который рисует картину": "GG UP&nbsp;— a habit tracker that draws a picture",
+ "Android-приложение для планирования недели: каждое выполненное дело добавляет светящуюся линию в недельную фигуру, а дорисованная фигура «расцветает» и приносит монеты на награды": "An Android app for planning the week: every completed task adds a glowing line to the week&rsquo;s figure, and a finished figure &laquo;blooms&raquo; and pays out coins for rewards",
+ "Роль: Дизайн, фронтенд и игровая логика — всё сам": "<b>Role:</b> Design, front-end and game logic&nbsp;— all by myself",
+ "Инструменты: Figma, React Native, Expo, Skia, Reanimated, Supabase": "<b>Tools:</b> Figma, React Native, Expo, Skia, Reanimated, Supabase",
+ "Обычные трекеры привычек превращают неделю в таблицу галочек: отметил — и забыл. Через пару недель пропадает мотивация, а сделанное нигде не копится и не радует.": "Ordinary habit trackers turn the week into a grid of checkmarks: tick it and forget it. After a couple of weeks motivation fades, and what you&rsquo;ve done doesn&rsquo;t add up anywhere or bring any joy.",
+ "Придумать трекер, в котором прогресс видно и хочется досмотреть до конца: неделя должна складываться во что-то красивое, а за результат — давать награду, которую человек выбирает сам.": "Invent a tracker where progress is visible and you want to see it through: the week should add up to something beautiful, and the result should earn a reward the person chooses themselves.",
+ "В воскресенье пользователь планирует неделю и расставляет важность дел. Из этого «микса» генератор строит фигуру-спирограф: важные дела — жирное внешнее кольцо, средние — середина, мелкие — ядро. Каждое выполненное дело дорисовывает одну линию, а то, что уже нарисовано, больше не двигается.": "On Sunday the user plans the week and sets how important each task is. From this &laquo;mix&raquo; the generator builds a spirograph figure: important tasks are the bold outer ring, medium ones the middle, small ones the core. Each completed task draws one more line, and what&rsquo;s already drawn never moves.",
+ "Дорисованная фигура «расцветает» и даёт монеты на награды в магазине. Прошлые недели копятся в галерее с таймлапсом, есть общие «грядки» с друзьями, мини-приложения и виджеты на домашний экран. Визуальный язык — чёрный, белый и электрический синий, Manrope, стеклянные карточки, без эмодзи.": "A finished figure &laquo;blooms&raquo; and gives coins for rewards in the shop. Past weeks collect in a gallery with a timelapse, and there are shared &laquo;flower beds&raquo; with friends, mini apps and home-screen widgets. The visual language: black, white and electric blue, Manrope, glass cards, no emoji.",
+ "Рабочее приложение с релизами через GitHub: APK ставится на любой Android и обновляется поверх. Главную механику можно попробовать прямо здесь.": "A working app released through GitHub: the APK installs on any Android phone and updates in place. You can try the core mechanic right here.",
+ "Попробовать механику": "Try the mechanic",
+ "Неделя": "Week",
+ "Неделя в GG UP · демо": "A week in GG UP · demo",
+ "Сделано ✓": "Done ✓",
+ "Дорисовать неделю": "Finish the week",
+ "Новая неделя ↻": "New week &#8635;",
+ "Скачать APK ↗": "Download APK &nearr;",
+ "Фигуры": "Figures",
+ "Генератор детерминированный: у каждого слоя свой мотив под число дел — звезда, корона, многоугольник, розетка, орбита, лепестки, спираль. Соседние слои чередуют прямые и круглые формы, поэтому двух одинаковых недель не бывает.": "The generator is deterministic: each layer gets a motif that fits its number of tasks&nbsp;— a star, a crown, a polygon, a rosette, an orbit, petals, a spiral. Neighbouring layers alternate straight and round shapes, so no two weeks are alike.",
+ "Фигура недели живёт и на домашнем экране: виджеты 2×2, 4×4 и на весь экран рисуют её тем же генератором, что и приложение.": "The week&rsquo;s figure lives on the home screen too: 2×2, 4×4 and full-screen widgets draw it with the same generator as the app.",
+ "Следующий кейс: Нижний Новгород — золотая столица российского дизайна →": "Next case: Nizhny Novgorod&nbsp;— the golden capital of Russian design &rarr;",
+ "Демо: фигура недели GG UP": "Demo: the GG UP weekly figure",
+ "Фигура недели": "The week&rsquo;s figure",
+ "GG UP — трекер привычек, который рисует картину — Илья Ланг": "GG UP — a habit tracker that draws a picture — Ilya Lang"
+});

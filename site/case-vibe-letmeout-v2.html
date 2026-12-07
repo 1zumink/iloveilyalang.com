@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Let me out&nbsp;— как&nbsp;собрана история&nbsp;— Илья Ланг</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@400;600&display=swap"
+    />
+    <link rel="stylesheet" href="stylesheets/style.css" />
+    <link rel="stylesheet" href="stylesheets/case.css" />
+    <link rel="stylesheet" href="stylesheets/case-v2.css" />
+    <script src="javascripts/i18n.js"></script>
+    <script src="i18n/en/common.js"></script>
+    <script src="i18n/en/case-vibe-letmeout.js"></script>
+    <script defer src="javascripts/scripts.js"></script>
+    <script defer src="javascripts/about-v2.js"></script>
+    <link rel="icon" href="images/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  </head>
+  <body class="casePage caseStory-page caseV2">
+
+    <!-- Вайб-код: проект, собранный в паре с ИИ-агентом. Тексты — по README, CLAUDE_CODE_PROMPT.md и коду репозитория let-me-out-v2 -->
+    <main class="caseStory">
+
+      <!-- Строка меток — как на первом экране index.html -->
+      <div class="caseV2__meta">
+        <span>Илья Ланг</span>
+        <span class="caseV2__clock" data-clock aria-label="Время в Москве">--:--:-- МСК</span>
+        <nav class="caseV2__nav" aria-label="Разделы">
+          <a href="index.html#about">Обо мне,</a>
+          <a href="index.html#cases">Кейсы,</a>
+          <a href="index.html#vibe">Вайб-код,</a>
+          <a href="index.html#resume">Резюме,</a>
+          <a href="index.html#contacts">Контакты,</a>
+        </nav>
+        <a class="caseV2__cta" href="https://t.me/kkklounada" target="_blank" rel="noopener">Написать →</a>
+        <span class="langSwitch" role="group" aria-label="Язык сайта"><button type="button" data-set-lang="ru" lang="ru">RU</button><span aria-hidden="true">/</span><button type="button" data-set-lang="en" lang="en">EN</button></span>
+      </div>
+      <div class="caseStory__intro">
+        <a class="caseStory__back" href="index.html#vibe">&larr; Все проекты</a>
+        <span class="caseStory__tag">вайб-код · интерактивная история</span>
+        <h1 class="caseStory__title">Let me out&nbsp;— история, собранная по&nbsp;ТЗ для&nbsp;агента</h1>
+        <p class="caseStory__subtitle">Человечек поднимается из&nbsp;ямы по&nbsp;девяти этажам, на&nbsp;этажах&nbsp;— мини-игры, финал&nbsp;— стекло экрана и&nbsp;«отпусти», потом второй круг, где герой помнит первый. Дизайн и&nbsp;текст&nbsp;— мои, код написан Claude Code по&nbsp;моему техническому заданию</p>
+        <ul class="caseStory__meta">
+          <li><b>Роль:</b> автор текста и&nbsp;дизайна, ТЗ для&nbsp;агента, приёмка по&nbsp;фазам</li>
+          <li><b>Стек:</b> Vite, TypeScript без&nbsp;фреймворка, DOM + SVG, Web Animations, Vitest, sharp</li>
+          <li><b>ИИ:</b> Claude Code, иллюстрации и&nbsp;спрайты&nbsp;— ChatGPT</li>
+          <li><b>Модель:</b> Claude Opus&nbsp;5</li>
+          <li><b>Год:</b> 2026</li>
+        </ul>
+      </div>
+
+      <div class="caseStory__star">
+        <div class="caseStory__block">
+          <span class="caseStory__block-label">Идея</span>
+          <p>Интерактивная история о&nbsp;свободе на&nbsp;10–&#8288;15 минут: можно&nbsp;ли&nbsp;выбраться совсем, если даже отношение к&nbsp;ограничениям чем-то обусловлено. Читатель&nbsp;— тот самый «ты», который смотрит сверху. Проигрыша нет. Про&nbsp;концепцию и&nbsp;визуальный язык&nbsp;— <a href="case-letmeout-v2.html">дизайн-кейс Let me out</a>, здесь&nbsp;— как&nbsp;это собрано.</p>
+        </div>
+        <div class="caseStory__block">
+          <span class="caseStory__block-label">Как&nbsp;собрано</span>
+          <p>Прежде чем писать код, я&nbsp;написал для&nbsp;агента ТЗ: стек и&nbsp;ограничения (статичный сайт, без&nbsp;внешних запросов, открывается из&nbsp;России без&nbsp;VPN, JS до&nbsp;150 КБ), слои стиля, архитектуру папок, таблицу мини-игр с&nbsp;альтернативами для&nbsp;клавиатуры и&nbsp;без&nbsp;удержания, чек-лист приёмки.</p>
+          <p>Работа шла по&nbsp;пяти фазам&nbsp;— прототип, стиль, этажи, сайд-сцены и&nbsp;второй круг, доступность&nbsp;— и&nbsp;агент не&nbsp;переходил к&nbsp;следующей без&nbsp;моего «ок». После каждой фазы&nbsp;— деплой и&nbsp;отметки по&nbsp;чек-листу.</p>
+        </div>
+        <div class="caseStory__block">
+          <span class="caseStory__block-label">Роль ИИ</span>
+          <p>Код писал Claude Code на&nbsp;Claude Opus&nbsp;5, а&nbsp;правила в&nbsp;ТЗ держали его в&nbsp;рамках. Главное&nbsp;— не&nbsp;сочинять: все реплики, этажи и&nbsp;сцены берутся из&nbsp;моего текста в&nbsp;JSON, а&nbsp;где текста не&nbsp;хватает, агент оставляет TODO и&nbsp;говорит мне. Цитата философа без&nbsp;указанного источника роняет сборку.</p>
+          <p>Спорные решения агент выносил на&nbsp;выбор из&nbsp;двух вариантов. Героя и&nbsp;вещи для&nbsp;коллажа я&nbsp;рисовал в&nbsp;ChatGPT, а&nbsp;скрипты на&nbsp;sharp приводят их к&nbsp;общему виду: режут ленты на&nbsp;кадры 256×256, выравнивают героя по&nbsp;линии ног, убирают фон.</p>
+        </div>
+        <div class="caseStory__block">
+          <span class="caseStory__block-label">Результат</span>
+          <p>29 коммитов с&nbsp;22 по&nbsp;28 октября 2026, 14&nbsp;файлов тестов на&nbsp;Vitest (стейт-машина, сид, маршрут, второй круг, хранилище, валидатор данных), сборка и&nbsp;выкладка на&nbsp;GitHub Pages через Actions.</p>
+        </div>
+      </div>
+
+      <section class="casePlayer" data-player="site" data-src="https://1zumink.github.io/let-me-out-v2/" data-title="Let me out" aria-label="История Let me out прямо на странице">
+        <div class="casePlayer__bar">
+          <span class="casePlayer__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="casePlayer__url">1zumink.github.io/let-me-out-v2</span>
+          <div class="casePlayer__modes" role="group" aria-label="Ширина экрана">
+            <button type="button" class="casePlayer__mode" data-mode="desktop" aria-pressed="true">Десктоп</button>
+            <button type="button" class="casePlayer__mode" data-mode="mobile" aria-pressed="false">Мобилка</button>
+          </div>
+          <button type="button" class="casePlayer__reload" aria-label="Начать историю заново">&#8635;</button>
+          <a class="casePlayer__open" href="https://1zumink.github.io/let-me-out-v2/" target="_blank" rel="noopener">Открыть &nearr;</a>
+        </div>
+        <div class="casePlayer__stage">
+          <div class="casePlayer__screen">
+            <img class="casePlayer__poster" src="cases/LMO/LMO_7.jpg" alt="" loading="lazy" />
+            <button type="button" class="casePlayer__start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>Начать историю</button>
+          </div>
+        </div>
+        <p class="casePlayer__note">Листайте вверх&nbsp;— это подъём. Мини-игры управляются кликом, пробелом или&nbsp;тапом.</p>
+      </section>
+
+      <img class="caseStory__img" src="cases/LMO/LMO_12.jpg" width="1920" height="1080" alt="Экраны истории на десктопе" loading="lazy" />
+
+      <h2 class="caseStory__heading">Что&nbsp;внутри</h2>
+
+      <div class="caseStory__cols caseStory__cols--3">
+        <div class="caseStory__col">
+          <h3 class="caseStory__col-title">Данные отдельно от&nbsp;кода</h3>
+          <p>Этажи, сцены, цитаты, кредиты и&nbsp;подписи интерфейса&nbsp;— в&nbsp;JSON. Скрипт проверяет их перед каждым запуском и&nbsp;сборкой.</p>
+        </div>
+        <div class="caseStory__col">
+          <h3 class="caseStory__col-title">Повторяемый рандом</h3>
+          <p>Маршрут круга и&nbsp;сайд-сцены зависят от&nbsp;сида: ?seed=123 воспроизводит баг, ?floor=5 открывает нужный этаж.</p>
+        </div>
+        <div class="caseStory__col">
+          <h3 class="caseStory__col-title">Второй круг помнит первый</h3>
+          <p>Комната, крылья, увиденные сцены сохраняются в&nbsp;localStorage, а&nbsp;при&nbsp;ошибке хранилища состояние живёт в&nbsp;памяти.</p>
+        </div>
+      </div>
+
+      <div class="caseStory__row">
+        <img src="cases/LMO/LMO_3.jpg" width="1920" height="1080" style="flex-grow: 1.78" alt="Шесть мини-игр" loading="lazy" />
+        <img src="cases/LMO/LMO_10.jpg" width="1920" height="1080" style="flex-grow: 1.78" alt="Экраны на телефоне" loading="lazy" />
+      </div>
+
+      <!-- открытый код проекта -->
+      <div class="caseStory__cta caseStory__cta--repo">
+        <p class="caseStory__cta-text">Код открыт&nbsp;— репозиторий на&nbsp;GitHub</p>
+        <a class="caseStory__cta-btn" href="https://github.com/1zumink/let-me-out-v2" target="_blank" rel="noopener">github.com/1zumink/let-me-out-v2 &nearr;</a>
+      </div>
+
+      <div class="caseStory__cta">
+        <p class="caseStory__cta-text">
+          Понравился проект? Давай сделаем такой же&nbsp;вместе&nbsp;&mdash;
+          <a href="index.html">обсудим &rarr;</a>
+        </p>
+        <a class="caseStory__cta-btn" href="case-vibe-lavka-v2.html">Следующий проект: Лавка редких трав&nbsp;— фэнтези-магазин &rarr;</a>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>© Илья Ланг, 2026</p>
+    </footer>
+    <script>I18N.apply()</script>
+  </body>
+</html>

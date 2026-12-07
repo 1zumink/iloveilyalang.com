@@ -138,7 +138,7 @@ body.v2 ::-moz-selection {
 .heroV2__now {
   max-width: 25vw; /* 360 */
   margin-top: 1.67vw; /* 24 */
-  font-size: 1.94vw; /* 28 — как приветствие */
+  font-size: 1.53vw; /* 22 — чуть меньше приветствия */
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -831,6 +831,21 @@ body.v2 ::-moz-selection {
   letter-spacing: -0.03em;
 }
 
+/* «[Напиши мне]» — кнопка в Telegram; стрелка видна всегда, чтобы и на таче
+   было понятно, что это ссылка */
+.footerV2__write {
+  display: inline-block;
+  white-space: nowrap;
+}
+.footerV2__writeArrow {
+  display: inline-block;
+  margin-left: 0.15em;
+  font-size: 0.45em;
+  line-height: 1;
+  vertical-align: top;
+  color: var(--muted);
+}
+
 .footerV2__lead {
   margin-top: 1.67vw;
   font-size: 1.94vw; /* 28 */
@@ -946,6 +961,16 @@ body.v2 ::-moz-selection {
   .footerV2__bottom a:hover {
     opacity: 0.5;
   }
+  .footerV2__write,
+  .footerV2__writeArrow {
+    transition: opacity 0.3s ease, translate 0.3s ease;
+  }
+  .footerV2__write:hover {
+    opacity: 0.5;
+  }
+  .footerV2__write:hover .footerV2__writeArrow {
+    translate: 0.42vw -0.42vw;
+  }
 }
 
 /* ---------- Мобилка — 375: 1px = 0.2667vw ---------- */
@@ -1008,7 +1033,7 @@ body.v2 ::-moz-selection {
   .heroV2__now {
     max-width: none;
     margin-top: 4.27vw; /* 16 */
-    font-size: 5.33vw; /* 20 — как приветствие */
+    font-size: 4.53vw; /* 17 */
   }
 
   /* соцсети — строкой с номерами */
